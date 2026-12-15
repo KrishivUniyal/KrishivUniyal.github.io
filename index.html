@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#141c26">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krishiv Uniyal</title>
+<meta name="description" content="Krishiv Uniyal: student founder of Walk The Summit, builder of MediMate, from Delhi and the Himalayas. Heading into business and finance.">
+<meta property="og:title" content="Krishiv Uniyal">
+<meta property="og:description" content="Founder of Walk The Summit. Talent is everywhere. Opportunity isn't.">
+<meta property="og:image" content="https://krishivuniyal.github.io/img/pano.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#000;--chalk:#ece6d8;--dim:#b8c0cc;--paper:#fbf7ee;--ink:#1d2433;--soft:#555e6e;--pen:#2441a0;--sand:#d0603f;--marigold:#f2a531;--rule:#cfdbec;--hand:"Caveat","Kalam",cursive;--display:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--chalk);font:16.5px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.1}
+p{margin:0 0 1em}
+.band{position:relative;padding:clamp(64px,9vw,120px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto;position:relative;z-index:2}
+.lede{max-width:62ch;font-size:18px;color:#d3d9e2}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(236,230,216,.08)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:58px;padding:0 max(5vw,16px);max-width:none}
+nav b{font-family:var(--hand);font-size:28px;flex:none;color:var(--chalk)}
+nav b i{font-style:normal;color:var(--marigold)}
+nav .links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-family:var(--hand);font-size:22px;padding:6px 10px;border-radius:8px;color:var(--dim)}
+nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,216,.08)}
+@media(max-width:640px){nav b{display:none}nav .links{margin-left:0}}
+
+/* hero: pre-dawn over the hills and the city */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#000 0%,#021c18 40%,#055b4e 100%);padding:0 max(5vw,16px)}
+.flags{display:block;width:100%;height:70px;position:relative;z-index:3}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate,drop .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--s,0s),var(--d,0s)}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes drop{from{translate:0 -50px;opacity:0}to{translate:0 0;opacity:1}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(14px,3vw,34px) 0 clamp(250px,30vw,420px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.page{position:relative;background-color:var(--paper);color:var(--ink);border-radius:6px;padding:34px clamp(20px,3.4vw,40px) 30px clamp(56px,7vw,84px);transform:rotate(-1.2deg);box-shadow:0 24px 50px rgba(5,8,20,.55);background-image:linear-gradient(90deg,transparent clamp(40px,5.4vw,64px),#e36a5e clamp(40px,5.4vw,64px) calc(clamp(40px,5.4vw,64px) + 2px),transparent calc(clamp(40px,5.4vw,64px) + 2px)),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 14px;animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) backwards}
+.page::before{content:"";position:absolute;left:clamp(14px,2vw,22px);top:24px;bottom:24px;width:14px;background:radial-gradient(circle,#141c26 5px,transparent 5.5px) 0 0/14px 46px repeat-y;opacity:.85}
+@keyframes rise{from{translate:0 60px;opacity:0}to{translate:0 0;opacity:1}}
+.hi{font-family:"Kalam",cursive;font-size:clamp(22px,2.4vw,28px);color:var(--sand);margin:0}
+.sig{display:block;width:100%;max-width:560px;height:auto;margin:2px 0 4px;overflow:visible}
+.sig text{font-family:var(--hand);font-weight:700;font-size:96px;fill:transparent;stroke:var(--pen);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:write 2.6s .7s ease-in-out forwards,ink .7s 2.7s forwards}
+@keyframes write{to{stroke-dashoffset:0}}
+@keyframes ink{to{fill:var(--pen)}}
+.tag{font-family:var(--hand);font-size:clamp(24px,2.6vw,30px);color:var(--pen);margin:0 0 10px;line-height:32px}
+.page .intro{font-size:clamp(16.5px,1.7vw,18.5px);line-height:32px;max-width:46ch;color:#2c3446;margin:0}
+.where{font-family:var(--hand);font-size:19px;color:var(--soft);margin:0 0 14px;line-height:32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;transition:translate .2s}
+.btn:hover{translate:0 -2px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero .pol{max-width:340px;margin:0 auto;--r:4deg;--a:3/4;--p:50% 50%;animation:toss 1s 1s cubic-bezier(.2,.9,.3,1.2) backwards}
+@keyframes toss{from{translate:80px -40px;rotate:18deg;opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+.pano-img{position:absolute;left:0;right:0;bottom:0;width:100%;height:max(330px,43vw);object-fit:cover;object-position:35% 100%;z-index:1;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);will-change:transform}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#055b4e);z-index:1}
+.bob{animation:bob 6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(10px,-12px) rotate(4deg)}}
+.twinkle{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+
+/* journey: a small scroll-driven walk from the hills to Delhi */
+.journey{position:relative;height:520vh;background:#055b4e}
+.jstick{position:sticky;top:58px;height:calc(100vh - 58px);overflow:hidden;background:linear-gradient(180deg,var(--sky1,#3a3464) 0%,var(--sky2,#d68080) 75%)}
+.jhead{position:absolute;top:16px;left:max(5vw,16px);right:max(5vw,16px);z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.jhead h2{font-family:var(--hand);font-size:clamp(26px,3.6vw,40px);color:#fff;text-shadow:0 2px 14px rgba(10,10,30,.5)}
+.jhead p{font-family:var(--hand);font-size:18px;color:#fff;margin:0;background:rgba(20,28,38,.5);padding:2px 12px;border-radius:999px}
+.jbar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(72px,9vw,92px);height:6px;border-radius:3px;background:rgba(255,255,255,.25);z-index:4}
+.jbar i{display:block;height:100%;width:0;border-radius:3px;background:var(--marigold)}
+.track{position:absolute;left:0;bottom:0;width:6000px;height:560px;transform-origin:0 100%;will-change:transform}
+.track svg{position:absolute;inset:0;width:6000px;height:560px}
+.sign{position:absolute;width:250px;background:var(--paper);border:3px solid #6b4423;border-radius:10px;padding:12px 14px;box-shadow:0 8px 0 rgba(0,0,0,.18);font-size:15px;line-height:1.4;color:var(--ink);transition:scale .35s,rotate .35s;rotate:-1deg}
+.sign:nth-of-type(even){rotate:1.5deg}
+.sign.here{scale:1.06;rotate:0deg}
+.sign::after{content:"";position:absolute;left:50%;bottom:-70px;width:10px;height:70px;margin-left:-5px;background:#6b4423;z-index:-1}
+.sign time{display:block;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--sand);line-height:1.1}
+.sign b{display:block;font-size:16px;margin:2px 0}
+.walker{position:absolute;left:24%;bottom:58px;width:70px;height:120px;z-index:3}
+.walker .lg{transform-box:fill-box;transform-origin:50% 0}
+.walking .l1{animation:stepA .45s linear infinite}.walking .l2{animation:stepB .45s linear infinite}.walking .ar{animation:stepB .45s linear infinite}
+.walking .bodyb{animation:bounce .225s ease-in-out infinite alternate}
+@keyframes stepA{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes stepB{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
+@keyframes bounce{to{transform:translateY(-3px)}}
+.jhint{position:absolute;right:max(5vw,16px);bottom:18px;z-index:4;font-family:var(--hand);font-size:18px;color:#fff;background:rgba(20,28,38,.6);padding:4px 12px;border-radius:999px;animation:nudge 1.4s ease-in-out infinite alternate}
+@keyframes nudge{to{translate:0 6px}}
+
+/* paper things */
+.pol{background:#fff;padding:10px 10px 0;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));position:relative;margin:0;color:var(--ink);transition:transform .3s}
+.pol:hover{transform:rotate(0deg) scale(1.03);z-index:3}
+.pol img{width:100%;aspect-ratio:var(--a,4/3);object-fit:cover;object-position:var(--p,50% 50%)}
+.pol figcaption{font-family:var(--hand);font-size:22px;line-height:1.2;padding:8px 4px 12px;text-align:center}
+.tape::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(242,165,49,.62);transform:rotate(-4deg);z-index:2}
+
+/* chalk doodles that draw themselves */
+.doodle{position:absolute;z-index:1;fill:none;stroke:var(--chalk);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.5;pointer-events:none}
+.doodle path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease-in-out}
+.doodle.on path{stroke-dashoffset:0}
+@media(max-width:760px){.doodle{display:none}}
+
+/* section headings */
+.sh{margin-bottom:30px}
+.sh h2{font-family:var(--display);font-weight:600;letter-spacing:-.01em;font-size:clamp(38px,5.2vw,60px);color:var(--chalk)}
+.sh p{font-family:var(--hand);font-size:25px;color:var(--marigold);margin:4px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* about: two homes (night to pine) */
+.about{background:linear-gradient(180deg,#055b4e 0%,#03332c 45%,#000 100%)}
+.homes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.homes{grid-template-columns:repeat(2,minmax(0,1fr))}.homes .mid{grid-column:1/-1;order:-1}}
+.homes h2{font-family:var(--display);font-size:clamp(36px,4.6vw,54px);color:var(--chalk);margin-bottom:14px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:clamp(48px,7vw,80px);align-items:start}
+@media(max-width:780px){.notes{grid-template-columns:minmax(0,1fr)}}
+.note{padding:22px 20px;box-shadow:0 10px 20px rgba(0,0,0,.4);transform:rotate(var(--r));font-size:16px;line-height:1.5;color:var(--ink);transition:transform .3s}
+.note:hover{transform:rotate(0) translateY(-4px)}
+.note b{display:block;font-family:var(--hand);font-size:26px;line-height:1.15;margin-bottom:8px}
+.n1{background:#fff3a3;--r:-2deg}.n2{background:#cfe9d6;--r:1.5deg}.n3{background:#ffd5c6;--r:-1deg}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,42%),1fr));gap:18px 26px;margin-top:clamp(48px,7vw,72px);padding:6px 0 0;border-top:2px dashed rgba(236,230,216,.25)}
+.tally div{padding-top:18px}
+.tally strong{display:block;font-family:var(--hand);font-size:clamp(34px,4.2vw,48px);line-height:1.1;color:var(--marigold);white-space:nowrap}
+.tally span{font-size:15px;color:var(--dim)}
+
+/* WTS: pine night into mountain teal */
+.wts{background:linear-gradient(180deg,#000 0%,#03332c 55%,#055b4e 100%);padding-top:clamp(150px,17vw,230px)}
+.ridge{position:absolute;top:0;left:0;width:100%;height:clamp(130px,15vw,210px)}
+.places{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.places li{background:rgba(236,230,216,.06);border-left:4px solid var(--marigold);border-radius:10px;padding:12px 16px;color:var(--dim);font-size:16px}
+.places b{display:block;color:var(--chalk);font-family:var(--hand);font-size:21px}
+.hlink{font-family:var(--hand);font-size:22px;color:var(--marigold);text-underline-offset:5px}
+.busstory{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:clamp(56px,7vw,90px)}
+@media(max-width:820px){.busstory{grid-template-columns:repeat(2,minmax(0,1fr))}.busstory .txt{grid-column:1/-1}}
+.busstory h3,.lab h3{font-family:var(--display);color:var(--chalk);font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
+.busstory p,.lab p{color:#d3d9e2}
+.busstory mark{background:rgba(242,165,49,.32);padding:0 3px;color:#fff}
+.lab{margin-top:clamp(56px,7vw,90px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab img{border-radius:14px;box-shadow:0 16px 34px rgba(0,0,0,.45)}
+.board{margin-top:clamp(56px,7vw,90px);background:#7d5232;border:12px solid #4e3119;border-radius:8px;padding:clamp(30px,4vw,54px) clamp(16px,3vw,40px);background-image:radial-gradient(rgba(0,0,0,.2) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px);background-size:7px 7px,11px 11px;box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 20px 40px rgba(0,0,0,.35)}
+.board h3{font-family:var(--hand);color:#fff3dc;font-size:30px;margin:0 0 26px;text-align:center}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,34px);align-items:start}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.pol figcaption{font-size:16px}}
+.pin::before{content:"";position:absolute;top:-5px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#a3301f);box-shadow:0 2px 3px rgba(0,0,0,.4);z-index:2}
+.pin:nth-child(3n+2)::before{background:radial-gradient(circle at 35% 35%,#8fb2ff,#2a4fb0)}
+.pin:nth-child(3n)::before{background:radial-gradient(circle at 35% 35%,#ffe08a,#c98a10)}
+
+/* MediMate: teal into deep ocean */
+.mm{background:linear-gradient(180deg,#055b4e 0%,#03332c 45%,#000 100%)}
+.mm::before{content:"";position:absolute;right:-10%;top:10%;width:60%;height:70%;background:radial-gradient(closest-side,rgba(62,198,224,.18),transparent);pointer-events:none}
+.mmhead{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.mmhead img{width:64px;height:64px;border-radius:16px;background:#fff;padding:6px}
+.mmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.mmgrid{grid-template-columns:minmax(0,1fr)}}
+.phones{position:relative;height:clamp(380px,46vw,540px)}
+.phones img{position:absolute;width:44%;filter:drop-shadow(0 20px 28px rgba(0,0,0,.5));transition:translate .4s}
+.phones img:nth-child(1){left:0;top:12%;transform:rotate(-8deg)}
+.phones img:nth-child(2){left:28%;top:0;z-index:2;animation:float 5s ease-in-out infinite alternate}
+.phones img:nth-child(3){right:0;top:12%;transform:rotate(8deg)}
+.phones:hover img:nth-child(1){translate:-14px 0}.phones:hover img:nth-child(3){translate:14px 0}
+@keyframes float{to{translate:0 -12px}}
+.stat{display:flex;gap:18px;align-items:center;background:rgba(236,230,216,.06);border:1px solid rgba(127,224,240,.25);border-radius:16px;padding:18px 20px;margin:22px 0}
+.stat strong{font-family:var(--hand);font-size:clamp(40px,5vw,54px);color:#7fe0f0;line-height:1;flex:none}
+.stat p{margin:0;font-size:16px;color:#d3d9e2}
+.stat small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0 0 22px}
+.feat li{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--soft);border-top:4px solid #3ec6e0}
+.feat b{display:block;color:var(--ink);font-size:16px}
+@media(max-width:500px){.feat{grid-template-columns:minmax(0,1fr)}}
+.ranks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.ranks span{background:rgba(127,224,240,.1);border:1px solid rgba(127,224,240,.3);color:var(--chalk);border-radius:999px;padding:6px 14px;font-size:15px}
+.ranks b{color:#7fe0f0}
+.small{font-size:16px;color:var(--dim)}
+
+/* ventures: ocean into indigo */
+.ventures{background:linear-gradient(180deg,#000 0%,#03332c 55%,#055b4e 100%)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background-color:var(--paper);color:var(--ink);border-radius:4px;padding:0 22px 22px;box-shadow:0 14px 28px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));background-image:linear-gradient(transparent 56px,#e05a4f 56px 58px,transparent 58px),repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px);background-position:0 0,0 58px;transition:transform .3s}
+.card:hover{transform:rotate(0) translateY(-6px)}
+.card h3{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--pen);padding:14px 0 12px;line-height:1.1}
+.card .tag{font-family:var(--hand);color:var(--sand);font-size:18px;margin:4px 0;line-height:28px}
+.card p{font-size:16px;line-height:28px}
+.card img{margin:6px 0 12px;border-radius:6px}
+.journal{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(90deg,transparent 54px,#e05a4f 54px 56px,transparent 56px);border-radius:10px;padding:clamp(18px,3vw,34px) clamp(18px,4vw,40px) clamp(18px,3vw,34px) 76px;box-shadow:0 14px 30px rgba(0,0,0,.4);margin-top:clamp(64px,8vw,100px);rotate:.4deg}
+.journal .sh h2{color:var(--pen)}.journal .sh p{color:var(--sand)}
+.journal ol{list-style:none;margin:0;padding:0}
+.journal li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.journal li:last-child{border:0}
+.journal time{font-family:var(--hand);font-size:19px;color:var(--sand)}
+.journal h3{font-size:18px;font-weight:700}
+.journal p{margin:2px 0 0;color:var(--soft);font-size:16px}
+@media(max-width:600px){.journal{padding-left:40px;background-image:linear-gradient(90deg,transparent 24px,#e05a4f 24px 26px,transparent 26px)}.journal li{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* honours: indigo into Delhi sandstone dusk */
+.hon{background:linear-gradient(180deg,#055b4e 0%,#03332c 45%,#000 100%)}
+.rdc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,32px);align-items:center;margin-bottom:clamp(48px,6vw,72px)}
+@media(max-width:900px){.rdc{grid-template-columns:repeat(3,minmax(0,1fr))}.rdc .txt{grid-column:1/-1;order:-1}}
+@media(max-width:520px){.rdc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rdc h3{font-family:var(--display);color:#ffb38a;font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+.rdc p{color:#e2d6d0}
+.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.tix{grid-template-columns:minmax(0,1fr)}}
+.scpcr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;margin:0 0 clamp(36px,5vw,56px);padding:clamp(22px,4vw,40px);border-radius:16px;background:linear-gradient(120deg,rgba(242,165,49,.14),rgba(5,91,78,.35));border:1px solid rgba(242,165,49,.4)}
+.scpcr .seal{width:clamp(90px,12vw,130px);color:var(--marigold)}
+.scpcr .kick{font-family:var(--hand);font-size:26px;color:var(--marigold);margin:0}
+.scpcr h3{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,34px);color:var(--chalk);margin:2px 0 12px;line-height:1.15}
+.scpcr p:last-child{color:#d3d9e2;margin:0;max-width:66ch}
+@media(max-width:560px){.scpcr{grid-template-columns:minmax(0,1fr)}}
+.tk{display:grid;grid-template-columns:78px minmax(0,1fr);background:var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.4);transition:translate .3s}
+.tk:hover{translate:0 -4px}
+.tk .yr{background:var(--sand);color:#fff;font-family:var(--hand);font-weight:700;font-size:22px;display:grid;place-items:center;border-right:3px dashed var(--paper)}
+.tk div{padding:14px 16px}
+.tk h3{font-size:17px;line-height:1.3;color:var(--ink)}
+.tk p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.awph{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:clamp(48px,6vw,70px);align-items:center}
+@media(max-width:760px){.awph{grid-template-columns:repeat(2,minmax(0,1fr))}.awph .pol:last-child{grid-column:1/-1;max-width:300px;margin:0 auto}}
+.press{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:clamp(64px,8vw,100px)}
+@media(max-width:820px){.press{grid-template-columns:repeat(2,minmax(0,1fr))}.press .txt{grid-column:1/-1}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:16px 0 0}
+.chips li{transform:rotate(var(--r,0deg));transition:transform .2s}.chips li:hover{transform:rotate(0) translateY(-3px)}
+.chips button{font:700 15px Georgia,serif;background:var(--paper);color:var(--ink);border:0;padding:8px 14px;min-height:40px;cursor:zoom-in;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.pol img,.lab img,.phones img,.card img{cursor:zoom-in}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:94vh;color:#fff}
+dialog.lb::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(4px)}
+.lb img{max-width:100%;max-height:84vh;margin:0 auto;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb p{font-family:var(--hand);font-size:24px;text-align:center;margin:10px 0 0}
+.lbx{position:fixed;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;cursor:pointer}
+dialog.lb[open]{animation:zin .25s ease-out}@keyframes zin{from{scale:.94;opacity:0}}
+
+/* school: dusk settling */
+.school{background:linear-gradient(180deg,#000 0%,#03332c 55%,#055b4e 100%)}
+.edu{background-color:var(--paper);color:var(--ink);background-image:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);border-radius:12px;padding:clamp(20px,4vw,44px);box-shadow:0 14px 30px rgba(0,0,0,.4);rotate:-.4deg}
+.edu h3{font-family:var(--hand);color:var(--pen);font-size:26px;margin-bottom:6px}
+.edu p,.edu li{line-height:34px}
+.edu ul{padding-left:1.1em;margin:0}
+.edu .h{font-family:var(--hand);font-size:22px;color:var(--sand);margin:0}
+
+/* contact: night over Delhi and the hills */
+.night{overflow:hidden;background:linear-gradient(180deg,#055b4e 0%,#03332c 45%,#000 100%);padding-bottom:0}
+.night h2{font-family:var(--display);font-size:clamp(38px,5.2vw,60px);color:#ffd9a8;margin-bottom:12px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:30px 0 0}
+.contact a{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);text-decoration:none;transition:background .2s,translate .2s}
+.contact a:hover{background:rgba(255,255,255,.12);translate:0 -3px}
+.contact small{font-size:14px;color:#b9c3e0}
+.contact b{font-size:17px;overflow-wrap:anywhere}
+.skyline{display:block;width:100%;height:clamp(160px,20vw,260px);margin-top:clamp(40px,6vw,70px)}
+footer{background:#000;color:#9aa5c4;text-align:center;padding:22px 16px 30px;font-size:14px}
+footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before{animation:none!important;transition:none!important}
+ .sig text{fill:var(--pen);stroke-dashoffset:0}
+ .doodle path{stroke-dashoffset:0}
+ .journey{height:auto}.jstick{position:relative;top:0;height:600px;overflow-x:auto}.track{transform:none!important}.walker,.jbar,.jhint{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <b>Krishiv<i>.</i></b>
+  <div class="links"><a href="#about">about</a><a href="#journey">journey</a><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#work">work</a><a href="#honours">honours</a><a href="#connect">say hi</a></div>
+</div></nav>
+
+<header class="hero">
+  <svg class="flags" id="flags" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div class="page">
+      <p class="hi">नमस्ते, I'm</p>
+      <h1><svg class="sig" viewBox="0 0 600 112" role="img" aria-label="Krishiv Uniyal"><text x="2" y="90">Krishiv Uniyal</text></svg></h1>
+      <p class="tag">Talent is everywhere. Opportunity isn't. I'm working on the opportunity part.</p>
+      <p class="intro">I grew up in the hills of Mussoorie and go to school in Delhi. I founded Walk The Summit to bring computers, internet and mentors to Himalayan schools, and I'm heading into business and finance.</p>
+      <p class="where">Delhi &amp; Uttarakhand, IST +5:30</p>
+      <div class="btns"><a class="btn" href="#wts">See my work</a><a class="btn ghost" href="#connect">Say hi</a></div>
+    </div>
+    <figure class="pol tape"><img src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with a crowd of schoolchildren holding up their new books"><figcaption>Book day with the WTS kids</figcaption></figure>
+  </div>
+
+  <img class="pano-img px" data-d=".12" src="img/pano.jpg" alt="" aria-hidden="true">
+</header>
+
+
+<section class="journey" id="journey" aria-label="My journey so far">
+  <div class="jstick">
+    <div class="jhead"><h2>The climb so far</h2><p>keep scrolling to walk with me</p></div>
+    <div class="jbar"><i id="jbar"></i></div>
+    <div class="track" id="track">
+      <svg id="land" viewBox="0 0 6000 560" aria-hidden="true"></svg>
+    </div>
+    <svg class="walker" id="walker" viewBox="0 0 70 120" aria-hidden="true">
+      <ellipse cx="35" cy="116" rx="20" ry="4" fill="rgba(0,0,0,.2)"/>
+      <g class="lg l1"><rect x="27" y="74" width="8" height="38" rx="4" fill="#2b3a67"/><rect x="25" y="108" width="14" height="6" rx="3" fill="#1d2433"/></g>
+      <g class="lg l2"><rect x="35" y="74" width="8" height="38" rx="4" fill="#34477a"/><rect x="33" y="108" width="14" height="6" rx="3" fill="#1d2433"/></g>
+      <g class="bodyb">
+      <rect x="44" y="40" width="16" height="30" rx="5" fill="#b4472f"/>
+      <rect x="22" y="38" width="28" height="40" rx="9" fill="#1d2433"/>
+      <g class="lg ar"><rect x="28" y="42" width="8" height="30" rx="4" fill="#2a2f45"/><circle cx="32" cy="72" r="4" fill="#d9a07a"/></g>
+      <circle cx="36" cy="24" r="14" fill="#d9a07a"/>
+      <path d="M22 22 Q24 6 38 8 Q50 9 50 20 Q44 14 36 16 Q28 15 22 22Z" fill="#1d1b1a"/>
+      <circle cx="42" cy="25" r="1.8" fill="#1d1b1a"/><path d="M40 31 q3 2 6 0" stroke="#7b3127" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <span class="jhint">scroll ↓</span>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <svg class="doodle" style="right:3%;top:40px;width:90px" viewBox="0 0 100 150" aria-hidden="true"><path pathLength="1" d="M50 5 L85 45 L50 95 L15 45Z"/><path pathLength="1" d="M50 5 V95 M15 45 H85"/><path pathLength="1" d="M50 95 q16 14 0 26 q-16 12 0 26"/></svg>
+  <div class="wrap">
+    <div class="homes">
+      <figure class="pol tape" style="--r:-3deg;--a:1/1.05;--p:50% 60%"><img src="img/hills.jpg" alt="Krishiv smiling on a hilltop with valleys behind him"><figcaption>The hills, where I grew up</figcaption></figure>
+      <div class="mid">
+        <h2>Two homes, one gap</h2>
+        <p class="lede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p>
+        <p class="lede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p>
+      </div>
+      <figure class="pol tape" style="--r:3deg;--a:1/1.3;--p:50% 40%"><img src="img/rashtrapati.jpg" alt="Krishiv standing in front of Rashtrapati Bhavan in Delhi"><figcaption>Delhi, at Rashtrapati Bhavan</figcaption></figure>
+    </div>
+    <div class="notes">
+      <div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div>
+      <div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div>
+      <div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div>
+    </div>
+    <div class="tally" aria-label="Walk The Summit in numbers">
+      <div><strong>2,500+</strong><span>students reached directly</span></div>
+      <div><strong>75+</strong><span>rural classrooms</span></div>
+      <div><strong>800+</strong><span>hours of skills sessions</span></div>
+      <div><strong>₹15 lakh</strong><span>CSR partnerships (about $16K)</span></div>
+      <div><strong>₹1.6 lakh+</strong><span>crowdfunded (about $1.7K)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band wts" id="wts">
+  <svg class="doodle" style="right:4%;top:clamp(150px,17vw,230px);width:150px" viewBox="0 0 160 100" aria-hidden="true"><path pathLength="1" d="M5 95 L55 38 L72 58 L100 30 L155 95"/><path pathLength="1" d="M44 51 L52 58 L60 50 L66 56"/><path pathLength="1" d="M100 30 V4 L122 10 L100 16"/></svg>
+  <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H1440 V90 L1320 40 L1220 100 L1100 30 L980 110 L860 50 L740 120 L620 60 L500 130 L380 70 L260 120 L140 60 L0 110Z" fill="#000"/>
+    <path d="M0 200 L120 120 L200 150 L320 80 L420 140 L540 90 L660 160 L780 100 L900 150 L1040 70 L1160 140 L1300 90 L1440 150 V200Z" fill="#2c4d57" opacity=".7"/>
+    <path d="M320 80 L300 100 L314 98 L322 106 L332 96Z M1040 70 L1020 92 L1034 90 L1044 98 L1056 88Z M540 90 L526 104 L538 102 L546 110Z" fill="#dfe8ee" opacity=".8"/>
+  </svg>
+  <div class="wrap">
+    <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
+    <div class="two">
+      <div>
+        <p class="lede">Walk The Summit is the student-led organisation I started to close part of the gap between city and mountain schools. We raise money through crowdfunding and CSR partnerships to equip schools with computer labs, interactive panels and Wi-Fi.</p>
+        <p class="lede">Then we use those rooms for online and hybrid sessions in spoken English, communication, leadership, digital literacy and employability, taught by young volunteers and guest mentors from India and abroad. Our volunteers are students too, so the kids meet mentors close to their own age.</p>
+        <p><a class="hlink" href="https://walkthesummit.org/">Visit walkthesummit.org</a></p>
+      </div>
+      <ul class="places">
+        <li><b>Village schools near Mussoorie</b>Digital classrooms, computer labs and transport in the hills of Uttarakhand.</li>
+        <li><b>Aasraa Trust, Dehradun</b>Communication, leadership and employability workshops for children in shelter homes.</li>
+        <li><b>Dor Foundation</b>English communication and professional readiness for first-generation college students.</li>
+        <li><b>Ramnagar, Uttarakhand</b>English and employability workshops for grades 6 to 12.</li>
+        <li><b>Dharamshala, Himachal Pradesh</b>Confidence, communication and foundational learning with Gaddi tribal children.</li>
+      </ul>
+    </div>
+
+    <div class="busstory">
+      <figure class="pol tape" style="--r:-3deg;--a:1/1"><img src="img/bus.jpg" alt="Schoolchildren with balloons and a thank-you sign in front of the new yellow school bus"><figcaption>The day the bus arrived</figcaption></figure>
+      <figure class="pol tape" style="--r:2.5deg;--a:3/4"><img src="img/busfront.jpg" alt="Front of the yellow Force Trax mini school bus on a mountain road"><figcaption>Ready for the hill roads</figcaption></figure>
+      <div class="txt">
+        <h3>A school bus for kids who walked 8 to 10 km</h3>
+        <p>Many children at our partner school near Kempty Falls, Mussoorie, walked 8 to 10 kilometres a day over steep mountain paths to reach class. I connected the school with a corporate CSR partner, and the <mark>₹15 lakh (about $16K) partnership</mark> funded a mini school bus along with computer labs, interactive panels and Wi-Fi.</p>
+        <p style="margin:0">The bus now brings students in from remote villages every day, and attendance has improved.</p>
+      </div>
+    </div>
+
+    <div class="lab">
+      <img src="img/lab.jpg" alt="Before and after: an empty storeroom turned into a computer lab with desktops and an interactive panel">
+      <div><h3>From storeroom to computer lab</h3><p>The same room, before and after. Labs like this one are where our online sessions with mentors from across India and abroad happen.</p></div>
+    </div>
+
+    <div class="board">
+      <h3>From our classrooms</h3>
+      <div class="grid4" id="board"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band mm" id="medimate">
+  <svg class="doodle" style="left:45%;top:50px;width:150px" viewBox="0 0 160 100" aria-hidden="true"><path pathLength="1" d="M80 72 C30 42 34 8 58 12 C70 14 77 24 80 30 C83 24 90 14 102 12 C126 8 130 42 80 72Z"/><path pathLength="1" d="M0 92 H48 l6 -14 l8 24 l6 -14 l6 4 H160"/></svg>
+  <div class="wrap mmgrid">
+    <div>
+      <div class="mmhead"><img src="img/mm-logo.png" alt="MediMate logo"><div class="sh" style="margin:0"><h2>MediMate</h2><p style="color:#7fe0f0">simplifying healthcare, since May 2023</p></div></div>
+      <p class="lede">Big hospitals in India have software for patient records. The doctor running a small clinic down the road usually doesn't, because it's too expensive or too complicated. MediMate is an Android app I designed and built for them: patient records, e-prescriptions and appointments in one place on the doctor's phone.</p>
+      <div class="stat"><strong>42.5%</strong><p>of illnesses treated in India are treated by a private doctor or clinic, more than by any other kind of provider.<small>NSS 75th round, Health (2017–18), MoSPI</small></p></div>
+      <ul class="feat">
+        <li><b>Patient records</b>History, conditions, tests and notes</li>
+        <li><b>E-prescriptions</b>Typed, and shared on WhatsApp</li>
+        <li><b>Appointments</b>The day slot by slot, with reminders</li>
+        <li><b>Medlines</b>Short medical news reads for doctors</li>
+      </ul>
+      <div class="ranks"><span><b>39th</b> of 9,000+, ATL Tinkerpreneur 2023</span><span><b>Top 100</b> teams, Atal Catalysts at ISB</span><span><b>Top 500</b> of 300,000+, CBSE Youth Ideathon 2025</span></div>
+      <p class="small">I designed and prototyped MediMate myself, learning as I went, then wrote its business plan and pitched it at national competitions. It's a working prototype and not yet launched.</p>
+      <a class="hlink" href="https://sites.google.com/view/medimate">Visit the MediMate site</a>
+    </div>
+    <div class="phones" aria-label="MediMate app screens">
+      <img src="img/mm-profile.webp" alt="MediMate patient profile screen">
+      <img src="img/mm-home.webp" alt="MediMate home screen with patients, e-prescriptions, next appointment and Medlines">
+      <img src="img/mm-appts.webp" alt="MediMate appointments screen">
+    </div>
+  </div>
+</section>
+
+<section class="band ventures" id="work">
+  <svg class="doodle" style="right:4%;top:44px;width:150px" viewBox="0 0 160 100" aria-hidden="true"><path pathLength="1" d="M10 52 L150 10 L96 88 L76 62Z M150 10 L76 62 L78 86 L90 72"/><path pathLength="1" d="M4 96 Q30 70 62 76"/></svg>
+  <div class="wrap">
+    <div class="sh"><h2>Other things I've built</h2><p>mostly learned on the job</p></div>
+    <div class="cards">
+      <article class="card" style="--r:-1deg">
+        <h3>The Money Thesis</h3>
+        <p class="tag">Co-founder</p>
+        <img src="img/tmt.jpg" alt="An online Money Thesis session with participants on a video call">
+        <p>A financial-literacy initiative I started with help from industry professionals. Our online workshops pass on what I learned about how capital is raised, priced and lent, including at my SRCC finance fellowship.</p>
+      </article>
+      <article class="card" style="--r:1.2deg">
+        <h3>Teach A Man To Fish</h3>
+        <p class="tag">Director, Aug 2023 to Jun 2024</p>
+        <p>Led a student-run startup in the School Enterprise Challenge that made $1,600 in profit.</p>
+      </article>
+      <article class="card" style="--r:-1.4deg">
+        <h3>Research in progress</h3>
+        <p class="tag">Economics</p>
+        <p>A paper on whether microfinance, self-help groups and skill development can build local enterprises and slow out-migration from Himalayan villages, with lessons from rural models abroad.</p>
+      </article>
+    </div>
+    <div class="journal">
+      <div class="sh" style="margin-bottom:10px"><h2 style="font-size:clamp(30px,4vw,42px)">Logbook</h2><p>internships, fellowships and programmes</p></div>
+      <ol id="log"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band hon" id="honours">
+  <svg class="doodle" style="right:4%;top:44px;width:80px" viewBox="0 0 100 140" aria-hidden="true"><path pathLength="1" d="M30 5 L50 55 L70 5"/><path pathLength="1" d="M80 88 A30 30 0 1 1 20 88 A30 30 0 1 1 80 88"/><path pathLength="1" d="M50 72 L55 83 L67 83 L57 90 L61 102 L50 95 L39 102 L43 90 L33 83 L45 83Z"/></svg>
+  <div class="wrap">
+    <div class="sh"><h2>Honours</h2><p>for me and for Walk The Summit</p></div>
+    <div class="rdc">
+      <figure class="pol tape" style="--r:-3deg;--a:3/4;--p:50% 25%"><img src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade 2026"><figcaption>Kartavya Path, 2026</figcaption></figure>
+      <figure class="pol tape" style="--r:2deg;--a:3/4"><img src="img/invites.jpg" alt="Official Republic Day 2026 invitation cards"><figcaption>The invitations</figcaption></figure>
+      <figure class="pol tape" style="--r:-1.5deg;--a:3/4;--p:50% 60%"><img src="img/dj.jpg" alt="Dainik Jagran Delhi page with a report on the Republic Day invitees"><figcaption>In Dainik Jagran</figcaption></figure>
+      <div class="txt">
+        <h3>Special Guest, Republic Day Parade 2026</h3>
+        <p>I was one of 100 students selected nationwide as National Invitees of the Atal Innovation Mission, NITI Aayog, for youth innovation, and watched the parade on Kartavya Path as a Special Guest.</p>
+      </div>
+    </div>
+    <div class="scpcr">
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/><path d="M60 30 l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="currentColor"/><text x="60" y="96" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="currentColor">2025</text></svg></div>
+      <div>
+        <p class="kick">Recognised by the State</p>
+        <h3>Uttarakhand State Commission for Protection of Child Rights</h3>
+        <p>In August 2025 the Commission's Chairperson, Dr. Geeta Khanna, wrote an official letter on Commission letterhead endorsing Walk The Summit for advancing child rights through education in Uttarakhand. For a student-run project, having the state body for children's rights stand behind our work is the recognition that matters most to me.</p>
+      </div>
+    </div>
+    <div class="tix">
+      <div class="tk"><span class="yr">2025</span><div><h3>The Young Change Makers Award</h3><p>All India Institute of Medical Sciences, New Delhi</p></div></div>
+      <div class="tk"><span class="yr">2025</span><div><h3>Junior Astitva Samman Award</h3><p>PHD Chamber of Commerce and Industry (PHDCCI)</p></div></div>
+    </div>
+    <div class="awph">
+      <figure class="pol tape" style="--r:-2deg"><img src="img/phd.jpg" alt="Receiving the Junior Astitva Samman 2025 on stage at PHDCCI"><figcaption>Junior Astitva Samman, PHDCCI</figcaption></figure>
+      <figure class="pol tape" style="--r:1.5deg"><img src="img/phdgroup.jpg" alt="Award winners holding certificates on stage at PHDCCI"><figcaption>With the 2025 awardees</figcaption></figure>
+      <figure class="pol tape" style="--r:3deg;--a:3/4"><img src="img/aiims.jpg" alt="Holding award plaques beside the MATE Excellence Awards 2025 banner at AIIMS New Delhi"><figcaption>AIIMS New Delhi</figcaption></figure>
+    </div>
+    <div class="press">
+      <div class="txt">
+        <div class="sh" style="margin-bottom:8px"><h2 style="font-size:clamp(32px,4.4vw,48px)">In the papers</h2></div>
+        <p class="lede">Walk The Summit and my Republic Day invitation were covered by national and regional newspapers, in English and Hindi. Tap a paper to read its clipping.</p>
+        <ul class="chips" id="chips"></ul>
+      </div>
+      <figure class="pol tape" style="--r:2deg;--a:1/1"><img src="img/press.jpg" alt="Hindi newspaper clippings about Walk The Summit"><figcaption>Dainik Bhaskar and Garhwal Samachar</figcaption></figure>
+      <figure class="pol tape" style="--r:-2deg;--a:3/4;--p:50% 20%"><img src="img/ht.jpg" alt="Hindustan Times page with a report on the Republic Day programme"><figcaption>Hindustan Times</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band school" id="school">
+  <svg class="doodle" style="right:5%;top:40px;width:70px" viewBox="0 0 90 170" aria-hidden="true"><path pathLength="1" d="M45 95 C20 95 15 115 25 125 C10 135 12 165 45 165 C78 165 80 135 65 125 C75 115 70 95 45 95Z"/><path pathLength="1" d="M40 112 V15 H50 V112 M38 15 L36 2 H54 L52 15"/><path pathLength="1" d="M53 135 A8 8 0 1 1 37 135 A8 8 0 1 1 53 135"/></svg>
+  <div class="wrap">
+    <div class="sh"><h2>School</h2><p>class of 2027</p></div>
+    <div class="edu two">
+      <div>
+        <h3>Bal Bharati Public School, Rohini, Delhi</h3>
+        <p>Class 12 (CBSE), Commerce with Mathematics and Artificial Intelligence. Class 10: 93.2%.</p>
+        <ul><li>Vice President, Student Council</li><li>Director, Entrepreneurship Cell</li><li>Lead Guitarist, School Orchestra</li><li>Founding Member, SDG Society and Literature Club</li></ul>
+      </div>
+      <div>
+        <p class="h">Certificates</p>
+        <ul><li>Financial Markets, Yale University</li><li>Narrative Economics, Yale University</li><li>Fundamentals of Financial Analysis, London Business School</li><li>EF SET English Certificate, C2 Proficient</li></ul>
+        <p class="h" style="margin-top:34px">Good at</p>
+        <p style="margin:0">Fundraising and CSR partnerships, business strategy, financial analysis, project management, community outreach, events and public speaking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="connect">
+  <svg class="doodle" style="right:6%;top:60px;width:110px" viewBox="0 0 120 125" aria-hidden="true"><path pathLength="1" d="M20 50 H90 L84 105 Q55 115 26 105Z"/><path pathLength="1" d="M90 60 C110 60 110 88 86 88"/><path pathLength="1" d="M42 40 q-8 -10 0 -20 q8 -10 0 -20 M64 40 q-8 -10 0 -20 q8 -10 0 -20"/><path pathLength="1" d="M8 114 Q55 126 102 114"/></svg>
+  <svg id="stars" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:70%;z-index:1"></svg>
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="lede">I'm looking for a place to study business and finance properly, so I can learn how money can widen opportunity instead of narrowing it, and take that back to the hills. To talk about Walk The Summit, MediMate or anything here, reach me on any of these.</p>
+    <div class="contact">
+      <a href="mailto:krishiv.uniyal@gmail.com"><small>Email</small><b>krishiv.uniyal@gmail.com</b></a>
+      <a href="https://www.linkedin.com/in/krishiv-uniyal"><small>LinkedIn</small><b>linkedin.com/in/krishiv-uniyal</b></a>
+      <a href="https://www.instagram.com/krishiv.uniyal/"><small>Instagram</small><b>@krishiv.uniyal</b></a>
+      <a href="https://www.instagram.com/walkthesummit/"><small>Walk The Summit on Instagram</small><b>@walkthesummit</b></a>
+      <a href="https://walkthesummit.org/"><small>Website</small><b>walkthesummit.org</b></a>
+    </div>
+  </div>
+  <svg class="skyline" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 200 L120 110 L190 150 L300 60 L380 130 L470 90 L560 160 L640 120 L720 190 L720 260 L0 260Z" fill="#26325a"/>
+    <path d="M300 60 L284 78 L296 76 L304 84 L314 74Z M470 90 L458 104 L468 102 L476 110Z M120 110 L108 122 L118 120 L126 128Z" fill="#c9d3f0"/>
+    <path d="M0 230 C100 200 220 210 320 222 C420 234 520 205 640 214 C700 218 740 226 780 232 L780 260 L0 260Z" fill="#1a2344"/>
+    <g fill="#ffd27a"><circle cx="210" cy="226" r="2.5"/><circle cx="380" cy="230" r="2.5"/><circle cx="520" cy="218" r="2.5"/><circle cx="460" cy="224" r="2"/></g>
+    <g fill="#141b36">
+      <path d="M1180 260 L1186 70 L1196 70 L1202 260Z"/><path d="M1186 70 L1188 46 L1194 46 L1196 70Z"/><path d="M1189 46 L1191 34 L1193 46Z"/>
+      <path d="M880 260 V200 H1010 V260Z M905 260 V226 A40 40 0 0 1 985 226 V260Z" fill-rule="evenodd"/><rect x="896" y="186" width="98" height="16"/>
+      <path d="M1290 260 Q1300 210 1330 196 Q1360 210 1370 260Z"/>
+      <path d="M760 260 V230 H840 V260Z M780 230 A20 20 0 0 1 820 230Z"/>
+      <rect x="1030" y="214" width="26" height="46"/><rect x="1060" y="196" width="22" height="64"/><rect x="1086" y="222" width="30" height="38"/><rect x="1210" y="206" width="28" height="54"/><rect x="1242" y="224" width="36" height="36"/><rect x="1380" y="210" width="40" height="50"/>
+    </g>
+    <g fill="#ffd27a" opacity=".9" id="windows"></g>
+    <rect x="720" y="238" width="720" height="5" fill="#2a3566"/>
+    <g transform="translate(860 228)"><rect width="150" height="12" rx="5" fill="#2d3a6e"/><g fill="#ffe7a8"><rect x="10" y="3" width="14" height="5"/><rect x="32" y="3" width="14" height="5"/><rect x="54" y="3" width="14" height="5"/><rect x="76" y="3" width="14" height="5"/><rect x="98" y="3" width="14" height="5"/><rect x="120" y="3" width="14" height="5"/></g></g>
+  </svg>
+</section>
+<dialog class="lb" id="lb" aria-label="Enlarged picture"><button class="lbx" type="button" aria-label="Close">×</button><img src="" alt=""><p></p></dialog>
+<footer><span>Dream higher than the peaks around you.</span>Krishiv Uniyal, Delhi and Uttarakhand, India</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svgNS='http://www.w3.org/2000/svg';
+
+// prayer flags
+const cols=['#3d6fb6','#fbf4e6','#c8372a','#3f8a4f','#f0b429'];
+const sag=x=>8+44*(1-((x-720)/720)**2);
+let f=`<path d="M0 8 Q720 96 1440 8" fill="none" stroke="#fbf4e6" stroke-width="1.4" opacity=".7"/>`;
+for(let i=0;i<42;i++){const x=14+i*34,y=sag(x+11)-1;f+=`<rect class="sway" x="${x}" y="${y.toFixed(1)}" width="22" height="24" fill="${cols[i%5]}" style="--s:${(-(i%7)*0.5).toFixed(1)}s;--d:${(0.1+Math.abs(i-21)*0.03).toFixed(2)}s"/>`}
+document.getElementById('flags').innerHTML=f;
+
+// deodar pines on the mid ridge
+let p='';
+[[40,300,1],[70,292,.8],[110,282,1.2],[180,268,.9],[205,272,1.1],[330,262,1],[360,250,.8],[560,268,1],[600,278,1.2],[640,282,.9],[700,286,1]].forEach(([x,y,s])=>{
+ const h=60*s,w=22*s;p+=`<path d="M${x} ${y-h} L${x+w/2} ${y-h*0.55} L${x+w*0.3} ${y-h*0.55} L${x+w*0.7} ${y-h*0.15} L${x+w*0.35} ${y-h*0.15} L${x+w*0.8} ${y+4} L${x-w*0.8} ${y+4} L${x-w*0.35} ${y-h*0.15} L${x-w*0.7} ${y-h*0.15} L${x-w*0.3} ${y-h*0.55} L${x-w/2} ${y-h*0.55}Z"/><path d="M${x} ${y-h} L${x+w/2} ${y-h*0.55} L${x+w*0.3} ${y-h*0.55} L${x+w*0.7} ${y-h*0.15} L${x+w*0.35} ${y-h*0.15} L${x+w*0.8} ${y+4} L${x} ${y+4}Z" fill="#2a4744"/>`});
+
+
+// marigolds in the foreground
+let m='';for(let i=0;i<34;i++){const x=20+i*42+(i%3)*9,y=362+(i%4)*8;m+=`<circle cx="${x}" cy="${y}" r="${5+(i%3)}" fill="${i%2?'#f2a531':'#e8702a'}"/><circle cx="${x}" cy="${y}" r="2" fill="#b54a1a"/>`}
+
+
+// stars and city windows
+let st='';for(let i=0;i<70;i++){const x=(i*137.5)%100,y=(i*53.3)%100;st+=`<circle class="twinkle" style="animation-delay:-${(i%9)*0.4}s" cx="${x.toFixed(1)}%" cy="${y.toFixed(1)}%" r="${(i%3)*0.5+0.6}" fill="#fff" opacity="${0.35+(i%4)*0.15}"/>`}
+document.getElementById('stars').innerHTML=st;
+let w='';[[1030,214,26,46],[1060,196,22,64],[1086,222,30,38],[1210,206,28,54],[1242,224,36,36],[1380,210,40,50]].forEach(([x,y,bw,bh],k)=>{for(let yy=y+6;yy<y+bh-6;yy+=9)for(let xx=x+4;xx<x+bw-4;xx+=8){if((xx*7+yy*3+k)%5<3)w+=`<rect x="${xx}" y="${yy}" width="3.5" height="4"/>`}});
+document.getElementById('windows').innerHTML=w;
+
+
+// ---- journey ----
+const land=document.getElementById('land');
+let L='';
+// far mountains (left) fading into plains (right)
+L+='<path d="M0 330 L120 200 L210 250 L330 120 L440 220 L560 150 L680 250 L800 180 L930 270 L1060 210 L1200 300 L1400 290 L1600 330 L6000 340 L6000 560 L0 560Z" fill="#b7a3c9" opacity=".75"/>';
+L+='<path d="M330 120 L306 146 L320 144 L330 156 L342 142 L358 150Z M560 150 L542 170 L556 168 L566 178 L578 166Z M120 200 L104 216 L116 214 L126 222Z M800 180 L784 196 L796 194 L806 202Z" fill="#fff"/>';
+L+='<path d="M0 400 C150 340 300 330 460 360 C620 390 760 330 900 350 C1040 370 1200 400 1400 395 C1800 390 2400 405 6000 400 L6000 560 L0 560Z" fill="#6f9a7f"/>';
+// pines on the hills
+for(let i=0;i<26;i++){const x=30+i*52+(i%3)*14,y=372+(i%4)*10,h=56+(i%3)*14,w=h*0.38;L+=`<path d="M${x} ${y-h} L${x+w*0.5} ${y-h*0.5} L${x+w*0.3} ${y-h*0.5} L${x+w*0.75} ${y} L${x-w*0.75} ${y} L${x-w*0.3} ${y-h*0.5} L${x-w*0.5} ${y-h*0.5}Z" fill="${i%2?'#2f5547':'#3b6655'}"/>`}
+// hill cottage and school
+L+='<g transform="translate(560 300)"><rect y="30" width="90" height="56" fill="#f3e3cf"/><path d="M-10 32 L45 0 L100 32Z" fill="#b4472f"/><rect x="38" y="54" width="16" height="32" fill="#7b4a2a"/><rect x="12" y="44" width="16" height="14" fill="#ffd27a"/><rect x="62" y="44" width="16" height="14" fill="#ffd27a"/></g>';
+// prayer flags between two poles
+L+='<path d="M180 250 Q300 300 420 250" stroke="#fff" fill="none"/>';
+for(let i=0;i<10;i++){const x=190+i*22,t=(x-180)/240,y=250+50*4*t*(1-t)*0.5;L+=`<rect x="${x}" y="${y}" width="14" height="16" fill="${cols[i%5]}"/>`}
+// the road
+L+='<path d="M0 470 C600 460 1200 480 1800 470 C2600 458 3400 476 6000 468 L6000 560 L0 560Z" fill="#8a7a66"/>';
+L+='<path d="M0 500 C600 492 1200 510 1800 500 C2600 490 3400 506 6000 498" stroke="#f6e7c9" stroke-width="5" stroke-dasharray="30 26" fill="none"/>';
+// the bus parked on the road
+L+='<g transform="translate(1720 400)"><rect width="150" height="66" rx="14" fill="#f2b31f"/><rect x="10" y="10" width="34" height="24" rx="4" fill="#bfe1f2"/><rect x="52" y="10" width="34" height="24" rx="4" fill="#bfe1f2"/><rect x="94" y="10" width="44" height="24" rx="4" fill="#bfe1f2"/><rect y="44" width="150" height="6" fill="#1d2433" opacity=".25"/><circle cx="34" cy="68" r="14" fill="#1d2433"/><circle cx="34" cy="68" r="5" fill="#ccc"/><circle cx="118" cy="68" r="14" fill="#1d2433"/><circle cx="118" cy="68" r="5" fill="#ccc"/><text x="75" y="42" text-anchor="middle" font-family="Kalam" font-size="12" font-weight="700" fill="#1d2433">SCHOOL BUS</text></g>';
+// Delhi skyline from 2500 onwards
+L+='<rect x="2400" y="250" width="2000" height="220" fill="url(#none)" opacity="0"/>';
+L+='<g transform="translate(2650 0)"><path d="M-30 470 L-19 150 L19 150 L30 470Z" fill="#b8553f"/><path d="M-19 150 L-14 100 L14 100 L19 150Z" fill="#c96a52"/><path d="M-14 100 L-10 72 L10 72 L14 100Z" fill="#e3dacb"/><path d="M-7 72 L0 52 L7 72Z" fill="#a8483a"/><g fill="#7b3127"><rect x="-28" y="400" width="56" height="9"/><rect x="-25" y="310" width="50" height="9"/><rect x="-22" y="225" width="44" height="8"/><rect x="-17" y="146" width="34" height="6"/></g></g>';
+L+='<g transform="translate(3150 0)"><rect x="-110" y="330" width="220" height="140" fill="#dcbf9f"/><rect x="-110" y="330" width="60" height="140" fill="#cba783"/><path d="M-46 470 V390 A46 46 0 0 1 46 390 V470Z" fill="#6f8db0"/><rect x="-122" y="312" width="244" height="22" fill="#e9d2b8"/><rect x="-88" y="288" width="176" height="26" fill="#dcbf9f"/><path d="M-30 288 A30 18 0 0 1 30 288Z" fill="#cba783"/><text x="0" y="326" text-anchor="middle" font-family="Kalam" font-size="13" fill="#7b5a3a">INDIA</text></g>';
+L+='<g transform="translate(3700 0)"><path d="M-110 470 Q-95 395 -48 380 Q-56 425 -30 470Z" fill="#f4efe8"/><path d="M110 470 Q95 395 48 380 Q56 425 30 470Z" fill="#e2dbd2"/><path d="M-52 470 Q-55 375 0 330 Q55 375 52 470Z" fill="#fbf8f2"/><path d="M0 330 Q55 375 52 470 L16 470 Q22 395 0 330Z" fill="#e8e1d8"/></g>';
+// a college gate at the end, with a flag and a question mark
+L+='<g transform="translate(4180 0)"><rect x="-90" y="300" width="22" height="170" fill="#7b3127"/><rect x="68" y="300" width="22" height="170" fill="#7b3127"/><path d="M-100 300 Q0 230 100 300 L100 318 Q0 250 -100 318Z" fill="#8e3a2f"/><rect x="-2" y="170" width="4" height="80" fill="#1d2433"/><path d="M2 172 L60 186 L2 200Z" fill="#f2a531"/><text x="0" y="292" text-anchor="middle" font-family="Kalam" font-size="40" font-weight="700" fill="#fff">?</text></g>';
+// kites over Delhi
+L+='<g><path d="M2900 120 L2920 150 L2900 180 L2880 150Z" fill="#e8483a"/><path d="M2900 180 q12 22 -4 40 q-14 16 2 34" stroke="#fff" stroke-width="2" fill="none"/></g><g><path d="M3450 90 L3466 112 L3450 134 L3434 112Z" fill="#2f6fd0"/><path d="M3450 134 q10 18 -3 32" stroke="#fff" stroke-width="2" fill="none"/></g>';
+land.innerHTML=L;
+
+const stops=[
+ [300,'Mussoorie','Where it starts','I grew up in the hills, where talented kids had little to learn with.'],
+ [880,'May 2023','MediMate','Started building an app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur, then Atal Catalysts at ISB.'],
+ [1320,'Aug 2023','Teach A Man To Fish','Led a student startup in the School Enterprise Challenge to $1,600 in profit.'],
+ [1960,'May 2024','Walk The Summit','Founded it. Computer labs, Wi-Fi, mentors and later a school bus for mountain schools.'],
+ [2420,'2025','A big year','SRCC finance fellowship, the AIIMS and PHDCCI awards, and the SCPCR endorsement.'],
+ [3150,'Jan 2026','Republic Day','Special Guest at the parade in Delhi, one of 100 students chosen nationwide.'],
+ [3640,'2026','Still climbing','HundrED Youth Ambassador, an internship in the hills and 2,500+ students reached.'],
+ [4060,'2027','The next summit','Business and finance at college. Then back to the hills with what I learn.']
+];
+const track=document.getElementById('track');
+stops.forEach(([x,d,t,txt],i)=>{const el=document.createElement('div');el.className='sign';el.style.left=(x-125)+'px';el.style.bottom=(i%2?250:210)+'px';el.innerHTML=`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`;track.appendChild(el)});
+
+const J=document.getElementById('journey'),stick=J.querySelector('.jstick'),bar=document.getElementById('jbar'),walker=document.getElementById('walker');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const skies=[[2,40,35,64,128,108],[110,170,150,246,212,150],[4,40,36,190,130,80]];
+const signs=[...track.querySelectorAll('.sign')],px=[...document.querySelectorAll('.hero .px')],heroEl=document.querySelector('.hero');
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+let tmr;
+function onScroll(){
+  if(reduce)return;
+  const y=scrollY;if(y<heroEl.offsetHeight)px.forEach(g=>g.style.transform=`translateY(${(y*g.dataset.d).toFixed(1)}px)`);
+  const r=J.getBoundingClientRect(),total=J.offsetHeight-stick.offsetHeight;
+  const prog=Math.min(1,Math.max(0,-r.top/total));
+  const sc=Math.min(1,stick.offsetHeight/640);
+  const wx=stick.offsetWidth*0.24+35,T=prog*(4180*sc-wx);
+  track.style.transform=`translateX(${-T}px) scale(${sc})`;
+  walker.style.transform=`scale(${Math.max(.7,sc)})`;walker.style.transformOrigin='50% 100%';
+  bar.style.width=(prog*100)+'%';
+  signs.forEach(el=>{const c=(parseFloat(el.style.left)+125)*sc;el.classList.toggle('here',Math.abs(c-T-wx)<170*sc)});
+  const k=prog<.5?0:1,t=prog<.5?prog*2:(prog-.5)*2,c=mix(skies[k],skies[k+1],t);
+  stick.style.setProperty('--sky1',`rgb(${c[0]},${c[1]},${c[2]})`);stick.style.setProperty('--sky2',`rgb(${c[3]},${c[4]},${c[5]})`);
+  if(r.top<=0&&r.bottom>=stick.offsetHeight){walker.classList.add('walking');clearTimeout(tmr);tmr=setTimeout(()=>walker.classList.remove('walking'),180)}
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+const photos=[
+ ['valley','Open-air class on a hilltop','4/3'],
+ ['books','Book day with the little ones','3/4','50% 40%'],
+ ['kits','New WTS learning kits','4/3'],
+ ['circle','Circle time on the terrace','4/3'],
+ ['placards','Our first school event','4/3'],
+ ['smart','A smart-class session','4/3'],
+ ['aasraa-g','Workshop at Aasraa Trust','1/1'],
+ ['aasraa-b','Hands-on session at Aasraa','3/4'],
+ ['kits2','Kits and big smiles','4/3'],
+ ['volunteers','A full hall in Uttarakhand','4/3'],
+ ['virtual','Mentors teaching over video','4/3'],
+ ['dharamshala','Live class in Dharamshala','4/3'],
+ ['trees','Tree plantation drive','4/3'],
+ ['football','Football break','1/1'],
+ ['games','Games day in the hills','3/4'],
+ ['smile','Spoken-English champs','4/3'],
+ ['hall','Workshop with a view','4/3'],
+ ['aasraa-class','Online class at Aasraa','16/9'],
+ ['uniform','Partner school, Uttarakhand','16/9'],
+ ['hillschool','School on the hillside','16/9']
+];
+const rot=[-3,2,-1.5,2.5,-2,1.5,3,-2.5,1,-1,2,-3,1.5,-2,2.5,-1,2,-2,1,-1.5];
+document.getElementById('board').innerHTML=photos.map(([s,c,a,pp],i)=>`<figure class="pol pin" style="--r:${rot[i]}deg;--a:${a};--p:${pp||'50% 50%'}"><img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+
+const log=[
+ ['Apr to May 2026','Business Development Intern, The Himalayan Adventure Institute','Kempty Falls, Mussoorie. Worked with the director, a Tenzing Norgay National Adventure Award (Lifetime Achievement) recipient, on operations and business development.'],
+ ['Feb to Jun 2026','Youth Ambassador, HundrED','Selected from applicants in 90+ countries for a global education-innovation nonprofit.'],
+ ['Dec 2025 to Jan 2026','Young Changemakers Bootcamp, IIT Delhi','Design-thinking bootcamp on problem-solving, teamwork and turning ideas into real solutions.'],
+ ['Jul to Aug 2025','Finance Research Fellowship, SRCC','Shri Ram College of Commerce. Top 6% of applicants; trained by investment banking, VC and consulting professionals.'],
+ ['Apr to Oct 2025','ESL Instructor, ENGin','Taught conversational English to Ukrainian young people whose schooling was disrupted by the war.'],
+ ['Jun to Dec 2024','Event Coordinator, Youth Economics Initiative','Coordinated EconBowl ($1,500 prize pool), expert-led EconTalks and a financial-literacy outreach programme.']
+];
+document.getElementById('log').innerHTML=log.map(([d,t,pp])=>`<li><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(pp)}</p></div></li>`).join('');
+
+const outlets=[['Hindustan Times','ht'],['Dainik Jagran, Delhi','np-jagran-dl'],['Dainik Jagran, Uttarakhand','np-jagran-uk'],['Dainik Bhaskar, 2026','np-bhaskar26'],['Dainik Bhaskar, 2024','np-bhaskar24'],['Amar Ujala','np-amarujala'],['Punjab Kesari','np-punjabkesari'],['Delhi Darpan','np-delhidarpan'],['Garhwal Samachar','np-garhwal'],['The Hills of Mussoorie','np-hills'],['The Report Card','np-reportcard']];
+const tilt=[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2,-1.5];
+// doodles draw themselves when they come into view
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.doodle').forEach(d=>io.observe(d));
+// highlight the nav link for the section on screen
+const navl=[...document.querySelectorAll('nav .links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+navl.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
+document.getElementById('chips').innerHTML=outlets.map(([o,f],i)=>`<li style="--r:${tilt[i]}deg"><button type="button" data-full="img/${f}.jpg" data-cap="${esc(o)}">${esc(o)}</button></li>`).join('');
+// lightbox: click any photo or newspaper to see it big
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('p');
+function openLB(src,cap){lbi.src=src;lbi.alt=cap;lbc.textContent=cap;lb.showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-full]');if(b){openLB(b.dataset.full,b.dataset.cap);return}
+ const im=e.target.closest('.pol img,.lab img,.phones img,.card img');if(im){const f=im.closest('figure');openLB(im.currentSrc||im.src,(f&&f.querySelector('figcaption')?.textContent)||im.alt)}});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lbx'))lb.close()});
+}
+</script>
+</body>
+</html>
