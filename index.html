@@ -94,6 +94,34 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .jhint{position:absolute;right:max(5vw,16px);bottom:18px;z-index:4;font-family:var(--hand);font-size:18px;color:#fff;background:rgba(20,28,38,.6);padding:4px 12px;border-radius:999px;animation:nudge 1.4s ease-in-out infinite alternate}
 @keyframes nudge{to{translate:0 6px}}
 
+/* at a glance */
+.glance{background:#055b4e;padding:30px max(5vw,16px) 34px;border-bottom:1px solid rgba(236,230,216,.12)}
+.glance .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px 48px;align-items:center}
+.gb{grid-column:1/-1}
+@media(max-width:980px){.glance .wrap{grid-template-columns:minmax(0,1fr)}}
+.gl,.gn{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gl li{font-size:15px;color:#d8e6e2;display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:baseline;line-height:1.4}.gl b{font-family:var(--hand);font-size:21px;color:var(--marigold);font-weight:700}
+.gn{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gn li{font-size:13.5px;line-height:1.35;color:#d8e6e2}.gn strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(22px,2.3vw,28px);color:#fff;line-height:1.1;white-space:nowrap}
+@media(max-width:520px){.gn{grid-template-columns:minmax(0,1fr)}}
+.gb{display:flex;flex-wrap:wrap;gap:10px}
+.btn.cv{background:var(--marigold);color:#1d2433}
+.btn.ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.jskip{font-family:var(--hand);font-size:18px;color:#fff;background:var(--sand);padding:2px 12px;border-radius:999px;text-decoration:none}
+.jhead{justify-content:flex-start}.jhead h2{margin-right:auto}
+/* business and finance */
+.ev{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.ev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ev{grid-template-columns:minmax(0,1fr)}}
+.ev li{background:rgba(236,230,216,.06);border:1px solid rgba(236,230,216,.14);border-top:4px solid var(--marigold);border-radius:12px;padding:16px 16px 18px;font-size:15px;color:#d3d9e2}
+.ev strong{display:block;font-family:var(--display);font-weight:600;font-size:30px;color:#fff;line-height:1.1}
+.ev b{display:block;color:var(--marigold);font-family:var(--hand);font-size:21px;margin:4px 0}
+/* proof links */
+.proofs{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.proof{font:inherit;font-family:var(--hand);font-size:20px;color:var(--marigold);background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:4px;cursor:zoom-in}
+.tk .proof{color:var(--sand);font-size:18px;padding:2px 0 0}
+#board .extra{display:none}#board.all .extra{display:block}
+.more{font-family:var(--hand);font-size:22px;background:#fff3dc;color:#4e3119;border:0;border-radius:999px;padding:6px 22px;cursor:pointer}
 /* paper things */
 .pol{background:#fff;padding:10px 10px 0;box-shadow:0 14px 30px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));position:relative;margin:0;color:var(--ink);transition:transform .3s}
 .pol:hover{transform:rotate(0deg) scale(1.03);z-index:3}
@@ -270,7 +298,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 <nav aria-label="Sections"><div class="wrap">
   <b>Krishiv<i>.</i></b>
-  <div class="links"><a href="#about">about</a><a href="#journey">journey</a><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#work">work</a><a href="#honours">honours</a><a href="#connect">say hi</a></div>
+  <div class="links"><a href="#about">about</a><a href="#journey">journey</a><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#work">finance</a><a href="#honours">honours</a><a href="#connect">say hi</a></div>
 </div></nav>
 
 <header class="hero">
@@ -290,10 +318,24 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   <img class="pano-img px" data-d=".12" src="img/pano.jpg" alt="" aria-hidden="true">
 </header>
 
+<section class="glance" aria-label="At a glance"><div class="wrap">
+  <ul class="gl">
+    <li><b>Class of 2027</b>Class 12 (CBSE), Bal Bharati Public School, Delhi. Commerce with Maths and AI.</li>
+    <li><b>Wants to study</b>Business and finance</li>
+    <li><b>Founder</b>Walk The Summit (2024) and MediMate (2023)</li>
+  </ul>
+  <ul class="gn">
+    <li><strong>2,500+</strong>students reached through Walk The Summit</li>
+    <li><strong>₹16.6 lakh+</strong>raised in CSR and crowdfunding (about $18K)</li>
+    <li><strong>1 of 100</strong>national invitees, Republic Day 2026</li>
+  </ul>
+  <div class="gb"><a class="btn cv" href="files/Krishiv_Uniyal_CV.pdf" download>Download CV (PDF)</a><a class="btn ghost2" href="mailto:krishiv.uniyal@gmail.com">Email me</a></div>
+</div></section>
+
 
 <section class="journey" id="journey" aria-label="My journey so far">
   <div class="jstick">
-    <div class="jhead"><h2>The climb so far</h2><p>keep scrolling to walk with me</p></div>
+    <div class="jhead"><h2>The climb so far</h2><p>keep scrolling to walk with me</p><a class="jskip" href="#about">Skip the walk</a></div>
     <div class="jbar"><i id="jbar"></i></div>
     <div class="track" id="track">
       <svg id="land" viewBox="0 0 6000 560" aria-hidden="true"></svg>
@@ -355,7 +397,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div>
         <p class="lede">Walk The Summit is the student-led organisation I started to close part of the gap between city and mountain schools. We raise money through crowdfunding and CSR partnerships to equip schools with computer labs, interactive panels and Wi-Fi.</p>
         <p class="lede">Then we use those rooms for online and hybrid sessions in spoken English, communication, leadership, digital literacy and employability, taught by young volunteers and guest mentors from India and abroad. Our volunteers are students too, so the kids meet mentors close to their own age.</p>
-        <p><a class="hlink" href="https://walkthesummit.org/">Visit walkthesummit.org</a></p>
+        <p class="proofs"><a class="hlink" href="https://walkthesummit.org/">Visit walkthesummit.org</a><a class="hlink" href="https://www.instagram.com/walkthesummit/">See @walkthesummit</a><button type="button" class="proof" data-full="img/np-bhaskar24.jpg" data-cap="Dainik Bhaskar, 2024">In Dainik Bhaskar</button></p>
       </div>
       <ul class="places">
         <li><b>Village schools near Mussoorie</b>Digital classrooms, computer labs and transport in the hills of Uttarakhand.</li>
@@ -384,6 +426,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div class="board">
       <h3>From our classrooms</h3>
       <div class="grid4" id="board"></div>
+      <p style="text-align:center;margin:30px 0 0"><button type="button" class="more" id="moreph" aria-expanded="false">See all photos</button></p>
     </div>
   </div>
 </section>
@@ -416,7 +459,17 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 <section class="band ventures" id="work">
   <svg class="doodle" style="right:4%;top:44px;width:150px" viewBox="0 0 160 100" aria-hidden="true"><path pathLength="1" d="M10 52 L150 10 L96 88 L76 62Z M150 10 L76 62 L78 86 L90 72"/><path pathLength="1" d="M4 96 Q30 70 62 76"/></svg>
   <div class="wrap">
-    <div class="sh"><h2>Other things I've built</h2><p>mostly learned on the job</p></div>
+    <div class="sh"><h2>Why business and finance</h2><p>what Walk The Summit taught me about money</p></div>
+    <div class="why">
+      <p class="lede">Running Walk The Summit showed me that money decides who gets opportunity and who doesn't. As founder, I handled our fundraising, budgets, costings, purchasing and dealer negotiations myself. I want to study business and finance properly, so I can learn how capital can widen opportunity instead of narrowing it, and take that back to the hills.</p>
+      <ul class="ev">
+        <li><strong>₹15 lakh</strong><b>CSR partnership</b>Pitched and closed a corporate partnership that paid for computer labs, interactive panels, Wi-Fi and a school bus.</li>
+        <li><strong>₹1.6 lakh+</strong><b>Crowdfunding</b>Raised from strangers online, at fourteen, before any company took us seriously.</li>
+        <li><strong>Top 6%</strong><b>Finance Research Fellowship, SRCC</b>Trained by investment banking, VC and consulting professionals, Jul to Aug 2025.</li>
+        <li><strong>3 courses</strong><b>Finance and economics</b>Financial Markets and Narrative Economics (Yale), Fundamentals of Financial Analysis (London Business School).</li>
+      </ul>
+    </div>
+    <div class="sh" style="margin-top:clamp(56px,7vw,90px)"><h2 style="font-size:clamp(30px,4vw,44px)">Other things I've built</h2><p>mostly learned on the job</p></div>
     <div class="cards">
       <article class="card" style="--r:-1deg">
         <h3>The Money Thesis</h3>
@@ -453,6 +506,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div class="txt">
         <h3>Special Guest, Republic Day Parade 2026</h3>
         <p>I was one of 100 students selected nationwide as National Invitees of the Atal Innovation Mission, NITI Aayog, for youth innovation, and watched the parade on Kartavya Path as a Special Guest.</p>
+        <p class="proofs"><button type="button" class="proof" data-full="img/np-jagran-dl.jpg" data-cap="Dainik Jagran, Delhi">Read it in Dainik Jagran</button><button type="button" class="proof" data-full="img/np-amarujala.jpg" data-cap="Amar Ujala">Read it in Amar Ujala</button></p>
       </div>
     </div>
     <div class="scpcr">
@@ -464,8 +518,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       </div>
     </div>
     <div class="tix">
-      <div class="tk"><span class="yr">2025</span><div><h3>The Young Change Makers Award</h3><p>All India Institute of Medical Sciences, New Delhi</p></div></div>
-      <div class="tk"><span class="yr">2025</span><div><h3>Junior Astitva Samman Award</h3><p>PHD Chamber of Commerce and Industry (PHDCCI)</p></div></div>
+      <div class="tk"><span class="yr">2025</span><div><h3>The Young Change Makers Award</h3><p>All India Institute of Medical Sciences, New Delhi</p><button type="button" class="proof" data-full="img/aiims.jpg" data-cap="AIIMS New Delhi, 2025">See the photo</button></div></div>
+      <div class="tk"><span class="yr">2025</span><div><h3>Junior Astitva Samman Award</h3><p>PHD Chamber of Commerce and Industry (PHDCCI)</p><button type="button" class="proof" data-full="img/phd.jpg" data-cap="Junior Astitva Samman, PHDCCI">See the photo</button></div></div>
     </div>
     <div class="awph">
       <figure class="pol tape" style="--r:-2deg"><img src="img/phd.jpg" alt="Receiving the Junior Astitva Samman 2025 on stage at PHDCCI"><figcaption>Junior Astitva Samman, PHDCCI</figcaption></figure>
@@ -661,7 +715,10 @@ const photos=[
  ['hillschool','School on the hillside','16/9']
 ];
 const rot=[-3,2,-1.5,2.5,-2,1.5,3,-2.5,1,-1,2,-3,1.5,-2,2.5,-1,2,-2,1,-1.5];
-document.getElementById('board').innerHTML=photos.map(([s,c,a,pp],i)=>`<figure class="pol pin" style="--r:${rot[i]}deg;--a:${a};--p:${pp||'50% 50%'}"><img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+document.getElementById('moreph').addEventListener('click',e=>{const b=document.getElementById('board'),on=b.classList.toggle('all');e.target.textContent=on?'Show fewer':'See all photos';e.target.setAttribute('aria-expanded',on)});
+const best=['valley','kits','circle','dharamshala','smart','aasraa-b','virtual','games'];
+photos.sort((a,b)=>{const i=best.indexOf(a[0]),j=best.indexOf(b[0]);return (i<0?99:i)-(j<0?99:j)});
+document.getElementById('board').innerHTML=photos.map(([s,c,a,pp],i)=>`<figure class="pol pin${i>=8?' extra':''}" style="--r:${rot[i]}deg;--a:${a};--p:${pp||'50% 50%'}"><img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
 const log=[
  ['Apr to May 2026','Business Development Intern, The Himalayan Adventure Institute','Kempty Falls, Mussoorie. Worked with the director, a Tenzing Norgay National Adventure Award (Lifetime Achievement) recipient, on operations and business development.'],
