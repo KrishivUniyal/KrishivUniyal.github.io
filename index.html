@@ -81,8 +81,8 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .sign{position:absolute;width:250px;background:var(--paper);border:3px solid #6b4423;border-radius:10px;padding:12px 14px;box-shadow:0 8px 0 rgba(0,0,0,.18);font-size:15px;line-height:1.4;color:var(--ink);transition:scale .35s,rotate .35s;rotate:-1deg}
 .sign:nth-of-type(even){rotate:1.5deg}
 .sign.here{scale:1.06;rotate:0deg}
-.sign::after{content:"";position:absolute;left:50%;bottom:-70px;width:10px;height:70px;margin-left:-5px;background:#6b4423;z-index:-1}
-.sign time{display:block;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--sand);line-height:1.1}
+.sign::after{content:"";position:absolute;left:50%;bottom:calc(-1 * var(--post,70px));width:10px;height:var(--post,70px);margin-left:-5px;background:#6b4423;z-index:-1}
+.sign time{display:block;font-family:var(--hand);font-weight:700;font-size:21px;color:var(--sand);line-height:1.1}
 .sign b{display:block;font-size:16px;margin:2px 0}
 .walker{position:absolute;left:24%;bottom:58px;width:70px;height:120px;z-index:3}
 .walker .lg{transform-box:fill-box;transform-origin:50% 0}
@@ -571,7 +571,7 @@ document.getElementById('windows').innerHTML=w;
 const land=document.getElementById('land');
 let L='';
 // far mountains (left) fading into plains (right)
-L+='<path d="M0 330 L120 200 L210 250 L330 120 L440 220 L560 150 L680 250 L800 180 L930 270 L1060 210 L1200 300 L1400 290 L1600 330 L6000 340 L6000 560 L0 560Z" fill="#b7a3c9" opacity=".75"/>';
+L+='<path d="M0 330 L120 200 L210 250 L330 120 L440 220 L560 150 L680 250 L800 180 L930 270 L1060 210 L1200 300 L1400 290 L1600 330 L6000 340 L6000 560 L0 560Z" fill="#7f9fc4" opacity=".75"/>';
 L+='<path d="M330 120 L306 146 L320 144 L330 156 L342 142 L358 150Z M560 150 L542 170 L556 168 L566 178 L578 166Z M120 200 L104 216 L116 214 L126 222Z M800 180 L784 196 L796 194 L806 202Z" fill="#fff"/>';
 L+='<path d="M0 400 C150 340 300 330 460 360 C620 390 760 330 900 350 C1040 370 1200 400 1400 395 C1800 390 2400 405 6000 400 L6000 560 L0 560Z" fill="#6f9a7f"/>';
 // pines on the hills
@@ -598,17 +598,23 @@ L+='<g><path d="M2900 120 L2920 150 L2900 180 L2880 150Z" fill="#e8483a"/><path 
 land.innerHTML=L;
 
 const stops=[
- [300,'Mussoorie','Where it starts','I grew up in the hills, where talented kids had little to learn with.'],
- [880,'May 2023','MediMate','Started building an app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur, then Atal Catalysts at ISB.'],
- [1320,'Aug 2023','Teach A Man To Fish','Led a student startup in the School Enterprise Challenge to $1,600 in profit.'],
- [1960,'May 2024','Walk The Summit','Founded it. Computer labs, Wi-Fi, mentors and later a school bus for mountain schools.'],
- [2420,'2025','A big year','SRCC finance fellowship, the AIIMS and PHDCCI awards, and the SCPCR endorsement.'],
- [3150,'Jan 2026','Republic Day','Special Guest at the parade in Delhi, one of 100 students chosen nationwide.'],
- [3640,'2026','Still climbing','HundrED Youth Ambassador, an internship in the hills and 2,500+ students reached.'],
- [4060,'2027','The next summit','Business and finance at college. Then back to the hills with what I learn.']
+ ['Mussoorie','Where it starts','I grew up in the hills, where talented kids had very little to learn with.'],
+ ['May 2023 – Present','Founder, MediMate','An app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB (top 100 teams).'],
+ ['Aug 2023 – Jun 2024','Director, Teach A Man To Fish','Led a student startup in the School Enterprise Challenge to $1,600 in profit.'],
+ ['May 2024 – Present','Founder, Walk The Summit','A student-led non-profit bringing quality education to remote Himalayan villages.'],
+ ['Jun – Dec 2024','Youth Economics Initiative','Event Coordinator: EconBowl ($1,500 prize pool), EconTalks and financial-literacy outreach.'],
+ ['Apr – Oct 2025','ESL Instructor, ENGin','Taught conversational English to Ukrainian youth whose schooling was disrupted by the war.'],
+ ['Jul – Aug 2025','Finance Research Fellowship, SRCC','Top 6% of applicants; trained by investment banking, VC and consulting professionals.'],
+ ['2025','Recognition','Endorsed by the Uttarakhand SCPCR. AIIMS Young Change Makers Award. PHDCCI Junior Astitva Samman. Top 500 of 300,000+ in CBSE Youth Ideathon.'],
+ ['Dec 2025 – Jan 2026','Young Changemakers Bootcamp, IIT Delhi','Design thinking, teamwork and turning ideas into real-world solutions.'],
+ ['Jan 2026','National Invitee, AIM, NITI Aayog','One of 100 students nationwide; Special Guest at the Republic Day Parade.'],
+ ['Feb – Jun 2026','Youth Ambassador, HundrED','Selected from applicants across 90+ countries.'],
+ ['Apr – May 2026','The Himalayan Adventure Institute','Business Development Intern at Kempty Falls, Mussoorie, working directly with the director.'],
+ ['Today','Walk The Summit so far','2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh in CSR and ₹1.6 lakh+ crowdfunded.'],
+ ['2027','The next summit','Business and finance at college. Then back to the hills with what I learn.']
 ];
 const track=document.getElementById('track');
-stops.forEach(([x,d,t,txt],i)=>{const el=document.createElement('div');el.className='sign';el.style.left=(x-125)+'px';el.style.bottom=(i%2?250:210)+'px';el.innerHTML=`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`;track.appendChild(el)});
+stops.forEach(([d,t,txt],i)=>{const x=300+i*289;const el=document.createElement('div');el.className='sign';el.style.left=(x-125)+'px';const hb=i%2?340:180;el.style.bottom=hb+'px';el.style.setProperty('--post',(hb-80)+'px');el.innerHTML=`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`;track.appendChild(el)});
 
 const J=document.getElementById('journey'),stick=J.querySelector('.jstick'),bar=document.getElementById('jbar'),walker=document.getElementById('walker');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
