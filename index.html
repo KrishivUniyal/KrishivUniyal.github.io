@@ -243,8 +243,9 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .tk div{padding:14px 16px}
 .tk h3{font-size:17px;line-height:1.3;color:var(--ink)}
 .tk p{margin:6px 0 0;font-size:15px;color:var(--soft)}
-.awph{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:clamp(48px,6vw,70px);align-items:center}
-@media(max-width:760px){.awph{grid-template-columns:repeat(2,minmax(0,1fr))}.awph .pol:last-child{grid-column:1/-1;max-width:300px;margin:0 auto}}
+.tix{align-items:start}
+.awph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:28px;align-items:start}
+.awph.one{grid-template-columns:minmax(0,1fr);max-width:260px;margin-left:auto;margin-right:auto}
 .press{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:clamp(64px,8vw,100px)}
 @media(max-width:820px){.press{grid-template-columns:repeat(2,minmax(0,1fr))}.press .txt{grid-column:1/-1}}
 .chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:16px 0 0}
@@ -542,13 +543,19 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       </div>
     </div>
     <div class="tix">
-      <div class="tk"><span class="yr">2025</span><div><h3>The Young Change Makers Award</h3><p>All India Institute of Medical Sciences, New Delhi</p><button type="button" class="proof" data-full="img/aiims.jpg" data-cap="AIIMS New Delhi, 2025">See the photo</button></div></div>
-      <div class="tk"><span class="yr">2025</span><div><h3>Junior Astitva Samman Award</h3><p>PHD Chamber of Commerce and Industry (PHDCCI)</p><button type="button" class="proof" data-full="img/phd.jpg" data-cap="Junior Astitva Samman, PHDCCI">See the photo</button></div></div>
-    </div>
-    <div class="awph">
-      <figure class="pol tape" style="--r:-2deg"><img loading="lazy" src="img/phd.jpg" alt="Receiving the Junior Astitva Samman 2025 on stage at PHDCCI"><figcaption>Junior Astitva Samman, PHDCCI</figcaption></figure>
-      <figure class="pol tape" style="--r:1.5deg"><img loading="lazy" src="img/phdgroup.jpg" alt="Award winners holding certificates on stage at PHDCCI"><figcaption>With the 2025 awardees</figcaption></figure>
-      <figure class="pol tape" style="--r:3deg;--a:3/4"><img loading="lazy" src="img/aiims.jpg" alt="Holding award plaques beside the MATE Excellence Awards 2025 banner at AIIMS New Delhi"><figcaption>AIIMS New Delhi</figcaption></figure>
+      <div class="aw">
+        <div class="tk"><span class="yr">2025</span><div><h3>The Young Change Makers Award</h3><p>All India Institute of Medical Sciences, New Delhi</p></div></div>
+        <div class="awph one">
+          <figure class="pol tape" style="--r:2deg;--a:3/4"><img loading="lazy" src="img/aiims.jpg" alt="Holding award plaques beside the MATE Excellence Awards 2025 banner at AIIMS New Delhi"><figcaption>AIIMS New Delhi</figcaption></figure>
+        </div>
+      </div>
+      <div class="aw">
+        <div class="tk"><span class="yr">2025</span><div><h3>Junior Astitva Samman Award</h3><p>PHD Chamber of Commerce and Industry (PHDCCI)</p></div></div>
+        <div class="awph">
+          <figure class="pol tape" style="--r:-2deg"><img loading="lazy" src="img/phd.jpg" alt="Receiving the Junior Astitva Samman 2025 on stage at PHDCCI"><figcaption>On stage at PHDCCI</figcaption></figure>
+          <figure class="pol tape" style="--r:1.5deg"><img loading="lazy" src="img/phdgroup.jpg" alt="Award winners holding certificates on stage at PHDCCI"><figcaption>With the 2025 awardees</figcaption></figure>
+        </div>
+      </div>
     </div>
     <div class="press">
       <div class="txt">
