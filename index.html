@@ -677,7 +677,7 @@ const stops=[
  ['Feb – Jun 2026','Youth Ambassador, HundrED','Selected from applicants across 90+ countries.'],
  ['Apr – May 2026','The Himalayan Adventure Institute','Business Development Intern at Kempty Falls, Mussoorie, working directly with the director.'],
  ['Today','Walk The Summit so far','2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh in CSR and ₹1.6 lakh+ crowdfunded.'],
- ['2027','The next summit','Business and finance at college. Then back to the hills with what I learn.']
+ ['2027','The next summit?','']
 ];
 const track=document.getElementById('track');
 stops.forEach(([d,t,txt],i)=>{const x=300+i*289;const el=document.createElement('div');el.className='sign';el.style.left=(x-125)+'px';const hb=i%2?340:180;el.style.bottom=hb+'px';el.style.setProperty('--post',(hb-80)+'px');el.innerHTML=`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`;track.appendChild(el)});
