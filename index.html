@@ -150,6 +150,7 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .tally div{padding-top:18px}
 .tally strong{display:block;font-family:var(--hand);font-size:clamp(34px,4.2vw,48px);line-height:1.1;color:var(--marigold);white-space:nowrap}
 .tally span{font-size:15px;color:var(--dim)}
+@media(min-width:900px){.tally{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.55fr))}.tally strong{font-size:clamp(34px,3.6vw,44px)}}
 
 /* WTS: pine night into mountain teal */
 .wts{background:linear-gradient(180deg,#0b2140 0%,#08384a 50%,#055b4e 100%);padding-top:clamp(150px,17vw,230px)}
@@ -297,6 +298,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .phwrap{position:relative}
 .me{position:absolute;left:var(--x);top:var(--y);width:clamp(66px,21%,104px);aspect-ratio:1;translate:-50% -50%;border:3px solid #e0302a;border-radius:50% 46% 52% 48%;rotate:-8deg;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 .me i{position:absolute;left:100%;bottom:88%;font-style:normal;font-family:var(--hand);font-weight:700;font-size:26px;color:#ff4a3d;text-shadow:0 1px 4px rgba(0,0,0,.8);rotate:8deg}
+.usd{font-size:.55em;font-weight:500;opacity:.75;margin-left:.25em;white-space:nowrap;letter-spacing:0}
 /* loader */
 .loader{display:none}
 .js .loader{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(80% 60% at 50% 42%,#0d4a52 0%,#0b2a48 55%,#081a33 100%);transition:opacity .6s ease,visibility .6s}
@@ -441,8 +443,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div><strong>2,500+</strong><span>students reached directly</span></div>
       <div><strong>75+</strong><span>rural classrooms</span></div>
       <div><strong>800+</strong><span>hours of skills sessions</span></div>
-      <div><strong>₹15 lakh</strong><span>CSR partnerships (about $16K)</span></div>
-      <div><strong>₹1.6 lakh+</strong><span>crowdfunded (about $1.7K)</span></div>
+      <div><strong>₹15 lakh <small class="usd">$16K</small></strong><span>CSR partnerships</span></div>
+      <div><strong>₹1.6 lakh+ <small class="usd">$1.7K+</small></strong><span>crowdfunded</span></div>
     </div>
   </div>
 </section>
@@ -476,7 +478,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <figure class="pol tape" style="--r:2.5deg;--a:3/4"><img loading="lazy" src="img/busfront.jpg" alt="Front of the yellow Force Trax mini school bus on a mountain road"><figcaption>Ready for the hill roads</figcaption></figure>
       <div class="txt">
         <h3>A school bus for kids who walked 8 to 10 km</h3>
-        <p>Many children at our partner school near Kempty Falls, Mussoorie, walked 8 to 10 kilometres a day over steep mountain paths to reach class. I connected the school with a corporate CSR partner, and the <mark>₹15 lakh (about $16K) partnership</mark> funded a mini school bus along with computer labs, interactive panels and Wi-Fi.</p>
+        <p>Many children at our partner school near Kempty Falls, Mussoorie, walked 8 to 10 kilometres a day over steep mountain paths to reach class. I connected the school with a corporate CSR partner, and the <mark>₹15 lakh ($16K) partnership</mark> funded a mini school bus along with computer labs, interactive panels and Wi-Fi.</p>
         <p style="margin:0">The bus now brings students in from remote villages every day, and attendance has improved.</p>
       </div>
     </div>
@@ -526,8 +528,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div class="why">
       <p class="lede">Running Walk The Summit showed me that money decides who gets opportunity and who doesn't. As founder, I handled our fundraising, budgets, costings, purchasing and dealer negotiations myself. I want to study business and finance properly, so I can learn how capital can widen opportunity instead of narrowing it, and take that back to the hills.</p>
       <ul class="ev">
-        <li><strong>₹15 lakh</strong><b>CSR partnership</b>Pitched and closed a corporate partnership that paid for computer labs, interactive panels, Wi-Fi and a school bus.</li>
-        <li><strong>₹1.6 lakh+</strong><b>Crowdfunding</b>Raised from strangers online, at fourteen, before any company took us seriously.</li>
+        <li><strong>₹15 lakh <small class="usd">$16K</small></strong><b>CSR partnership</b>Pitched and closed a corporate partnership that paid for computer labs, interactive panels, Wi-Fi and a school bus.</li>
+        <li><strong>₹1.6 lakh+ <small class="usd">$1.7K+</small></strong><b>Crowdfunding</b>Raised from strangers online, at fourteen, before any company took us seriously.</li>
         <li><strong>Top 6%</strong><b>Finance Research Fellowship, SRCC</b>Trained by investment banking, VC and consulting professionals, Jul to Aug 2025.</li>
         <li><strong>3 courses</strong><b>Finance and economics</b>Financial Markets and Narrative Economics (Yale), Fundamentals of Financial Analysis (London Business School).</li>
       </ul>
@@ -738,7 +740,7 @@ const stops=[
  ['Jan 2026','National Invitee, AIM, NITI Aayog','One of 100 students nationwide; Special Guest at the Republic Day Parade.'],
  ['Feb – Jun 2026','Youth Ambassador, HundrED','Selected from applicants across 90+ countries.'],
  ['Apr – May 2026','The Himalayan Adventure Institute','Business Development Intern at Kempty Falls, Mussoorie, working directly with the director.'],
- ['Today','Walk The Summit so far','2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh in CSR and ₹1.6 lakh+ crowdfunded.'],
+ ['Today','Walk The Summit so far','2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh ($16K) in CSR and ₹1.6 lakh+ ($1.7K+) crowdfunded.'],
  ['2027','The next summit?','']
 ];
 const track=document.getElementById('track');
