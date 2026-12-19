@@ -224,10 +224,14 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 
 /* honours: indigo into Delhi sandstone dusk */
 .hon{background:linear-gradient(180deg,#055b4e 0%,#08384a 50%,#0b2140 100%)}
-.rdc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(16px,3vw,32px);align-items:center;margin-bottom:clamp(48px,6vw,72px)}
-@media(max-width:900px){.rdc{grid-template-columns:repeat(3,minmax(0,1fr))}.rdc .txt{grid-column:1/-1;order:-1}}
-@media(max-width:520px){.rdc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.rdc h3{font-family:var(--display);color:#ffb38a;font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+.rdc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,60px);align-items:center;margin-bottom:clamp(64px,8vw,100px)}
+.rdcbig{max-width:480px;width:100%;justify-self:center}
+.rdcside{display:grid;gap:clamp(28px,4vw,44px)}
+.rdcsmall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.rdcsmall .pol figcaption{font-size:18px}
+@media(max-width:860px){.rdc{grid-template-columns:minmax(0,1fr)}.rdcbig{max-width:400px}}
+.rdc h3{font-family:var(--display);color:#ffb38a;font-size:clamp(30px,3.8vw,44px);margin-bottom:12px}
+.rdc .txt p{font-size:clamp(16.5px,1.5vw,18.5px)}
 .rdc p{color:#e2d6d0}
 .tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.tix{grid-template-columns:minmax(0,1fr)}}
@@ -290,6 +294,9 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .tnarrow{width:110px;justify-self:center;fill:none;stroke:var(--marigold);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.tnpair{grid-template-columns:minmax(0,1fr);gap:26px}.tnpair .pol{max-width:340px}.tnarrow{width:70px;rotate:90deg}}
 
+.phwrap{position:relative}
+.me{position:absolute;left:var(--x);top:var(--y);width:clamp(44px,13%,64px);aspect-ratio:1;translate:-50% -50%;border:3px solid var(--marigold);border-radius:50% 46% 52% 48%;rotate:-8deg;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.me i{position:absolute;left:100%;bottom:88%;font-style:normal;font-family:var(--hand);font-weight:700;font-size:26px;color:var(--marigold);text-shadow:0 1px 4px rgba(0,0,0,.7);rotate:8deg}
 /* loader */
 .loader{display:none}
 .js .loader{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(80% 60% at 50% 42%,#0d4a52 0%,#0b2a48 55%,#081a33 100%);transition:opacity .6s ease,visibility .6s}
@@ -364,7 +371,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="where">Delhi &amp; Uttarakhand, IST +5:30</p>
       <div class="btns"><a class="btn" href="#wts">See my work</a><a class="btn ghost" href="#connect">Say hi</a></div>
     </div>
-    <figure class="pol tape"><img src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with a crowd of schoolchildren holding up their new books"><figcaption>Book day with the WTS kids</figcaption></figure>
+    <figure class="pol tape"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path"><figcaption>Republic Day Parade, Kartavya Path, 2026</figcaption></figure>
   </div>
 
   <img class="pano-img px" data-d=".12" src="img/pano.jpg" alt="" aria-hidden="true">
@@ -375,17 +382,17 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div class="tnpair">
       <figure class="pol tape tnthen" style="--r:-2.5deg;--a:3/4"><span class="tntag">then</span><img loading="lazy" src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform under the school signboard in Kempty, Mussoorie"><figcaption>Me, at my primary school in Kempty</figcaption></figure>
       <svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg>
-      <figure class="pol tape tnnow" style="--r:2deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate"><figcaption>Back at the same gate with my co-founder, Vansh Gupta</figcaption></figure>
+      <figure class="pol tape tnnow" style="--r:2deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate"><figcaption>Back at the same gate with my co-founder, Vansh Gupta, 2024</figcaption></figure>
     </div>
     <div class="tnpair">
-      <figure class="pol tape tnthen" style="--r:2deg;--a:4/3"><span class="tntag">then</span><img loading="lazy" src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school"><figcaption>Football with volunteers who came from England</figcaption></figure>
+      <figure class="pol tape tnthen" style="--r:2deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school"><span class="me" style="--x:54.5%;--y:31%" aria-hidden="true"><i>me</i></span></div><figcaption>Football with volunteers who came from England</figcaption></figure>
       <svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg>
-      <figure class="pol tape tnnow" style="--r:-2deg;--a:4/3"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-football.jpg" alt="Krishiv playing football with schoolchildren under a Walk The Summit banner"><figcaption>Football at the same school, this time with Walk The Summit</figcaption></figure>
+      <figure class="pol tape tnnow" style="--r:-2deg;--a:4/3"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-football.jpg" alt="Krishiv playing football with schoolchildren under a Walk The Summit banner"><figcaption>Football at the same school, this time with Walk The Summit, 2024</figcaption></figure>
     </div>
     <div class="tnpair">
-      <figure class="pol tape tnthen" style="--r:-1.5deg;--a:4/3"><span class="tntag">then</span><img loading="lazy" src="img/tn-then-friends.jpg" alt="Krishiv as a child with his classmates in school uniform"><figcaption>With my friends in the hills</figcaption></figure>
+      <figure class="pol tape tnthen" style="--r:-1.5deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-friends.jpg" alt="Krishiv as a child with his classmates in school uniform"><span class="me" style="--x:35%;--y:35%" aria-hidden="true"><i>me</i></span></div><figcaption>With my friends in the hills</figcaption></figure>
       <svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg>
-      <figure class="pol tape tnnow" style="--r:2.5deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books"><figcaption>Book day with the kids</figcaption></figure>
+      <figure class="pol tape tnnow" style="--r:2.5deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books"><figcaption>Book day with the kids, 2026</figcaption></figure>
     </div>
   </div>
 </section>
@@ -556,13 +563,18 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   <div class="wrap">
     <div class="sh"><h2>Honours</h2><p>for me and for Walk The Summit</p></div>
     <div class="rdc">
-      <figure class="pol tape" style="--r:-3deg;--a:3/4;--p:50% 25%"><img loading="lazy" src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade 2026"><figcaption>Kartavya Path, 2026</figcaption></figure>
-      <figure class="pol tape" style="--r:2deg;--a:3/4"><img loading="lazy" src="img/invites.jpg" alt="Official Republic Day 2026 invitation cards"><figcaption>The invitations</figcaption></figure>
-      <figure class="pol tape" style="--r:-1.5deg;--a:3/4;--p:50% 60%"><img loading="lazy" src="img/dj.jpg" alt="Dainik Jagran Delhi page with a report on the Republic Day invitees"><figcaption>In Dainik Jagran</figcaption></figure>
-      <div class="txt">
-        <h3>Special Guest, Republic Day Parade 2026</h3>
-        <p>I was one of 100 students selected nationwide as National Invitees of the Atal Innovation Mission, NITI Aayog, for youth innovation, and watched the parade on Kartavya Path as a Special Guest.</p>
-        <p class="proofs"><button type="button" class="proof" data-full="img/np-jagran-dl.jpg" data-cap="Dainik Jagran, Delhi">Read it in Dainik Jagran</button><button type="button" class="proof" data-full="img/np-amarujala.jpg" data-cap="Amar Ujala">Read it in Amar Ujala</button></p>
+      <figure class="pol tape rdcbig" style="--r:-2deg;--a:3/4;--p:50% 30%"><img loading="lazy" src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade 2026"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure>
+      <div class="rdcside">
+        <div class="txt">
+          <h3>Special Guest, Republic Day Parade 2026</h3>
+          <p>I was one of 100 students selected nationwide as National Invitees of the Atal Innovation Mission, NITI Aayog, for youth innovation, and watched the parade on Kartavya Path as a Special Guest.</p>
+          <p class="proofs"><button type="button" class="proof" data-full="img/np-jagran-dl.jpg" data-cap="Dainik Jagran, Delhi">Read it in Dainik Jagran</button><button type="button" class="proof" data-full="img/np-amarujala.jpg" data-cap="Amar Ujala">Read it in Amar Ujala</button></p>
+        </div>
+        <div class="rdcsmall">
+          <figure class="pol tape" style="--r:2deg;--a:3/4;--p:50% 40%"><img loading="lazy" src="img/rdc-dawn.jpg" alt="Krishiv at the Republic Day Parade stands at dawn"><figcaption>Parade morning</figcaption></figure>
+          <figure class="pol tape" style="--r:-1.5deg;--a:3/4"><img loading="lazy" src="img/invites.jpg" alt="Official Republic Day 2026 invitation cards"><figcaption>The invitations</figcaption></figure>
+          <figure class="pol tape" style="--r:1.5deg;--a:3/4;--p:50% 60%"><img loading="lazy" src="img/dj.jpg" alt="Dainik Jagran Delhi page with a report on the Republic Day invitees"><figcaption>In Dainik Jagran</figcaption></figure>
+        </div>
       </div>
     </div>
     <div class="scpcr">
