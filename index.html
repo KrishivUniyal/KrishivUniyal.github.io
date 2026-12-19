@@ -12,7 +12,7 @@
 <script>document.documentElement.classList.add('js','loading')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#0b2140;--chalk:#ece6d8;--dim:#b8c0cc;--paper:#fbf7ee;--ink:#1d2433;--soft:#555e6e;--pen:#2441a0;--sand:#d0603f;--marigold:#f2a531;--rule:#cfdbec;--hand:"Caveat","Kalam",cursive;--display:"Fraunces",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -146,11 +146,15 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .note:hover{transform:rotate(0) translateY(-4px)}
 .note b{display:block;font-family:var(--hand);font-size:26px;line-height:1.15;margin-bottom:8px}
 .n1{background:#fff3a3;--r:-2deg}.n2{background:#cfe9d6;--r:1.5deg}.n3{background:#ffd5c6;--r:-1deg}
-.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,42%),1fr));gap:18px 26px;margin-top:clamp(48px,7vw,72px);padding:6px 0 0;border-top:2px dashed rgba(236,230,216,.25)}
-.tally div{padding-top:18px}
-.tally strong{display:block;font-family:var(--hand);font-size:clamp(34px,4.2vw,48px);line-height:1.1;color:var(--marigold);white-space:nowrap}
-.tally span{font-size:15px;color:var(--dim)}
-@media(min-width:900px){.tally{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.55fr))}.tally strong{font-size:clamp(34px,3.6vw,44px)}}
+.impact{background:#055b4e;padding:clamp(26px,4vw,44px) max(5vw,16px) clamp(30px,4.5vw,50px);position:relative;z-index:2}
+.tally{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,44%),1fr));gap:22px 30px}
+.tally>div{border-left:3px solid var(--marigold);padding-left:14px}
+.tally strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,2.9vw,42px);line-height:1.08;letter-spacing:-.01em;color:#fff}
+.tally strong>b{font-weight:inherit;white-space:nowrap}
+.tally strong .usd{color:var(--marigold)}
+.tally>div>span{display:block;margin-top:6px;font-size:15px;color:var(--chalk);opacity:.85}
+@media(min-width:900px){.tally{grid-template-columns:repeat(3,minmax(0,.75fr)) repeat(2,minmax(0,1.45fr))}}
+@media(min-width:1180px){.tally{display:flex;justify-content:space-between;gap:28px;max-width:1280px}.tally>div{flex:0 0 auto}.tally strong{white-space:nowrap;font-size:clamp(30px,2.4vw,38px)}}
 
 /* WTS: pine night into mountain teal */
 .wts{background:linear-gradient(180deg,#0b2140 0%,#08384a 50%,#055b4e 100%);padding-top:clamp(150px,17vw,230px)}
@@ -298,7 +302,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .phwrap{position:relative}
 .me{position:absolute;left:var(--x);top:var(--y);width:clamp(66px,21%,104px);aspect-ratio:1;translate:-50% -50%;border:3px solid #e0302a;border-radius:50% 46% 52% 48%;rotate:-8deg;pointer-events:none;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 .me i{position:absolute;left:100%;bottom:88%;font-style:normal;font-family:var(--hand);font-weight:700;font-size:26px;color:#ff4a3d;text-shadow:0 1px 4px rgba(0,0,0,.8);rotate:8deg}
-.usd{font-size:.55em;font-weight:500;opacity:.75;margin-left:.25em;white-space:nowrap;letter-spacing:0}
+.usd{font-size:1em;font-weight:inherit;white-space:nowrap}
 /* loader */
 .loader{display:none}
 .js .loader{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(80% 60% at 50% 42%,#0d4a52 0%,#0b2a48 55%,#081a33 100%);transition:opacity .6s ease,visibility .6s}
@@ -378,6 +382,15 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
   <img class="pano-img px" data-d=".12" src="img/pano.jpg" alt="" aria-hidden="true">
 </header>
+<section class="impact" aria-label="Walk The Summit in numbers">
+  <div class="tally">
+    <div><strong>2,500+</strong><span>students reached directly</span></div>
+    <div><strong>75+</strong><span>rural classrooms</span></div>
+    <div><strong>800+</strong><span>hours of skills sessions</span></div>
+    <div><strong><b>₹15 lakh</b> <span class="usd">($16K)</span></strong><span>CSR partnerships</span></div>
+    <div><strong><b>₹1.6 lakh+</b> <span class="usd">($1.7K+)</span></strong><span>crowdfunded</span></div>
+  </div>
+</section>
 <section class="band tn" id="then" aria-label="Then and now">
   <div class="wrap">
     <div class="sh"><h2>Then and now</h2><p>one of Walk The Summit's first partner schools was my own primary school</p></div>
@@ -438,13 +451,6 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div>
       <div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div>
       <div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div>
-    </div>
-    <div class="tally" aria-label="Walk The Summit in numbers">
-      <div><strong>2,500+</strong><span>students reached directly</span></div>
-      <div><strong>75+</strong><span>rural classrooms</span></div>
-      <div><strong>800+</strong><span>hours of skills sessions</span></div>
-      <div><strong>₹15 lakh <small class="usd">$16K</small></strong><span>CSR partnerships</span></div>
-      <div><strong>₹1.6 lakh+ <small class="usd">$1.7K+</small></strong><span>crowdfunded</span></div>
     </div>
   </div>
 </section>
@@ -528,8 +534,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div class="why">
       <p class="lede">Running Walk The Summit showed me that money decides who gets opportunity and who doesn't. As founder, I handled our fundraising, budgets, costings, purchasing and dealer negotiations myself. I want to study business and finance properly, so I can learn how capital can widen opportunity instead of narrowing it, and take that back to the hills.</p>
       <ul class="ev">
-        <li><strong>₹15 lakh <small class="usd">$16K</small></strong><b>CSR partnership</b>Pitched and closed a corporate partnership that paid for computer labs, interactive panels, Wi-Fi and a school bus.</li>
-        <li><strong>₹1.6 lakh+ <small class="usd">$1.7K+</small></strong><b>Crowdfunding</b>Raised from strangers online, at fourteen, before any company took us seriously.</li>
+        <li><strong>₹15 lakh <span class="usd">($16K)</span></strong><b>CSR partnership</b>Pitched and closed a corporate partnership that paid for computer labs, interactive panels, Wi-Fi and a school bus.</li>
+        <li><strong>₹1.6 lakh+ <span class="usd">($1.7K+)</span></strong><b>Crowdfunding</b>Raised from strangers online, at fourteen, before any company took us seriously.</li>
         <li><strong>Top 6%</strong><b>Finance Research Fellowship, SRCC</b>Trained by investment banking, VC and consulting professionals, Jul to Aug 2025.</li>
         <li><strong>3 courses</strong><b>Finance and economics</b>Financial Markets and Narrative Economics (Yale), Fundamentals of Financial Analysis (London Business School).</li>
       </ul>
