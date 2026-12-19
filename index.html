@@ -549,19 +549,19 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div class="cards">
       <article class="card" style="--r:-1deg">
         <h3>The Money Thesis</h3>
-        <p class="tag">Co-founder</p>
+        <p class="tag">Co-Founder and Head of Operations and Business, Jan to Mar 2026</p>
         <img loading="lazy" src="img/tmt.jpg" alt="An online Money Thesis session with participants on a video call">
-        <p>A financial-literacy initiative I started with help from industry professionals. Our online workshops pass on what I learned about how capital is raised, priced and lent, including at my SRCC finance fellowship.</p>
+        <p>A student-led platform teaching teens finance, investing and stock trading. Our first cohort had 52 students in 2 countries, with expert-led workshops and a 10-day live-market trading simulation.</p>
       </article>
       <article class="card" style="--r:1.2deg">
         <h3>Teach A Man To Fish</h3>
         <p class="tag">Director, Aug 2023 to Jun 2024</p>
-        <p>Led a student-run startup in the School Enterprise Challenge that made $1,600 in profit.</p>
+        <p>Led student-run startups in the School Enterprise Challenge to profit and a Silver Award.</p>
       </article>
       <article class="card" style="--r:-1.4deg">
         <h3>Research in progress</h3>
-        <p class="tag">Economics</p>
-        <p>A paper on whether microfinance, self-help groups and skill development can build local enterprises and slow out-migration from Himalayan villages, with lessons from rural models abroad.</p>
+        <p class="tag">Independent Researcher, Development Economics, Oct 2026 to present</p>
+        <p>An ongoing, expert-mentored study of whether microcredit-funded skill centers led by self-help groups can create jobs, foster enterprise and reduce out-migration in the Himalayas.</p>
       </article>
     </div>
     <div class="journal">
@@ -600,7 +600,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     </div>
     <div class="tix">
       <div class="aw">
-        <div class="tk"><span class="yr">2025</span><div><h3>The Young Change Makers Award</h3><p>All India Institute of Medical Sciences, New Delhi</p></div></div>
+        <div class="tk"><span class="yr">2025</span><div><h3>Project MATE Excellence Award for Young Changemakers</h3><p>All India Institute of Medical Sciences (AIIMS), Delhi</p></div></div>
         <div class="awph one">
           <figure class="pol tape" style="--r:2deg;--a:3/4"><img loading="lazy" src="img/aiims.jpg" alt="Holding award plaques beside the MATE Excellence Awards 2025 banner at AIIMS New Delhi"><figcaption>AIIMS New Delhi</figcaption></figure>
         </div>
@@ -713,21 +713,22 @@ document.getElementById('windows').innerHTML=w;
 
 const stops=[
  ['Mussoorie','Where it starts','I grew up in the hills, where talented kids had very little to learn with.'],
- ['May 2023 – Present','Founder, MediMate','An app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB (top 100 teams).'],
- ['Aug 2023 – Jun 2024','Director, Teach A Man To Fish','Led a student startup in the School Enterprise Challenge to profit and a Silver Award.'],
+ ['May 2023 – Present','Founder, MediMate','Taught myself to code and built an app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB.'],
+ ['Aug 2023 – Jun 2024','Director, Teach A Man To Fish','Led student-run startups in the School Enterprise Challenge to profit and a Silver Award.'],
  ['May 2024 – Present','Founder, Walk The Summit','A student-led non-profit bringing quality education to remote Himalayan villages.'],
- ['Apr – Oct 2025','ESL Instructor, ENGin','Taught conversational English to Ukrainian youth whose schooling was disrupted by the war.'],
+ ['Apr – Oct 2025','ESL Instructor, ENGin','1:1 spoken English for Ukrainian learners, built around their job goals.'],
  ['Jul – Aug 2025','Finance Research Fellowship, SRCC','Top 6% of applicants; trained by investment banking, VC and consulting professionals.'],
- ['2025','Recognition','Endorsed by the Uttarakhand SCPCR. AIIMS Young Change Makers Award. PHDCCI Junior Astitva Samman. Top 500 of 300,000+ in CBSE Youth Ideathon.'],
+ ['2025','Recognition','Commended by the Uttarakhand SCPCR. Project MATE Excellence Award, AIIMS. PHDCCI Junior Astitva Samman. Top 500 of 300,000+ in CBSE Youth Ideathon.'],
  ['Dec 2025 – Jan 2026','Young Changemakers Bootcamp, IIT Delhi','Design thinking, teamwork and turning ideas into real-world solutions.'],
- ['Jan 2026','National Invitee, AIM, NITI Aayog','One of 100 students nationwide; Special Guest at the Republic Day Parade.'],
- ['Feb – Jun 2026','Youth Ambassador, HundrED','Selected from applicants across 90+ countries.'],
+ ['Jan – Mar 2026','Co-Founder, The Money Thesis','Taught teens finance and trading: 52 students in 2 countries and a 10-day live-market simulation.'],
+ ['Jan 2026','Republic Day Parade, AIM, NITI Aayog','Invited by the Government of India as 1 of 100 students nationwide.'],
  ['Apr – May 2026','The Himalayan Adventure Institute','Business Development Intern at Kempty Falls, Mussoorie, working directly with the director.'],
+ ['Oct 2026 – Present','Independent Researcher','Studying whether microcredit-funded skill centers can create jobs and slow migration from the Himalayas.'],
  ['Today','Walk The Summit so far','2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh ($16K) in CSR and ₹1.6 lakh+ ($1.7K+) crowdfunded.'],
  ['2027','The next summit?','']
 ];
 const track=document.getElementById('track');
-stops.forEach(([d,t,txt],i)=>{const x=300+i*228;const el=document.createElement('div');el.className='sign';el.style.left=(x-106)+'px';const hb=i%2?420:300;el.style.bottom=hb+'px';el.style.setProperty('--post',(hb-60)+'px');el.innerHTML=`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`;track.appendChild(el)});
+stops.forEach(([d,t,txt],i)=>{const x=300+i*212;const el=document.createElement('div');el.className='sign';el.style.left=(x-106)+'px';const hb=i%2?420:300;el.style.bottom=hb+'px';el.style.setProperty('--post',(hb-60)+'px');el.innerHTML=`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`;track.appendChild(el)});
 
 const J=document.getElementById('journey'),stick=J.querySelector('.jstick'),bar=document.getElementById('jbar'),walker=document.getElementById('walker');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -781,11 +782,9 @@ document.getElementById('board').innerHTML=photos.map(([s,c,a,pp],i)=>`<figure c
 
 const log=[
  ['Apr to May 2026','Business Development Intern, The Himalayan Adventure Institute','Kempty Falls, Mussoorie. Worked with the director, a Tenzing Norgay National Adventure Award (Lifetime Achievement) recipient, on operations and business development.'],
- ['Feb to Jun 2026','Youth Ambassador, HundrED','Selected from applicants in 90+ countries for a global education-innovation nonprofit.'],
  ['Dec 2025 to Jan 2026','Young Changemakers Bootcamp, IIT Delhi','Design-thinking bootcamp on problem-solving, teamwork and turning ideas into real solutions.'],
  ['Jul to Aug 2025','Finance Research Fellowship, SRCC','Shri Ram College of Commerce. Top 6% of applicants; trained by investment banking, VC and consulting professionals.'],
- ['Apr to Oct 2025','ESL Instructor, ENGin','Taught conversational English to Ukrainian young people whose schooling was disrupted by the war.'],
- ['Jun to Dec 2024','Event Coordinator, Youth Economics Initiative','Coordinated EconBowl ($1,500 prize pool), expert-led EconTalks and a financial-literacy outreach programme.']
+ ['Apr to Oct 2025','ESL Instructor, ENGin','Taught conversational English to Ukrainian young people whose schooling was disrupted by the war.']
 ];
 document.getElementById('log').innerHTML=log.map(([d,t,pp])=>`<li><time>${esc(d)}</time><div><h3>${esc(t)}</h3><p>${esc(pp)}</p></div></li>`).join('');
 
