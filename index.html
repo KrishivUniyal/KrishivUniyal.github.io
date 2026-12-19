@@ -73,34 +73,36 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 @keyframes tw{from{opacity:.25}to{opacity:1}}
 
 /* journey: a small scroll-driven walk from the hills to Delhi */
-.journey{position:relative;height:520vh;background:#055b4e}
-.jstick{position:sticky;top:58px;height:calc(100vh - 58px);overflow:hidden;background:linear-gradient(180deg,var(--sky1,#3a3464) 0%,var(--sky2,#d68080) 75%)}
+.journey{position:relative;height:460vh;background:#fbf6e9}
+.jstick{position:sticky;top:58px;height:calc(100vh - 58px);overflow:hidden;background:#fbf6e9;color:#22252e}
 .jhead{position:absolute;top:16px;left:max(5vw,16px);right:max(5vw,16px);z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
-.jhead h2{font-family:var(--hand);font-size:clamp(26px,3.6vw,40px);color:#fff;text-shadow:0 2px 14px rgba(10,10,30,.5)}
-.jhead p{font-family:var(--hand);font-size:18px;color:#fff;margin:0;background:rgba(20,28,38,.5);padding:2px 12px;border-radius:999px}
-.jbar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(72px,9vw,92px);height:6px;border-radius:3px;background:rgba(255,255,255,.25);z-index:4}
-.jbar i{display:block;height:100%;width:0;border-radius:3px;background:var(--marigold)}
-.track{position:absolute;left:0;bottom:0;width:6000px;height:560px;transform-origin:0 100%;will-change:transform}
-.track svg{position:absolute;inset:0;width:6000px;height:560px}
-.sign{position:absolute;width:250px;background:var(--paper);border:3px solid #6b4423;border-radius:10px;padding:12px 14px;box-shadow:0 8px 0 rgba(0,0,0,.18);font-size:15px;line-height:1.4;color:var(--ink);transition:scale .35s,rotate .35s;rotate:-1deg}
-.sign:nth-of-type(even){rotate:1.5deg}
-.sign.here{scale:1.06;rotate:0deg}
-.sign::after{content:"";position:absolute;left:50%;bottom:calc(-1 * var(--post,70px));width:10px;height:var(--post,70px);margin-left:-5px;background:#6b4423;z-index:-1}
-.sign time{display:block;font-family:var(--hand);font-weight:700;font-size:21px;color:var(--sand);line-height:1.1}
-.sign b{display:block;font-size:16px;margin:2px 0}
-.walker{position:absolute;left:24%;bottom:58px;width:70px;height:120px;z-index:3}
+.jhead h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,44px);color:#22252e;letter-spacing:-.01em}
+.jhead p{font-family:var(--hand);font-size:20px;color:#5a5e6b;margin:0}
+.jbar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(76px,9vw,96px);height:4px;border-top:2px dashed rgba(34,37,46,.35);z-index:4}
+.jbar i{display:block;height:4px;margin-top:-3px;width:0;border-radius:2px;background:#22252e}
+.track{position:absolute;left:0;bottom:0;width:3170px;height:560px;transform-origin:0 100%;will-change:transform}
+.track .land{position:absolute;left:0;bottom:0;width:3170px;height:560px;display:block}
+.sign{position:absolute;width:212px;background:#fffdf7;border:2px solid #2a2c33;border-radius:14px 4px 16px 5px/5px 16px 4px 14px;padding:12px 14px 13px;box-shadow:4px 5px 0 rgba(34,37,46,.12);font-size:14.5px;line-height:1.42;color:#2a2c33;transition:scale .35s,rotate .35s;rotate:-1.2deg}
+.sign:nth-of-type(even){rotate:1.4deg}
+.sign.here{scale:1.06;rotate:0deg;box-shadow:5px 7px 0 rgba(242,165,49,.55)}
+.sign::before{content:"";position:absolute;top:-11px;left:50%;width:64px;height:20px;margin-left:-32px;background:rgba(242,165,49,.55);rotate:-3deg}
+.sign::after{content:"";position:absolute;left:50%;bottom:calc(-1 * var(--post,70px));width:0;height:var(--post,70px);margin-left:-1px;border-left:2.5px solid #2a2c33;z-index:-1;rotate:1deg;transform-origin:top}
+.sign time{display:block;font-family:var(--hand);font-weight:700;font-size:21px;color:#b5521f;line-height:1.1}
+.sign b{display:block;font-family:var(--display);font-weight:700;font-size:16.5px;margin:3px 0 2px;line-height:1.2}
+.walker{position:absolute;left:24%;bottom:40px;width:70px;height:120px;z-index:3}
 .walker .lg{transform-box:fill-box;transform-origin:50% 0}
+.walker *{stroke:#22252e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .walking .l1{animation:stepA .45s linear infinite}.walking .l2{animation:stepB .45s linear infinite}.walking .ar{animation:stepB .45s linear infinite}
 .walking .bodyb{animation:bounce .225s ease-in-out infinite alternate}
 @keyframes stepA{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
 @keyframes stepB{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
 @keyframes bounce{to{transform:translateY(-3px)}}
-.jhint{position:absolute;right:max(5vw,16px);bottom:18px;z-index:4;font-family:var(--hand);font-size:18px;color:#fff;background:rgba(20,28,38,.6);padding:4px 12px;border-radius:999px;animation:nudge 1.4s ease-in-out infinite alternate}
+.jhint{position:absolute;right:max(5vw,16px);bottom:18px;z-index:4;font-family:var(--hand);font-size:20px;color:#22252e;background:#fffdf7;border:2px solid #22252e;padding:4px 12px;border-radius:999px;animation:nudge 1.4s ease-in-out infinite alternate}
 @keyframes nudge{to{translate:0 6px}}
 
 .btn.cv{background:var(--marigold);color:#1d2433}
 .btn.ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
-.jskip{font-family:var(--hand);font-size:18px;color:#fff;background:var(--sand);padding:2px 12px;border-radius:999px;text-decoration:none}
+.jskip{font-family:var(--hand);font-size:18px;color:#22252e;background:var(--marigold);padding:2px 12px;border-radius:999px;text-decoration:none}
 .jhead{justify-content:flex-start}.jhead h2{margin-right:auto}
 /* business and finance */
 .ev{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -326,13 +328,16 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 /* journey on phones: a vertical trail instead of the scroll-driven walk */
 @media (max-width:760px),(max-height:500px){
  .journey{height:auto}
- .jstick{position:relative;top:0;height:auto;overflow:visible;padding:22px max(5vw,16px) 40px;background:linear-gradient(180deg,#3a3464 0%,#8a5f86 40%,#d68080 75%,#055b4e 100%)}
- .jhead{position:static;margin-bottom:18px}
- .jhead p,.jskip,.jbar,.jhint,.walker,#land{display:none}
+ .jstick{position:relative;top:0;height:auto;overflow:visible;padding:22px max(5vw,16px) 0;background:#fbf6e9}
+ .jhead{position:static;margin-bottom:10px}
+ .jhead p,.jskip,.jbar,.jhint,.walker{display:none}
  .track{position:relative;width:auto;height:auto;transform:none!important;padding-left:30px}
- .track::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;border-left:3px dashed rgba(255,255,255,.55)}
- .sign{position:relative;left:auto!important;bottom:auto!important;width:auto;max-width:440px;margin:0 0 18px;rotate:0deg!important;scale:1!important}
- .sign::after{left:-27px;top:18px;bottom:auto;width:15px;height:15px;margin:0;border-radius:50%;background:var(--marigold);border:3px solid #fff;z-index:1}
+ .track .land{position:static;width:calc(100% + 30px);height:170px;margin:0 0 26px -30px;object-fit:cover;object-position:6% 100%}
+ .track::after{content:"";display:block;height:180px;margin:8px 0 0 -30px;width:calc(100% + 30px + max(5vw,16px));background:url(img/climb-ink.jpg) right bottom/auto 100% no-repeat}
+ .track::before{content:"";position:absolute;left:9px;top:200px;bottom:200px;border-left:2.5px dashed rgba(34,37,46,.5)}
+ .sign{position:relative;left:auto!important;bottom:auto!important;width:auto;max-width:440px;margin:0 0 22px;rotate:0deg!important;scale:1!important}
+ .sign::before{left:auto;right:18px;margin:0;width:48px}
+ .sign::after{left:-29px;top:18px;bottom:auto;width:15px;height:15px;margin:0;border:2.5px solid #22252e;border-radius:50%;background:var(--marigold);rotate:0deg;z-index:1}
  .sign:last-child{margin-bottom:0}
 }
 
@@ -342,7 +347,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
  .sig text{fill:var(--pen);stroke-dashoffset:0}
  .doodle path{stroke-dashoffset:0}
  .loader .peak{stroke-dashoffset:0}.loader .snow,.loader .flag{opacity:1}
- .journey{height:auto}.jstick{position:relative;top:0;height:600px;overflow-x:auto}.track{transform:none!important}.walker,.jbar,.jhint{display:none}
+ .journey{height:auto}.jstick{position:relative;top:0;height:640px;overflow-x:auto}.track{transform:none!important}.walker,.jbar,.jhint{display:none}
 }
 </style>
 </head>
@@ -416,19 +421,19 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div class="jhead"><h2>The climb so far</h2><p>keep scrolling to walk with me</p><a class="jskip" href="#about">Skip the walk</a></div>
     <div class="jbar"><i id="jbar"></i></div>
     <div class="track" id="track">
-      <svg id="land" viewBox="0 0 6000 560" aria-hidden="true"></svg>
+      <img class="land" id="land" src="img/climb-ink.jpg" width="3170" height="560" alt="" loading="lazy">
     </div>
     <svg class="walker" id="walker" viewBox="0 0 70 120" aria-hidden="true">
-      <ellipse cx="35" cy="116" rx="20" ry="4" fill="rgba(0,0,0,.2)"/>
-      <g class="lg l1"><rect x="27" y="74" width="8" height="38" rx="4" fill="#2b3a67"/><rect x="25" y="108" width="14" height="6" rx="3" fill="#1d2433"/></g>
-      <g class="lg l2"><rect x="35" y="74" width="8" height="38" rx="4" fill="#34477a"/><rect x="33" y="108" width="14" height="6" rx="3" fill="#1d2433"/></g>
+      <path d="M14 116 q20 -5 42 0" fill="none" stroke-width="2" opacity=".5"/>
+      <g class="lg l1"><path d="M33 72 L31 111 L23 113" fill="none"/></g>
+      <g class="lg l2"><path d="M37 72 L39 111 L47 112" fill="none"/></g>
       <g class="bodyb">
-      <rect x="44" y="40" width="16" height="30" rx="5" fill="#b4472f"/>
-      <rect x="22" y="38" width="28" height="40" rx="9" fill="#1d2433"/>
-      <g class="lg ar"><rect x="28" y="42" width="8" height="30" rx="4" fill="#2a2f45"/><circle cx="32" cy="72" r="4" fill="#d9a07a"/></g>
-      <circle cx="36" cy="24" r="14" fill="#d9a07a"/>
-      <path d="M22 22 Q24 6 38 8 Q50 9 50 20 Q44 14 36 16 Q28 15 22 22Z" fill="#1d1b1a"/>
-      <circle cx="42" cy="25" r="1.8" fill="#1d1b1a"/><path d="M40 31 q3 2 6 0" stroke="#7b3127" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M44 40 h14 a3 3 0 0 1 3 3 v24 a3 3 0 0 1 -3 3 h-14z" fill="#f2a531"/>
+      <path d="M24 42 q11 -6 22 0 l1 34 q-12 3 -24 0z" fill="#fffdf7"/>
+      <g class="lg ar"><path d="M30 46 L30 72" fill="none"/></g>
+      <circle cx="35" cy="24" r="13" fill="#fffdf7"/>
+      <path d="M22 22 q3 -14 15 -13 q12 1 11 12 q-6 -6 -13 -5 q-8 0 -13 6z" fill="#22252e"/>
+      <circle cx="41" cy="25" r="1" fill="#22252e"/><path d="M39 31 q3 2 6 0" fill="none" stroke-width="2"/>
       </g>
     </svg>
     <span class="jhint">scroll ↓</span>
@@ -704,41 +709,13 @@ document.getElementById('windows').innerHTML=w;
 
 
 // ---- journey ----
-const land=document.getElementById('land');
-let L='';
-// far mountains (left) fading into plains (right)
-L+='<path d="M0 330 L120 200 L210 250 L330 120 L440 220 L560 150 L680 250 L800 180 L930 270 L1060 210 L1200 300 L1400 290 L1600 330 L6000 340 L6000 560 L0 560Z" fill="#7f9fc4" opacity=".75"/>';
-L+='<path d="M330 120 L306 146 L320 144 L330 156 L342 142 L358 150Z M560 150 L542 170 L556 168 L566 178 L578 166Z M120 200 L104 216 L116 214 L126 222Z M800 180 L784 196 L796 194 L806 202Z" fill="#fff"/>';
-L+='<path d="M0 400 C150 340 300 330 460 360 C620 390 760 330 900 350 C1040 370 1200 400 1400 395 C1800 390 2400 405 6000 400 L6000 560 L0 560Z" fill="#6f9a7f"/>';
-// pines on the hills
-for(let i=0;i<26;i++){const x=30+i*52+(i%3)*14,y=372+(i%4)*10,h=56+(i%3)*14,w=h*0.38;L+=`<path d="M${x} ${y-h} L${x+w*0.5} ${y-h*0.5} L${x+w*0.3} ${y-h*0.5} L${x+w*0.75} ${y} L${x-w*0.75} ${y} L${x-w*0.3} ${y-h*0.5} L${x-w*0.5} ${y-h*0.5}Z" fill="${i%2?'#2f5547':'#3b6655'}"/>`}
-// hill cottage and school
-L+='<g transform="translate(560 300)"><rect y="30" width="90" height="56" fill="#f3e3cf"/><path d="M-10 32 L45 0 L100 32Z" fill="#b4472f"/><rect x="38" y="54" width="16" height="32" fill="#7b4a2a"/><rect x="12" y="44" width="16" height="14" fill="#ffd27a"/><rect x="62" y="44" width="16" height="14" fill="#ffd27a"/></g>';
-// prayer flags between two poles
-L+='<path d="M180 250 Q300 300 420 250" stroke="#fff" fill="none"/>';
-for(let i=0;i<10;i++){const x=190+i*22,t=(x-180)/240,y=250+50*4*t*(1-t)*0.5;L+=`<rect x="${x}" y="${y}" width="14" height="16" fill="${cols[i%5]}"/>`}
-// the road
-L+='<path d="M0 470 C600 460 1200 480 1800 470 C2600 458 3400 476 6000 468 L6000 560 L0 560Z" fill="#8a7a66"/>';
-L+='<path d="M0 500 C600 492 1200 510 1800 500 C2600 490 3400 506 6000 498" stroke="#f6e7c9" stroke-width="5" stroke-dasharray="30 26" fill="none"/>';
-// the bus parked on the road
-L+='<g transform="translate(1720 400)"><rect width="150" height="66" rx="14" fill="#f2b31f"/><rect x="10" y="10" width="34" height="24" rx="4" fill="#bfe1f2"/><rect x="52" y="10" width="34" height="24" rx="4" fill="#bfe1f2"/><rect x="94" y="10" width="44" height="24" rx="4" fill="#bfe1f2"/><rect y="44" width="150" height="6" fill="#1d2433" opacity=".25"/><circle cx="34" cy="68" r="14" fill="#1d2433"/><circle cx="34" cy="68" r="5" fill="#ccc"/><circle cx="118" cy="68" r="14" fill="#1d2433"/><circle cx="118" cy="68" r="5" fill="#ccc"/><text x="75" y="42" text-anchor="middle" font-family="Kalam" font-size="12" font-weight="700" fill="#1d2433">SCHOOL BUS</text></g>';
-// Delhi skyline from 2500 onwards
-L+='<rect x="2400" y="250" width="2000" height="220" fill="url(#none)" opacity="0"/>';
-L+='<g transform="translate(2650 0)"><path d="M-30 470 L-19 150 L19 150 L30 470Z" fill="#b8553f"/><path d="M-19 150 L-14 100 L14 100 L19 150Z" fill="#c96a52"/><path d="M-14 100 L-10 72 L10 72 L14 100Z" fill="#e3dacb"/><path d="M-7 72 L0 52 L7 72Z" fill="#a8483a"/><g fill="#7b3127"><rect x="-28" y="400" width="56" height="9"/><rect x="-25" y="310" width="50" height="9"/><rect x="-22" y="225" width="44" height="8"/><rect x="-17" y="146" width="34" height="6"/></g></g>';
-L+='<g transform="translate(3150 0)"><rect x="-110" y="330" width="220" height="140" fill="#dcbf9f"/><rect x="-110" y="330" width="60" height="140" fill="#cba783"/><path d="M-46 470 V390 A46 46 0 0 1 46 390 V470Z" fill="#6f8db0"/><rect x="-122" y="312" width="244" height="22" fill="#e9d2b8"/><rect x="-88" y="288" width="176" height="26" fill="#dcbf9f"/><path d="M-30 288 A30 18 0 0 1 30 288Z" fill="#cba783"/><text x="0" y="326" text-anchor="middle" font-family="Kalam" font-size="13" fill="#7b5a3a">INDIA</text></g>';
-L+='<g transform="translate(3700 0)"><path d="M-110 470 Q-95 395 -48 380 Q-56 425 -30 470Z" fill="#f4efe8"/><path d="M110 470 Q95 395 48 380 Q56 425 30 470Z" fill="#e2dbd2"/><path d="M-52 470 Q-55 375 0 330 Q55 375 52 470Z" fill="#fbf8f2"/><path d="M0 330 Q55 375 52 470 L16 470 Q22 395 0 330Z" fill="#e8e1d8"/></g>';
-// a college gate at the end, with a flag and a question mark
-L+='<g transform="translate(4180 0)"><rect x="-90" y="300" width="22" height="170" fill="#7b3127"/><rect x="68" y="300" width="22" height="170" fill="#7b3127"/><path d="M-100 300 Q0 230 100 300 L100 318 Q0 250 -100 318Z" fill="#8e3a2f"/><rect x="-2" y="170" width="4" height="80" fill="#1d2433"/><path d="M2 172 L60 186 L2 200Z" fill="#f2a531"/><text x="0" y="292" text-anchor="middle" font-family="Kalam" font-size="40" font-weight="700" fill="#fff">?</text></g>';
-// kites over Delhi
-L+='<g><path d="M2900 120 L2920 150 L2900 180 L2880 150Z" fill="#e8483a"/><path d="M2900 180 q12 22 -4 40 q-14 16 2 34" stroke="#fff" stroke-width="2" fill="none"/></g><g><path d="M3450 90 L3466 112 L3450 134 L3434 112Z" fill="#2f6fd0"/><path d="M3450 134 q10 18 -3 32" stroke="#fff" stroke-width="2" fill="none"/></g>';
-land.innerHTML=L;
+
 
 const stops=[
  ['Mussoorie','Where it starts','I grew up in the hills, where talented kids had very little to learn with.'],
  ['May 2023 – Present','Founder, MediMate','An app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB (top 100 teams).'],
- ['Aug 2023 – Jun 2024','Director, Teach A Man To Fish','Led a student startup in the School Enterprise Challenge to $1,600 in profit.'],
+ ['Aug 2023 – Jun 2024','Director, Teach A Man To Fish','Led a student startup in the School Enterprise Challenge to profit and a Silver Award.'],
  ['May 2024 – Present','Founder, Walk The Summit','A student-led non-profit bringing quality education to remote Himalayan villages.'],
- ['Jun – Dec 2024','Youth Economics Initiative','Event Coordinator: EconBowl ($1,500 prize pool), EconTalks and financial-literacy outreach.'],
  ['Apr – Oct 2025','ESL Instructor, ENGin','Taught conversational English to Ukrainian youth whose schooling was disrupted by the war.'],
  ['Jul – Aug 2025','Finance Research Fellowship, SRCC','Top 6% of applicants; trained by investment banking, VC and consulting professionals.'],
  ['2025','Recognition','Endorsed by the Uttarakhand SCPCR. AIIMS Young Change Makers Award. PHDCCI Junior Astitva Samman. Top 500 of 300,000+ in CBSE Youth Ideathon.'],
@@ -750,11 +727,10 @@ const stops=[
  ['2027','The next summit?','']
 ];
 const track=document.getElementById('track');
-stops.forEach(([d,t,txt],i)=>{const x=300+i*289;const el=document.createElement('div');el.className='sign';el.style.left=(x-125)+'px';const hb=i%2?340:180;el.style.bottom=hb+'px';el.style.setProperty('--post',(hb-80)+'px');el.innerHTML=`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`;track.appendChild(el)});
+stops.forEach(([d,t,txt],i)=>{const x=300+i*228;const el=document.createElement('div');el.className='sign';el.style.left=(x-106)+'px';const hb=i%2?420:300;el.style.bottom=hb+'px';el.style.setProperty('--post',(hb-60)+'px');el.innerHTML=`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`;track.appendChild(el)});
 
 const J=document.getElementById('journey'),stick=J.querySelector('.jstick'),bar=document.getElementById('jbar'),walker=document.getElementById('walker');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const skies=[[2,40,35,64,128,108],[110,170,150,246,212,150],[4,40,36,190,130,80]];
 const signs=[...track.querySelectorAll('.sign')],px=[...document.querySelectorAll('.hero .px')],heroEl=document.querySelector('.hero');
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 let tmr;
@@ -765,14 +741,13 @@ function onScroll(){
   if(phone.matches)return;
   const r=J.getBoundingClientRect(),total=J.offsetHeight-stick.offsetHeight;
   const prog=Math.min(1,Math.max(0,-r.top/total));
-  const sc=Math.min(1,stick.offsetHeight/640);
-  const wx=stick.offsetWidth*0.24+35,T=prog*(4180*sc-wx);
+  const sc=Math.min(1,stick.offsetHeight/760);
+  const W=stick.offsetWidth,wx0=W*0.24+35,P=wx0+prog*(3080*sc-wx0),T=Math.max(0,Math.min(P-wx0,3170*sc-W)),wx=P-T;
   track.style.transform=`translateX(${-T}px) scale(${sc})`;
-  walker.style.transform=`scale(${Math.max(.7,sc)})`;walker.style.transformOrigin='50% 100%';
+  walker.style.left=(wx-35)+'px';walker.style.transform=`scale(${Math.max(.7,sc)})`;walker.style.transformOrigin='50% 100%';
   bar.style.width=(prog*100)+'%';
-  signs.forEach(el=>{const c=(parseFloat(el.style.left)+125)*sc;el.classList.toggle('here',Math.abs(c-T-wx)<170*sc)});
-  const k=prog<.5?0:1,t=prog<.5?prog*2:(prog-.5)*2,c=mix(skies[k],skies[k+1],t);
-  stick.style.setProperty('--sky1',`rgb(${c[0]},${c[1]},${c[2]})`);stick.style.setProperty('--sky2',`rgb(${c[3]},${c[4]},${c[5]})`);
+  const hint=stick.querySelector('.jhint');if(hint)hint.style.opacity=prog>.85?0:1;
+  signs.forEach(el=>{const c=(parseFloat(el.style.left)+106)*sc;el.classList.toggle('here',Math.abs(c-T-wx)<114*sc)});
   if(r.top<=0&&r.bottom>=stick.offsetHeight){walker.classList.add('walking');clearTimeout(tmr);tmr=setTimeout(()=>walker.classList.remove('walking'),180)}
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
