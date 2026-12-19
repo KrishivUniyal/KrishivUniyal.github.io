@@ -18,6 +18,8 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--night)}
 body{margin:0;background:var(--night);color:var(--chalk);font:16.5px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+html{overflow-x:clip}
+.band,.impact,.hero{overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
@@ -73,25 +75,24 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 @keyframes tw{from{opacity:.25}to{opacity:1}}
 
 /* journey: a small scroll-driven walk from the hills to Delhi */
-.journey{position:relative;height:460vh;background:#fbf6e9}
-.jstick{position:sticky;top:58px;height:calc(100vh - 58px);overflow:hidden;background:#fbf6e9;color:#22252e}
+.journey{position:relative;height:760vh;background:#055b4e}
+.jstick{position:sticky;top:58px;height:calc(100vh - 58px);overflow:hidden;background:linear-gradient(180deg,var(--sky1,#022823) 0%,var(--sky2,#40806c) 80%);color:#fff}
 .jhead{position:absolute;top:16px;left:max(5vw,16px);right:max(5vw,16px);z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
-.jhead h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,44px);color:#22252e;letter-spacing:-.01em}
-.jhead p{font-family:var(--hand);font-size:20px;color:#5a5e6b;margin:0}
-.jbar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(76px,9vw,96px);height:4px;border-top:2px dashed rgba(34,37,46,.35);z-index:4}
-.jbar i{display:block;height:4px;margin-top:-3px;width:0;border-radius:2px;background:#22252e}
+.jhead h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,44px);color:#fff;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.jhead p{font-family:var(--hand);font-size:20px;color:#fff;margin:0;opacity:.85}
+.jbar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(76px,9vw,96px);height:4px;border-top:2px dashed rgba(255,255,255,.4);z-index:4}
+.jbar i{display:block;height:4px;margin-top:-3px;width:0;border-radius:2px;background:var(--marigold)}
 .track{position:absolute;left:0;bottom:0;width:3170px;height:560px;transform-origin:0 100%;will-change:transform}
 .track .land{position:absolute;left:0;bottom:0;width:3170px;height:560px;display:block}
-.sign{position:absolute;width:212px;background:#fffdf7;border:2px solid #2a2c33;border-radius:14px 4px 16px 5px/5px 16px 4px 14px;padding:12px 14px 13px;box-shadow:4px 5px 0 rgba(34,37,46,.12);font-size:14.5px;line-height:1.42;color:#2a2c33;transition:scale .35s,rotate .35s;rotate:-1.2deg}
+.sign{position:absolute;width:212px;background:#fffdf7;border:2px solid #2a2c33;border-radius:14px 4px 16px 5px/5px 16px 4px 14px;padding:12px 14px 13px;box-shadow:4px 5px 0 rgba(0,0,0,.22);font-size:14.5px;line-height:1.42;color:#2a2c33;transition:scale .35s,rotate .35s;rotate:-1.2deg}
 .sign:nth-of-type(even){rotate:1.4deg}
-.sign.here{scale:1.06;rotate:0deg;box-shadow:5px 7px 0 rgba(242,165,49,.55)}
-.sign::before{content:"";position:absolute;top:-11px;left:50%;width:64px;height:20px;margin-left:-32px;background:rgba(242,165,49,.55);rotate:-3deg}
-.sign::after{content:"";position:absolute;left:50%;bottom:calc(-1 * var(--post,70px));width:0;height:var(--post,70px);margin-left:-1px;border-left:2.5px solid #2a2c33;z-index:-1;rotate:1deg;transform-origin:top}
+.sign.here{scale:1.06;rotate:0deg;box-shadow:5px 7px 0 rgba(242,165,49,.8)}
+.sign::after{content:"";position:absolute;left:50%;bottom:calc(-1 * var(--post,70px));width:0;height:var(--post,70px);margin-left:-1px;border-left:3px solid #2a2c33;z-index:-1;rotate:1deg;transform-origin:top}
 .sign time{display:block;font-family:var(--hand);font-weight:700;font-size:21px;color:#b5521f;line-height:1.1}
 .sign b{display:block;font-family:var(--display);font-weight:700;font-size:16.5px;margin:3px 0 2px;line-height:1.2}
 .walker{position:absolute;left:24%;bottom:40px;width:70px;height:120px;z-index:3}
 .walker .lg{transform-box:fill-box;transform-origin:50% 0}
-.walker *{stroke:#22252e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.walker *{stroke:#1b1d24;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .walking .l1{animation:stepA .45s linear infinite}.walking .l2{animation:stepB .45s linear infinite}.walking .ar{animation:stepB .45s linear infinite}
 .walking .bodyb{animation:bounce .225s ease-in-out infinite alternate}
 @keyframes stepA{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
@@ -102,7 +103,9 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 
 .btn.cv{background:var(--marigold);color:#1d2433}
 .btn.ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
-.jskip{font-family:var(--hand);font-size:18px;color:#22252e;background:var(--marigold);padding:2px 12px;border-radius:999px;text-decoration:none}
+.jskip{position:absolute;left:max(5vw,16px);bottom:18px;z-index:5;display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--body,"Plus Jakarta Sans"),sans-serif;color:#1d2433;background:var(--marigold);padding:12px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.jskip:hover,.jskip:focus-visible{background:#ffbb4d}
+.jskip svg{width:16px;height:16px}
 .jhead{justify-content:flex-start}.jhead h2{margin-right:auto}
 /* business and finance */
 .ev{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -156,7 +159,7 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .tally strong .usd{color:var(--marigold)}
 .tally>div>span{display:block;margin-top:6px;font-size:15px;color:var(--chalk);opacity:.85}
 @media(min-width:900px){.tally{grid-template-columns:repeat(3,minmax(0,.75fr)) repeat(2,minmax(0,1.45fr))}}
-@media(min-width:1180px){.tally{display:flex;justify-content:space-between;gap:28px;max-width:1280px}.tally>div{flex:0 0 auto}.tally strong{white-space:nowrap;font-size:clamp(30px,2.4vw,38px)}}
+@media(min-width:1300px){.tally{display:flex;justify-content:space-between;gap:28px;max-width:1280px}.tally>div{flex:0 0 auto}.tally strong{white-space:nowrap;font-size:clamp(30px,2.4vw,38px)}}
 
 /* WTS: pine night into mountain teal */
 .wts{background:linear-gradient(180deg,#0b2140 0%,#08384a 50%,#055b4e 100%);padding-top:clamp(150px,17vw,230px)}
@@ -298,6 +301,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .tnthen img{filter:sepia(.18) saturate(.9)}
 .tntag{position:absolute;top:-16px;left:-10px;z-index:3;font-family:var(--hand);font-weight:700;font-size:24px;line-height:1;padding:6px 14px;border-radius:999px;rotate:-6deg;background:var(--chalk);color:var(--ink);box-shadow:0 4px 10px rgba(0,0,0,.3)}
 .tnnow .tntag{left:auto;right:-10px;rotate:5deg;background:var(--marigold)}
+@media(max-width:400px){.tntag{left:-2px;font-size:21px}.tnnow .tntag{right:-2px}}
 .tnarrow{width:110px;justify-self:center;fill:none;stroke:var(--marigold);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.tnpair{grid-template-columns:minmax(0,1fr);gap:26px}.tnpair .pol{max-width:340px}.tnarrow{width:70px;rotate:90deg}}
 
@@ -328,15 +332,14 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 /* journey on phones: a vertical trail instead of the scroll-driven walk */
 @media (max-width:760px),(max-height:500px){
  .journey{height:auto}
- .jstick{position:relative;top:0;height:auto;overflow:visible;padding:22px max(5vw,16px) 0;background:#fbf6e9}
+ .jstick{position:relative;top:0;height:auto;overflow:visible;padding:22px max(5vw,16px) 0;background:linear-gradient(180deg,#2c6655 0,#9cc1ab 300px,#6c9e8a 40%,#c79260 calc(100% - 220px),#e6b882 100%)}
  .jhead{position:static;margin-bottom:10px}
  .jhead p,.jskip,.jbar,.jhint,.walker{display:none}
  .track{position:relative;width:auto;height:auto;transform:none!important;padding-left:30px}
- .track .land{position:static;width:calc(100% + 30px);height:170px;margin:0 0 26px -30px;object-fit:cover;object-position:6% 100%}
- .track::after{content:"";display:block;height:180px;margin:8px 0 0 -30px;width:calc(100% + 30px + max(5vw,16px));background:url(img/climb-ink.jpg) right bottom/auto 100% no-repeat}
- .track::before{content:"";position:absolute;left:9px;top:200px;bottom:200px;border-left:2.5px dashed rgba(34,37,46,.5)}
+ .track .land{position:static;max-width:none;width:calc(100% + 30px);height:170px;margin:0 0 26px -30px;object-fit:cover;object-position:6% 100%}
+ .track::after{content:"";display:block;height:180px;margin:8px 0 0 -30px;width:calc(100% + 30px + max(5vw,16px));background:url(img/climb-ink.webp) right bottom/auto 100% no-repeat}
+ .track::before{content:"";position:absolute;left:9px;top:200px;bottom:200px;border-left:2.5px dashed rgba(255,255,255,.6)}
  .sign{position:relative;left:auto!important;bottom:auto!important;width:auto;max-width:440px;margin:0 0 22px;rotate:0deg!important;scale:1!important}
- .sign::before{left:auto;right:18px;margin:0;width:48px}
  .sign::after{left:-29px;top:18px;bottom:auto;width:15px;height:15px;margin:0;border:2.5px solid #22252e;border-radius:50%;background:var(--marigold);rotate:0deg;z-index:1}
  .sign:last-child{margin-bottom:0}
 }
@@ -418,10 +421,11 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 <section class="journey" id="journey" aria-label="My journey so far">
   <div class="jstick">
-    <div class="jhead"><h2>The climb so far</h2><p>keep scrolling to walk with me</p><a class="jskip" href="#about">Skip the walk</a></div>
+    <div class="jhead"><h2>The climb so far</h2><p>keep scrolling to walk with me</p></div>
+    <a class="jskip" href="#about">Skip the walk<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="jbar"><i id="jbar"></i></div>
     <div class="track" id="track">
-      <img class="land" id="land" src="img/climb-ink.jpg" width="3170" height="560" alt="" loading="lazy">
+      <img class="land" id="land" src="img/climb-ink.webp" width="3170" height="560" alt="" loading="lazy">
     </div>
     <svg class="walker" id="walker" viewBox="0 0 70 120" aria-hidden="true">
       <path d="M14 116 q20 -5 42 0" fill="none" stroke-width="2" opacity=".5"/>
@@ -732,6 +736,7 @@ stops.forEach(([d,t,txt],i)=>{const x=300+i*212;const el=document.createElement(
 
 const J=document.getElementById('journey'),stick=J.querySelector('.jstick'),bar=document.getElementById('jbar'),walker=document.getElementById('walker');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const skies=[[2,40,35,92,156,132],[110,170,150,246,212,150],[4,40,36,190,130,80]];
 const signs=[...track.querySelectorAll('.sign')],px=[...document.querySelectorAll('.hero .px')],heroEl=document.querySelector('.hero');
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 let tmr;
@@ -742,11 +747,13 @@ function onScroll(){
   if(phone.matches)return;
   const r=J.getBoundingClientRect(),total=J.offsetHeight-stick.offsetHeight;
   const prog=Math.min(1,Math.max(0,-r.top/total));
-  const sc=Math.min(1,stick.offsetHeight/760);
+  const sc=Math.min(1.3,stick.offsetHeight/760);
   const W=stick.offsetWidth,wx0=W*0.24+35,P=wx0+prog*(3080*sc-wx0),T=Math.max(0,Math.min(P-wx0,3170*sc-W)),wx=P-T;
   track.style.transform=`translateX(${-T}px) scale(${sc})`;
   walker.style.left=(wx-35)+'px';walker.style.transform=`scale(${Math.max(.7,sc)})`;walker.style.transformOrigin='50% 100%';
   bar.style.width=(prog*100)+'%';
+  const k=prog<.5?0:1,t=prog<.5?prog*2:(prog-.5)*2,c=mix(skies[k],skies[k+1],t);
+  stick.style.setProperty('--sky1',`rgb(${c[0]},${c[1]},${c[2]})`);stick.style.setProperty('--sky2',`rgb(${c[3]},${c[4]},${c[5]})`);
   const hint=stick.querySelector('.jhint');if(hint)hint.style.opacity=prog>.85?0:1;
   signs.forEach(el=>{const c=(parseFloat(el.style.left)+106)*sc;el.classList.toggle('here',Math.abs(c-T-wx)<114*sc)});
   if(r.top<=0&&r.bottom>=stick.offsetHeight){walker.classList.add('walking');clearTimeout(tmr);tmr=setTimeout(()=>walker.classList.remove('walking'),180)}
