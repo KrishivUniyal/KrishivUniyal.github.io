@@ -12,12 +12,12 @@
 <script>document.documentElement.classList.add('js','loading')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#0b2140;--chalk:#ece6d8;--dim:#b8c0cc;--paper:#fbf7ee;--ink:#1d2433;--soft:#555e6e;--pen:#2441a0;--sand:#d0603f;--marigold:#f2a531;--rule:#cfdbec;--hand:"Caveat","Kalam",cursive;--display:"Fraunces",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--night)}
-body{margin:0;background:var(--night);color:var(--chalk);font:16.5px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--chalk);font:17.5px/1.65 "Source Serif 4",Georgia,"Times New Roman",serif;font-weight:500;overflow-x:clip}
 html{overflow-x:clip}
 .band,.impact,.hero{overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
@@ -49,18 +49,19 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 @keyframes drop{from{translate:0 -50px;opacity:0}to{translate:0 0;opacity:1}}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(14px,3vw,34px) 0 clamp(250px,30vw,420px)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.page{position:relative;background-color:var(--paper);color:var(--ink);border-radius:6px;padding:34px clamp(20px,3.4vw,40px) 30px clamp(56px,7vw,84px);transform:rotate(-1.2deg);box-shadow:0 24px 50px rgba(5,8,20,.55);background-image:linear-gradient(90deg,transparent clamp(40px,5.4vw,64px),#e36a5e clamp(40px,5.4vw,64px) calc(clamp(40px,5.4vw,64px) + 2px),transparent calc(clamp(40px,5.4vw,64px) + 2px)),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 14px;animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) backwards}
+.page{position:relative;background-color:var(--paper);color:var(--ink);border-radius:6px;padding:32px clamp(20px,3.4vw,40px) 32px clamp(56px,7vw,84px);transform:rotate(-1.2deg);box-shadow:0 24px 50px rgba(5,8,20,.55);background-image:linear-gradient(90deg,transparent clamp(40px,5.4vw,64px),#e36a5e clamp(40px,5.4vw,64px) calc(clamp(40px,5.4vw,64px) + 2px),transparent calc(clamp(40px,5.4vw,64px) + 2px)),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 26px;animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) backwards}
 .page::before{content:"";position:absolute;left:clamp(14px,2vw,22px);top:24px;bottom:24px;width:14px;background:radial-gradient(circle,#141c26 5px,transparent 5.5px) 0 0/14px 46px repeat-y;opacity:.85}
 @keyframes rise{from{translate:0 60px;opacity:0}to{translate:0 0;opacity:1}}
-.hi{font-family:"Kalam",cursive;font-size:clamp(22px,2.4vw,28px);color:var(--sand);margin:0}
-.sig{display:block;width:100%;max-width:560px;height:auto;margin:2px 0 4px;overflow:visible}
+.hi{font-family:"Kalam",cursive;font-size:clamp(22px,2.4vw,28px);color:var(--sand);margin:0;line-height:32px}
+.sig{display:block;width:100%;max-width:560px;height:96px;margin:0;overflow:visible}
+@media(max-width:520px){.sig{height:64px}}
 .sig text{font-family:var(--hand);font-weight:700;font-size:96px;fill:transparent;stroke:var(--pen);stroke-width:1.6;stroke-dasharray:900;stroke-dashoffset:900;animation:write 2.6s .7s ease-in-out forwards,ink .7s 2.7s forwards}
 @keyframes write{to{stroke-dashoffset:0}}
 @keyframes ink{to{fill:var(--pen)}}
-.tag{font-family:var(--hand);font-size:clamp(24px,2.6vw,30px);color:var(--pen);margin:0 0 10px;line-height:32px}
-.page .intro+.intro{margin-top:12px}
+.tag{font-family:var(--hand);font-size:clamp(24px,2.6vw,30px);color:var(--pen);margin:0;line-height:32px}
+.page .intro+.intro{margin-top:32px}
 .page .intro{font-size:clamp(16.5px,1.7vw,18.5px);line-height:32px;max-width:46ch;color:#2c3446;margin:0}
-.where{font-family:var(--hand);font-size:19px;color:var(--soft);margin:0 0 14px;line-height:32px}
+.where{font-family:var(--hand);font-size:19px;color:var(--soft);margin:0 0 32px;line-height:32px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;transition:translate .2s}
 .btn:hover{translate:0 -2px}
@@ -216,12 +217,12 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .ventures{background:linear-gradient(180deg,#0b2140 0%,#08384a 50%,#055b4e 100%)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
 @media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
-.card{background-color:var(--paper);color:var(--ink);border-radius:4px;padding:0 22px 22px;box-shadow:0 14px 28px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));background-image:linear-gradient(transparent 56px,#e05a4f 56px 58px,transparent 58px),repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px);background-position:0 0,0 58px;transition:transform .3s}
+.card{background-color:var(--paper);color:var(--ink);border-radius:4px;padding:0 22px 22px;box-shadow:0 14px 28px rgba(0,0,0,.45);transform:rotate(var(--r,0deg));background-image:linear-gradient(transparent 56px,#e05a4f 56px 58px,transparent 58px),repeating-linear-gradient(transparent 0 27px,var(--rule) 27px 28px);background-position:0 0,0 53px;transition:transform .3s;padding-bottom:28px}
 .card:hover{transform:rotate(0) translateY(-6px)}
-.card h3{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--pen);padding:14px 0 12px;line-height:1.1}
-.card .tag{font-family:var(--hand);color:var(--sand);font-size:18px;margin:4px 0;line-height:28px}
-.card p{font-size:16px;line-height:28px}
-.card img{margin:6px 0 12px;border-radius:6px}
+.card h3{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--pen);margin:0;height:58px;box-sizing:border-box;display:flex;align-items:flex-end;padding:0 0 8px;line-height:1.1}
+.card .tag{font-family:var(--hand);color:var(--sand);font-size:18px;margin:0;line-height:28px}
+.card p{font-size:16px;line-height:28px;margin:0}
+.card img{display:block;width:100%;height:168px;object-fit:cover;margin:0 0 28px;border-radius:6px}
 .journal{background-color:var(--paper);color:var(--ink);background-image:linear-gradient(90deg,transparent 54px,#e05a4f 54px 56px,transparent 56px);border-radius:10px;padding:clamp(18px,3vw,34px) clamp(18px,4vw,40px) clamp(18px,3vw,34px) 76px;box-shadow:0 14px 30px rgba(0,0,0,.4);margin-top:clamp(64px,8vw,100px);rotate:.4deg}
 .journal .sh h2{color:var(--pen)}.journal .sh p{color:var(--sand)}
 .journal ol{list-style:none;margin:0;padding:0}
@@ -275,11 +276,12 @@ dialog.lb[open]{animation:zin .25s ease-out}@keyframes zin{from{scale:.94;opacit
 
 /* school: dusk settling */
 .school{background:linear-gradient(180deg,#0b2140 0%,#08384a 50%,#055b4e 100%)}
-.edu{background-color:var(--paper);color:var(--ink);background-image:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);border-radius:12px;padding:clamp(20px,4vw,44px);box-shadow:0 14px 30px rgba(0,0,0,.4);rotate:-.4deg}
-.edu h3{font-family:var(--hand);color:var(--pen);font-size:26px;margin-bottom:6px}
-.edu p,.edu li{line-height:34px}
+.edu{background-color:var(--paper);color:var(--ink);background-image:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);background-position:0 26px;border-radius:12px;padding:34px clamp(20px,4vw,44px);box-shadow:0 14px 30px rgba(0,0,0,.4);rotate:-.4deg}
+.edu.two{row-gap:34px}
+.edu h3{font-family:var(--hand);color:var(--pen);font-size:26px;margin:0;line-height:34px}
+.edu p,.edu li{line-height:34px;margin:0}
 .edu ul{padding-left:1.1em;margin:0}
-.edu .h{font-family:var(--hand);font-size:22px;color:var(--sand);margin:0}
+.edu .h{font-family:var(--hand);font-size:22px;color:var(--sand);margin:0;line-height:34px}
 
 /* contact: night over Delhi and the hills */
 .night{overflow:hidden;background:linear-gradient(180deg,#055b4e 0%,#08384a 50%,#0b2140 100%);padding-bottom:0}
@@ -377,7 +379,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   <div class="wrap">
     <div class="page">
       <p class="hi">नमस्ते, I'm</p>
-      <h1><svg class="sig" viewBox="0 0 600 112" role="img" aria-label="Krishiv Uniyal"><text x="2" y="90">Krishiv Uniyal</text></svg></h1>
+      <h1><svg class="sig" viewBox="0 0 600 112" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Krishiv Uniyal"><text x="2" y="90">Krishiv Uniyal</text></svg></h1>
       <p class="tag">Talent is everywhere. Opportunity isn't. I'm working on changing that.</p>
       <p class="intro">I grew up in the hills of Mussoorie and now study in Delhi. Growing up between these two worlds shaped how I see opportunity and inequality.</p>
       <p class="intro">I'm the founder of Walk The Summit, a student-led initiative bringing technology and 21st-century learning opportunities to children in remote Himalayan communities.</p>
@@ -637,7 +639,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div>
         <h3>Bal Bharati Public School, Rohini, Delhi</h3>
         <p>Class 12 (CBSE), Commerce with Mathematics and Artificial Intelligence. Class 10: 93.2%.</p>
-        <ul><li>Vice President, Student Council</li><li>Director, Entrepreneurship Cell</li><li>Lead Guitarist, School Orchestra</li><li>Founding Member, SDG Society and Literature Club</li></ul>
+        <ul><li>Vice President, Student Council</li><li>Director, Entrepreneurship Cell</li><li>Lead Guitarist, Orchestra; won the school Talent Hunt twice in a row</li></ul>
       </div>
       <div>
         <p class="h">Certificates</p>
