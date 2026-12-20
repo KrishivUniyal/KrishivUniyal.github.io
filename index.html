@@ -527,7 +527,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .card img{height:auto!important;object-fit:contain!important}
 .hphoto img{aspect-ratio:auto!important}
 .pol img{object-fit:contain}
-.divider{position:relative;z-index:3;height:90px;padding:20px max(5vw,16px) 10px;color:rgba(236,230,216,.45);background:transparent;margin:0}
+.divider{position:absolute;top:0;left:0;right:0;z-index:3;height:70px;padding:8px max(5vw,16px) 0;color:rgba(236,230,216,.4);pointer-events:none}
+.band:has(>.divider){padding-top:clamp(84px,9vw,116px)}
 .divider svg{display:block;width:min(1100px,100%);height:60px;margin:0 auto;overflow:visible}
 .subdiv{display:flex;align-items:center;gap:14px;max-width:420px;margin:clamp(50px,7vw,90px) auto}
 .subdiv span{flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(236,230,216,.4) 0 10px,transparent 10px 16px)}
@@ -621,8 +622,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div><strong>10+</strong><span>newspapers have covered my work</span></div>
   </div>
 </section>
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band wts" id="wts">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <div class="wrap">
     <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
     <p class="lede wtslede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas: 2,500+ students and 75+ classrooms so far.</p>
@@ -742,7 +743,6 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="journey" id="journey" aria-label="My journey so far">
   <div class="jstick">
     <div class="jhead"><h2>Journey</h2><p>everything so far, in order. Stamped signs are things I started.</p></div>
@@ -768,8 +768,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band mm" id="medimate">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <div class="wrap mmgrid">
     <div>
       <div class="mmhead"><img loading="lazy" src="img/mm-logo.png" alt="MediMate logo" width="240" height="233"><div class="sh" style="margin:0"><h2>MediMate</h2><p style="color:#7fe0f0">simplifying healthcare, since May 2023</p></div></div>
@@ -793,8 +793,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band tmtsec" id="tmt">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <div class="wrap tmtgrid">
     <div>
       <div class="sh"><h2>The Money Thesis</h2><p>co-founder, Jan to Mar 2026</p></div>
@@ -808,8 +808,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 
 
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band hon" id="honours">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <div class="wrap">
     <div class="sh"><h2>Honours</h2><p>for me and for Walk The Summit</p></div>
     <div class="rdc">
@@ -861,8 +861,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band school" id="school">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <div class="wrap">
     <div class="sh"><h2>School</h2><p>class of 2027</p></div>
     <div class="edu two">
@@ -881,8 +881,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band night" id="connect">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <svg id="stars" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:70%;z-index:1"></svg>
   <div class="wrap">
     <h2>Let's talk</h2>
