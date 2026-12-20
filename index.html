@@ -639,6 +639,22 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 @media(max-width:900px){.life .lchaps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.lintro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.life .lchaps .chap{grid-template-columns:minmax(0,1fr)}}
+
+/* chalk doodles in the empty spots (js/doodles.js) */
+.ddl{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.dd{position:absolute;overflow:visible;transform:rotate(var(--r))}
+.dd path{fill:none;stroke:#ece6d8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.26;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;opacity:.32}
+.dd.dm path{stroke:#f2a531;opacity:.45}
+.ddl:not(.on) .dd path{stroke-dashoffset:1}
+.ddl .dd path{transition:stroke-dashoffset 1.6s ease-in-out var(--d)}
+.dd path{stroke-dasharray:1 0}
+.ddl:not(.on) .dd path{stroke-dasharray:1 1}
+@media(prefers-reduced-motion:reduce){.ddl .dd path{transition:none;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
+/* computer lab: a compact card instead of a half-empty row */
+.chap.labchap{max-width:1000px;margin:clamp(30px,4vw,50px) auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:clamp(14px,2vw,24px);background:rgba(236,230,216,.05);border:1px solid rgba(236,230,216,.12);border-radius:18px}
+.labchap .cmp{width:min(100%,calc(min(62vh,500px) * .75))}
+.labchap .ctext h3{font-size:clamp(26px,2.6vw,34px)}
+.labchap .ctext p{font-size:clamp(16px,1.3vw,18px)}
 </style>
 </head>
 <body>
@@ -1106,5 +1122,6 @@ measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener
 })();
 </script>
 <script src="js/journey.js"></script>
+<script src="js/doodles.js"></script>
 </body>
 </html>
