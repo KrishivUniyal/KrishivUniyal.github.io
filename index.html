@@ -131,6 +131,32 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .tape::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(242,165,49,.62);transform:rotate(-4deg);z-index:2}
 
 /* chalk doodles that draw themselves */
+.sk{position:absolute;z-index:1;height:auto;opacity:.6;pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path 2.4s ease-in-out}
+.sk.on{clip-path:inset(0 0 0 0)}
+@media(max-width:760px){.sk{width:92px!important;top:22px!important;right:10px!important;left:auto!important;opacity:.4}}
+.build{background:linear-gradient(180deg,#055b4e,#08384a 55%,#0b2140)}
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;list-style:none;margin:0;padding:0}
+@media(max-width:1000px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.bcard{position:relative;background:var(--paper);color:var(--ink);border-radius:3px;padding:30px 22px 22px;box-shadow:0 14px 28px rgba(0,0,0,.4);transform:rotate(var(--r,0deg));transition:transform .3s;display:flex;flex-direction:column}
+.bcard:hover{transform:rotate(0) translateY(-6px)}
+.bcard::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(242,165,49,.82);transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.bcard img{display:block;height:120px;width:auto;max-width:100%;margin:0 auto 18px;object-fit:contain}
+.bcard h3{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.15;margin:0;color:var(--night)}
+.bcard .role{font-family:var(--hand);font-size:21px;color:#b5521f;margin:4px 0 10px;line-height:1.2}
+.bcard p{margin:0 0 16px;font-size:16.5px;line-height:1.55;color:var(--ink)}
+.bcard a{margin-top:auto;font-family:var(--hand);font-size:21px;color:var(--pen);text-underline-offset:4px}
+.route{position:fixed;left:14px;top:15vh;height:70vh;width:44px;z-index:40;pointer-events:none;transition:opacity .4s;display:none}
+@media(min-width:1300px){.route{display:block}}
+.route.off{opacity:0}
+.route svg{width:100%;height:100%;overflow:visible}
+.route .base{fill:none;stroke:rgba(236,230,216,.28);stroke-width:2;stroke-dasharray:4 6;stroke-linecap:round}
+.route .done{fill:none;stroke:var(--marigold);stroke-width:2.6;stroke-linecap:round}
+.route circle{fill:#0b2140;stroke:rgba(236,230,216,.5);stroke-width:2;transition:fill .3s,stroke .3s}
+.route circle.on{fill:var(--marigold);stroke:var(--marigold)}
+.route span{position:absolute;left:50%;transform:translateX(-50%) rotate(-8deg);font-family:var(--hand);font-size:17px;color:var(--chalk);opacity:.75;white-space:nowrap}
+.route .top{top:-30px}.route .bot{bottom:-30px}
+@media(prefers-reduced-motion:reduce){.sk{clip-path:none;transition:none}}
 .doodle{position:absolute;z-index:1;fill:none;stroke:var(--chalk);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.5;pointer-events:none}
 .doodle path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s ease-in-out}
 .doodle.on path{stroke-dashoffset:0}
@@ -387,7 +413,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="intro">I'm the founder of Walk The Summit, a student-led initiative bringing technology and 21st-century learning opportunities to children in remote Himalayan communities.</p>
       <p class="intro">Beyond social impact, I'm deeply interested in business, finance and entrepreneurship.</p>
       <p class="where">Delhi &amp; Uttarakhand, IST +5:30</p>
-      <div class="btns"><a class="btn" href="#wts">See my work</a><a class="btn ghost" href="#connect">Say hi</a></div>
+      <div class="btns"><a class="btn" href="#build">See my work</a><a class="btn ghost" href="#connect">Say hi</a></div>
     </div>
     <figure class="pol tape" style="--p:50% 30%"><img src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade 2026"><figcaption>Republic Day Parade, Kartavya Path, 2026</figcaption></figure>
   </div>
@@ -426,7 +452,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 <section class="journey" id="journey" aria-label="My journey so far">
   <div class="jstick">
     <div class="jhead"><h2>Journey</h2><p>keep scrolling to walk with me</p></div>
-    <a class="jskip" href="#about">Skip the walk<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="jskip" href="#build">Skip the walk<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <div class="jbar"><i id="jbar"></i></div>
     <div class="track" id="track">
       <img class="land" id="land" src="img/climb-ink.webp" width="3170" height="560" alt="" loading="lazy">
@@ -448,8 +474,20 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
+<section class="band build" id="build" aria-label="What I build">
+  <div class="wrap">
+    <div class="sh"><h2>What I build</h2><p>four things I'm working on, each one its own page in the notebook</p></div>
+    <ul class="bgrid">
+      <li class="bcard" style="--r:-1.5deg"><img loading="lazy" src="img/ink-wts.webp" alt=""><h3>Walk The Summit</h3><p class="role">Founder, since May 2024</p><p>Classes, books, labs and Wi-Fi for rural Himalayan schools. 2,500+ students across 75+ classrooms so far.</p><a href="#wts">Read more</a></li>
+      <li class="bcard" style="--r:1deg"><img loading="lazy" src="img/ink-mm.webp" alt=""><h3>MediMate</h3><p class="role">Founder, since May 2023</p><p>An Android app for small clinics: patient records, e-prescriptions and appointments on the doctor's phone.</p><a href="#medimate">Read more</a></li>
+      <li class="bcard" style="--r:-.8deg"><img loading="lazy" src="img/ink-work.webp" alt=""><h3>The Money Thesis</h3><p class="role">Co-Founder, Jan to Mar 2026</p><p>A finance and trading programme for teens: 52 students in 2 countries and a 10-day live-market simulation.</p><a href="#work">Read more</a></li>
+      <li class="bcard" style="--r:1.6deg"><img loading="lazy" src="img/ink-research.webp" alt=""><h3>Research</h3><p class="role">Independent Researcher, since Oct 2026</p><p>Can microcredit-funded skill centers create jobs in the hills and slow migration to the cities?</p><a href="#work">Read more</a></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band about" id="about">
-  <svg class="doodle" style="right:3%;top:40px;width:90px" viewBox="0 0 100 150" aria-hidden="true"><path pathLength="1" d="M50 5 L85 45 L50 95 L15 45Z"/><path pathLength="1" d="M50 5 V95 M15 45 H85"/><path pathLength="1" d="M50 95 q16 14 0 26 q-16 12 0 26"/></svg>
+  <img class="sk" src="img/sk-about.webp" alt="" aria-hidden="true" style="right:3%;top:36px;width:170px">
   <div class="wrap">
     <div class="homes">
       <figure class="pol tape" style="--r:-3deg;--a:1/1.05;--p:50% 60%"><img loading="lazy" src="img/hills.jpg" alt="Krishiv smiling on a hilltop with valleys behind him"><figcaption>The hills, where I grew up</figcaption></figure>
@@ -469,7 +507,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band wts" id="wts">
-  <svg class="doodle" style="right:4%;top:clamp(150px,17vw,230px);width:150px" viewBox="0 0 160 100" aria-hidden="true"><path pathLength="1" d="M5 95 L55 38 L72 58 L100 30 L155 95"/><path pathLength="1" d="M44 51 L52 58 L60 50 L66 56"/><path pathLength="1" d="M100 30 V4 L122 10 L100 16"/></svg>
+  <img class="sk" src="img/sk-wts.webp" alt="" aria-hidden="true" style="right:4%;top:clamp(110px,12vw,180px);width:160px">
   <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 0 H1440 V90 L1320 40 L1220 100 L1100 30 L980 110 L860 50 L740 120 L620 60 L500 130 L380 70 L260 120 L140 60 L0 110Z" fill="#0b2140"/>
     <path d="M0 200 L120 120 L200 150 L320 80 L420 140 L540 90 L660 160 L780 100 L900 150 L1040 70 L1160 140 L1300 90 L1440 150 V200Z" fill="#2c4d57" opacity=".7"/>
@@ -516,7 +554,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band mm" id="medimate">
-  <svg class="doodle" style="left:45%;top:50px;width:150px" viewBox="0 0 160 100" aria-hidden="true"><path pathLength="1" d="M80 72 C30 42 34 8 58 12 C70 14 77 24 80 30 C83 24 90 14 102 12 C126 8 130 42 80 72Z"/><path pathLength="1" d="M0 92 H48 l6 -14 l8 24 l6 -14 l6 4 H160"/></svg>
+  <img class="sk" src="img/sk-mm.webp" alt="" aria-hidden="true" style="right:4%;top:40px;width:130px">
   <div class="wrap mmgrid">
     <div>
       <div class="mmhead"><img loading="lazy" src="img/mm-logo.png" alt="MediMate logo"><div class="sh" style="margin:0"><h2>MediMate</h2><p style="color:#7fe0f0">simplifying healthcare, since May 2023</p></div></div>
@@ -541,7 +579,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band ventures" id="work">
-  <svg class="doodle" style="right:4%;top:44px;width:150px" viewBox="0 0 160 100" aria-hidden="true"><path pathLength="1" d="M10 52 L150 10 L96 88 L76 62Z M150 10 L76 62 L78 86 L90 72"/><path pathLength="1" d="M4 96 Q30 70 62 76"/></svg>
+  <img class="sk" src="img/sk-work.webp" alt="" aria-hidden="true" style="right:4%;top:36px;width:190px">
   <div class="wrap">
     <div class="sh"><h2>Why business and finance</h2><p>what Walk The Summit taught me about money</p></div>
     <div class="why">
@@ -580,7 +618,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band hon" id="honours">
-  <svg class="doodle" style="right:4%;top:44px;width:80px" viewBox="0 0 100 140" aria-hidden="true"><path pathLength="1" d="M30 5 L50 55 L70 5"/><path pathLength="1" d="M80 88 A30 30 0 1 1 20 88 A30 30 0 1 1 80 88"/><path pathLength="1" d="M50 72 L55 83 L67 83 L57 90 L61 102 L50 95 L39 102 L43 90 L33 83 L45 83Z"/></svg>
+  <img class="sk" src="img/sk-hon.webp" alt="" aria-hidden="true" style="right:4%;top:36px;width:150px">
   <div class="wrap">
     <div class="sh"><h2>Honours</h2><p>for me and for Walk The Summit</p></div>
     <div class="rdc">
@@ -634,7 +672,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band school" id="school">
-  <svg class="doodle" style="right:5%;top:40px;width:70px" viewBox="0 0 90 170" aria-hidden="true"><path pathLength="1" d="M45 95 C20 95 15 115 25 125 C10 135 12 165 45 165 C78 165 80 135 65 125 C75 115 70 95 45 95Z"/><path pathLength="1" d="M40 112 V15 H50 V112 M38 15 L36 2 H54 L52 15"/><path pathLength="1" d="M53 135 A8 8 0 1 1 37 135 A8 8 0 1 1 53 135"/></svg>
+  <img class="sk" src="img/sk-school.webp" alt="" aria-hidden="true" style="right:5%;top:30px;width:120px">
   <div class="wrap">
     <div class="sh"><h2>School</h2><p>class of 2027</p></div>
     <div class="edu two">
@@ -654,7 +692,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band night" id="connect">
-  <svg class="doodle" style="right:6%;top:60px;width:110px" viewBox="0 0 120 125" aria-hidden="true"><path pathLength="1" d="M20 50 H90 L84 105 Q55 115 26 105Z"/><path pathLength="1" d="M90 60 C110 60 110 88 86 88"/><path pathLength="1" d="M42 40 q-8 -10 0 -20 q8 -10 0 -20 M64 40 q-8 -10 0 -20 q8 -10 0 -20"/><path pathLength="1" d="M8 114 Q55 126 102 114"/></svg>
+  <img class="sk" src="img/sk-connect.webp" alt="" aria-hidden="true" style="right:6%;top:50px;width:190px">
   <svg id="stars" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:70%;z-index:1"></svg>
   <div class="wrap">
     <h2>Let's talk</h2>
@@ -685,6 +723,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </svg>
 </section>
 <dialog class="lb" id="lb" aria-label="Enlarged picture"><button class="lbx" type="button" aria-label="Close">×</button><img loading="lazy" src="" alt=""><p></p></dialog>
+<div class="route off" id="route" aria-hidden="true"><span class="top">Mussoorie</span><svg viewBox="0 0 44 1000" preserveAspectRatio="none"><path class="base" d="M22 0 C4 120 40 220 22 340 C6 450 40 560 22 680 C6 790 40 890 22 1000"/><path class="done" d="M22 0 C4 120 40 220 22 340 C6 450 40 560 22 680 C6 790 40 890 22 1000"/><g id="rdots"></g></svg><span class="bot">Delhi</span></div>
 <footer><span>Dream higher than the peaks around you.</span>Krishiv Uniyal, Delhi and Uttarakhand, India</footer>
 
 <script>
@@ -803,6 +842,18 @@ const tilt=[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2,-1.5];
 // doodles draw themselves when they come into view
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.4});
 document.querySelectorAll('.doodle').forEach(d=>io.observe(d));
+// chalk sketches wipe in when their section comes into view (observe the section: a fully clipped image never counts as visible)
+const skio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=e.target.querySelector(':scope>.sk');if(k)k.classList.add('on');skio.unobserve(e.target)}}),{rootMargin:'0px 0px -25% 0px'});
+document.querySelectorAll('.sk').forEach(d=>skio.observe(d.parentElement));
+// the route from Mussoorie to Delhi fills in as you scroll (wide screens)
+(function(){const r=document.getElementById('route');if(!r||!matchMedia('(min-width:1300px)').matches)return;
+const done=r.querySelector('.done'),L=done.getTotalLength(),g=document.getElementById('rdots'),jr=document.getElementById('journey');
+done.style.strokeDasharray=L;done.style.strokeDashoffset=L;
+const secs=['then','journey','build','about','wts','medimate','work','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
+let dots=[];function place(){const H=document.documentElement.scrollHeight-innerHeight;g.innerHTML='';dots=secs.map(el=>{const f=Math.min(1,Math.max(0,(el.offsetTop-innerHeight*.4)/H));const pt=done.getPointAtLength(f*L);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',5);c.setAttribute('vector-effect','non-scaling-stroke');g.appendChild(c);return[f,c]})}
+function tick(){const H=document.documentElement.scrollHeight-innerHeight,f=H>0?scrollY/H:0;done.style.strokeDashoffset=L*(1-f);dots.forEach(([d,c])=>c.classList.toggle('on',f>=d-.002));const jb=jr.getBoundingClientRect();r.classList.toggle('off',scrollY<innerHeight*.6||(jb.top<innerHeight*.5&&jb.bottom>innerHeight*.5))}
+place();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{place();tick()});addEventListener('load',()=>{place();tick()})})();
+
 // highlight the nav link for the section on screen
 const navl=[...document.querySelectorAll('nav .links a[href^="#"]')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
