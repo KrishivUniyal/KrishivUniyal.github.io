@@ -8,7 +8,7 @@
 <meta name="description" content="Founder of Walk The Summit. Talent is everywhere. Opportunity isn't.">
 <meta property="og:title" content="Krishiv Uniyal">
 <meta property="og:description" content="Founder of Walk The Summit. Talent is everywhere. Opportunity isn't.">
-<meta property="og:image" content="https://krishivuniyal.github.io/img/pano.jpg">
+<meta property="og:image" content="https://krishivuniyal.github.io/img/rdc.jpg">
 <script>document.documentElement.classList.add('js','loading')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,6 +19,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--night)}
 body{margin:0;background:var(--night);color:var(--chalk);font:17.5px/1.65 "Source Serif 4",Georgia,"Times New Roman",serif;font-weight:500;overflow-x:clip}
 html{overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .band,.impact,.hero{overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -68,7 +69,8 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .hero .pol{max-width:340px;margin:0 auto;--r:4deg;--a:3/4;--p:50% 50%;animation:toss 1s 1s cubic-bezier(.2,.9,.3,1.2) backwards}
 @keyframes toss{from{translate:80px -40px;rotate:18deg;opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
-.pano-img{position:absolute;left:0;right:0;bottom:0;width:100%;height:max(330px,43vw);object-fit:cover;object-position:35% 100%;z-index:1;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%);will-change:transform}
+@media(max-width:760px){.pano-img{transform:none!important;object-position:60% 100%}.tally>div:nth-child(3){grid-column:span 2}}
+.pano-img{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;min-height:220px;object-fit:cover;object-position:30% 100%;z-index:1;opacity:.85;will-change:transform}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#055b4e);z-index:1}
 .bob{animation:bob 6s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(10px,-12px) rotate(4deg)}}
@@ -158,8 +160,8 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .tally strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,2.9vw,42px);line-height:1.08;letter-spacing:-.01em;color:#fff}
 .tally strong>b{font-weight:inherit;white-space:nowrap}
 .tally strong .usd{color:var(--marigold)}
-.tally>div>span{display:block;margin-top:6px;font-size:15px;color:var(--chalk);opacity:.85}
-@media(min-width:900px){.tally{grid-template-columns:repeat(3,minmax(0,.75fr)) repeat(2,minmax(0,1.45fr))}}
+.tally>div>span{display:block;max-width:24ch;margin-top:6px;line-height:1.4;font-size:15px;color:var(--chalk);opacity:.85}
+@media(min-width:900px){.tally{grid-template-columns:minmax(0,.55fr) minmax(0,.9fr) minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr)}}
 @media(min-width:1300px){.tally{display:flex;justify-content:space-between;gap:28px;max-width:1280px}.tally>div{flex:0 0 auto}.tally strong{white-space:nowrap;font-size:clamp(30px,2.4vw,38px)}}
 
 /* WTS: pine night into mountain teal */
@@ -296,7 +298,7 @@ footer{background:#081a33;color:#9aa5c4;text-align:center;padding:22px 16px 30px
 footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 /* then and now */
-.tn{background:linear-gradient(180deg,#0b2140 0%,#0b2a48 60%,#3a3464 100%)}
+.tn{background:linear-gradient(180deg,#0b2140 0%,#08384a 60%,#063b34 100%)}
 .tnpair{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;gap:10px;margin:0 auto clamp(44px,6vw,72px);max-width:960px}
 .tnpair:last-child{margin-bottom:0}
 .tnpair .pol{max-width:400px;width:100%;justify-self:center}
@@ -387,18 +389,18 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="where">Delhi &amp; Uttarakhand, IST +5:30</p>
       <div class="btns"><a class="btn" href="#wts">See my work</a><a class="btn ghost" href="#connect">Say hi</a></div>
     </div>
-    <figure class="pol tape"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path"><figcaption>Republic Day Parade, Kartavya Path, 2026</figcaption></figure>
+    <figure class="pol tape" style="--p:50% 30%"><img src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade 2026"><figcaption>Republic Day Parade, Kartavya Path, 2026</figcaption></figure>
   </div>
 
-  <img class="pano-img px" data-d=".12" src="img/pano.jpg" alt="" aria-hidden="true">
+  <img class="pano-img px" data-d=".12" src="img/hero-sketch.webp" alt="" aria-hidden="true">
 </header>
-<section class="impact" aria-label="Walk The Summit in numbers">
+<section class="impact" aria-label="Krishiv in numbers">
   <div class="tally">
-    <div><strong>2,500+</strong><span>students reached directly</span></div>
-    <div><strong>75+</strong><span>rural classrooms</span></div>
-    <div><strong>800+</strong><span>hours of skills sessions</span></div>
-    <div><strong><b>₹15 lakh</b> <span class="usd">($16K)</span></strong><span>CSR partnerships</span></div>
-    <div><strong><b>₹1.6 lakh+</b> <span class="usd">($1.7K+)</span></strong><span>crowdfunded</span></div>
+    <div><strong>3</strong><span>ventures founded</span></div>
+    <div><strong>2,500+</strong><span>students reached</span></div>
+    <div><strong><b>₹16.6 lakh+</b> <span class="usd">($17.7K+)</span></strong><span>raised for rural schools</span></div>
+    <div><strong>1 of 100</strong><span>students invited nationwide, Republic Day 2026</span></div>
+    <div><strong>9</strong><span>newspapers have covered my work</span></div>
   </div>
 </section>
 <section class="band tn" id="then" aria-label="Then and now">
@@ -410,14 +412,14 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <figure class="pol tape tnnow" style="--r:2deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate"><figcaption>Back at the same gate with my co-founder, Vansh Gupta, 2024</figcaption></figure>
     </div>
     <div class="tnpair">
-      <figure class="pol tape tnthen" style="--r:2deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school"><span class="me" style="--x:54.5%;--y:31%" aria-hidden="true"><i>me</i></span></div><figcaption>Football with volunteers who came from England, 2015</figcaption></figure>
-      <svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg>
-      <figure class="pol tape tnnow" style="--r:-2deg;--a:4/3"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-football.jpg" alt="Krishiv playing football with schoolchildren under a Walk The Summit banner"><figcaption>Football at the same school, this time with Walk The Summit, 2024</figcaption></figure>
-    </div>
-    <div class="tnpair">
       <figure class="pol tape tnthen" style="--r:-1.5deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-friends.jpg" alt="Krishiv at seven with his Class II classmates in school uniform"><span class="me" style="--x:38.7%;--y:35.5%" aria-hidden="true"><i>me</i></span></div><figcaption>With my Class II classmates, 2016</figcaption></figure>
       <svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg>
       <figure class="pol tape tnnow" style="--r:2.5deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books"><figcaption>Book day with the kids, 2026</figcaption></figure>
+    </div>
+    <div class="tnpair">
+      <figure class="pol tape tnthen" style="--r:2deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school"><span class="me" style="--x:54.5%;--y:31%" aria-hidden="true"><i>me</i></span></div><figcaption>Football with volunteers who came from England, 2015</figcaption></figure>
+      <svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg>
+      <figure class="pol tape tnnow" style="--r:-2deg;--a:4/3"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-football.jpg" alt="Krishiv playing football with schoolchildren under a Walk The Summit banner"><figcaption>Football at the same school, this time with Walk The Summit, 2024</figcaption></figure>
     </div>
   </div>
 </section>
@@ -582,7 +584,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   <div class="wrap">
     <div class="sh"><h2>Honours</h2><p>for me and for Walk The Summit</p></div>
     <div class="rdc">
-      <figure class="pol tape rdcbig" style="--r:-2deg;--a:3/4;--p:50% 30%"><img loading="lazy" src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade 2026"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure>
+      <figure class="pol tape rdcbig" style="--r:-2deg;--a:3/4;--p:50% 30%"><img loading="lazy" src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure>
       <div class="rdcside">
         <div class="txt">
           <h3>Special Guest, Republic Day Parade 2026</h3>
