@@ -211,7 +211,10 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 /* WTS: pine night into mountain teal */
 .wts{background:linear-gradient(180deg,#0a2d4a 0%,#08384a 50%,#055b4e 100%);padding-top:clamp(120px,14vw,200px)}
 .life{background:linear-gradient(180deg,#0b2140 0%,#0a2d4a 100%);padding-top:clamp(120px,14vw,200px)}
-.life .founder{margin-top:10px}
+.life .cnote{margin-top:22px;max-width:40ch;--r:-1.2deg}
+.life .chap.flip .cnote{--r:1.2deg}
+.life .storyin{margin-top:0}
+.life .tnlede{margin:0 0 16px;max-width:68ch}
 .ridge-img{position:absolute;top:0;left:0;width:100%;height:clamp(100px,13vw,190px);object-fit:cover;object-position:50% 0;opacity:.75;pointer-events:none}
 .places{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .places li{background:rgba(236,230,216,.06);border-left:4px solid var(--marigold);border-radius:10px;padding:12px 16px;color:var(--dim);font-size:16px}
@@ -683,28 +686,12 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 <section class="band life" id="life">
   <div class="wrap">
     <div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div>
-    <div class="founder">
-    <div class="homes">
-      <figure class="pol tape" style="--r:-3deg;--a:1287/1214"><img loading="lazy" src="img/hills.jpg" alt="Krishiv smiling on a hilltop with valleys behind him" width="1287" height="1214"><figcaption>The hills, where I grew up</figcaption></figure>
-      <div class="mid">
-        <h3 class="fhead">Two homes, one gap</h3><p class="fsub">how it started</p>
-        <p class="lede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p>
-        <p class="lede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p>
-      </div>
-      <figure class="pol tape" style="--r:3deg;--a:767/1300"><img loading="lazy" src="img/rashtrapati.jpg" alt="Krishiv standing in front of Rashtrapati Bhavan in Delhi" width="767" height="1300"><figcaption>Delhi, at Rashtrapati Bhavan</figcaption></figure>
-    </div>
-    <div class="notes">
-      <div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div>
-      <div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div>
-      <div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div>
-    </div>
-    </div>
-    <div class="subdiv" aria-hidden="true"><span></span><i></i><span></span></div>
     <div class="storyin" id="then">
-    <div class="sh"><h3 class="h2like">Where it started</h3><p>one school, The Himalayan International School in Kempty, years apart. Drag each photo to compare.</p></div>
-    <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now.</p>
+    <p class="lede tnlede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p>
+    <p class="lede tnlede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p>
+    <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now. Drag each photo to compare.</p>
     <article class="chap">
-      <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade as one of 100 students invited nationwide by NITI Aayog.</p></div>
+      <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade as one of 100 students invited nationwide by NITI Aayog.</p><div class="note n1 cnote"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div></div>
       <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
         <img class="cn" src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade on Kartavya Path, New Delhi" loading="lazy" style="object-position:50% 30%">
         <div class="ct"><img src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform at the school signboard in Kempty, Mussoorie" loading="lazy" style="object-position:50% 60%"></div>
@@ -715,7 +702,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="ccap"><span><b>Then:</b> me at my primary school in Kempty</span><span><b>Now:</b> at the Republic Day Parade, Kartavya Path</span></p></div>
     </article>
     <article class="chap flip">
-      <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class outside the school building. Years later I came back through the same gate, this time with Walk The Summit.</p></div>
+      <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class outside the school building. Years later I came back through the same gate, this time with Walk The Summit.</p><div class="note n2 cnote"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div></div>
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate" loading="lazy" style="object-position:50% 45%">
         <div class="ct"><img src="img/tn-then-school.jpg" alt="Krishiv as a small boy with his classmates and teacher outside The Himalayan International School" loading="lazy" style="object-position:50% 50%"></div>
@@ -726,7 +713,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="ccap"><span><b>Then:</b> my class outside the school building</span><span><b>Now:</b> back at the same gate with my co-founder, Vansh Gupta</span></p></div>
     </article>
     <article class="chap">
-      <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>With my Class II classmates. Years later, back at the same school, handing out new books to the kids through Walk The Summit.</p></div>
+      <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>With my Class II classmates. Years later, back at the same school, handing out new books to the kids through Walk The Summit.</p><div class="note n3 cnote"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div></div>
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books" loading="lazy" style="object-position:50% 35%">
         <div class="ct"><img src="img/tn-then-friends.jpg" alt="Krishiv at seven with his Class II classmates in school uniform" loading="lazy" style="object-position:39% 40%"></div>
