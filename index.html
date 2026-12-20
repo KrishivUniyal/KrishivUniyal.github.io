@@ -521,6 +521,9 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 @media(max-width:520px){.hphoto{max-width:none}.hphoto img{aspect-ratio:16/11;object-position:50% 28%}.hcopy .intro{font-size:16.5px}}
 .hero .wrap.hgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
 @media(max-width:860px){.hero .wrap.hgrid{grid-template-columns:minmax(0,1fr)}}
+.storyin{margin:clamp(30px,5vw,60px) 0 clamp(70px,9vw,120px)}
+.h2like{font-family:var(--display);font-weight:600;font-size:clamp(30px,4vw,46px);color:var(--chalk)}
+.labchap{margin:clamp(50px,7vw,90px) 0}
 /* story */
 .story{background:linear-gradient(180deg,#055b4e 0%,#0b2140 22%,#0b2140 100%)}
 .chap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,70px);align-items:center;margin:clamp(60px,8vw,110px) 0 0}
@@ -583,7 +586,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 <nav aria-label="Sections"><div class="wrap">
   <b>Krishiv<i>.</i></b>
-  <div class="links"><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#tmt">money thesis</a><a href="#journey">journey</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
+  <div class="links"><a href="#wts">walk the summit</a><a href="#journey">journey</a><a href="#medimate">medimate</a><a href="#tmt">money thesis</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -610,9 +613,12 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div><strong>10+</strong><span>newspapers have covered my work</span></div>
   </div>
 </section>
-<section class="band story" id="then" aria-label="Where it started">
+<section class="band wts" id="wts">
   <div class="wrap">
-    <div class="sh"><h2>Where it started</h2><p>one school, The Himalayan International School in Kempty, years apart. Drag each photo to compare.</p></div>
+    <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
+    <p class="lede wtslede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas: 2,500+ students and 75+ classrooms so far.</p>
+    <div class="storyin" id="then">
+    <div class="sh"><h3 class="h2like">Where it started</h3><p>one school, The Himalayan International School in Kempty, years apart. Drag each photo to compare.</p></div>
     <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now.</p>
     <article class="chap">
       <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade as one of 100 students invited nationwide.</p></div>
@@ -662,25 +668,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div class="ctext"><span class="cnum">05</span><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie and school moved to a screen. Many kids I grew up with had no way to join a class at all.</p></div>
       <div class="cmedia"><figure class="pol tape cfig cblank" style="--r:-1.5deg"><div class="cslot" aria-hidden="true"></div><figcaption>&nbsp;</figcaption></figure></div>
     </article>
-    <article class="chap flip">
-      <div class="ctext"><span class="cnum">06</span><h3>From storeroom to computer lab</h3><p>An empty storeroom at my old school became a computer lab with desktops and an interactive panel. It is where our online classes with mentors happen.</p></div>
-      <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
-        <img class="cn" src="img/lab-after.jpg" alt="The same room turned into a computer lab with desktops and an interactive panel" loading="lazy" style="object-position:50% 40%">
-        <div class="ct"><img src="img/lab-before.jpg" alt="An empty storeroom at The Himalayan International School" loading="lazy" style="object-position:50% 40%"></div>
-        <span class="cl ctl">then</span><span class="cl cnl">now</span>
-        <span class="ch" aria-hidden="true"><i></i></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare then and now">
-      </div>
-      <p class="ccap"><span><b>Then:</b> the empty storeroom</span><span><b>Now:</b> the same room as a computer lab</span></p></div>
-    </article>
-    <p class="storyend"><a class="btn hb1" href="#wts">What I built from here <span aria-hidden="true">↓</span></a></p>
-  </div>
-</section>
+    </div>
 
-<section class="band wts" id="wts">
-  <div class="wrap">
-    <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
-    <p class="lede wtslede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas: 2,500+ students and 75+ classrooms so far.</p>
     <div class="founder">
     <div class="homes">
       <figure class="pol tape" style="--r:-3deg;--a:1/1.05;--p:50% 60%"><img loading="lazy" src="img/hills.jpg" alt="Krishiv smiling on a hilltop with valleys behind him" width="1287" height="1214"><figcaption>The hills, where I grew up</figcaption></figure>
@@ -722,16 +711,48 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       </div>
     </div>
 
-    <div class="lab">
-      <img loading="lazy" src="img/lab.jpg" alt="Before and after: an empty storeroom turned into a computer lab with desktops and an interactive panel" width="1300" height="867">
-      <div><h3>From storeroom to computer lab</h3><p>The same room, before and after. Labs like this one are where our online sessions with mentors from across India and abroad happen.</p></div>
-    </div>
+    <article class="chap labchap">
+      <div class="ctext"><h3>From storeroom to computer lab</h3><p>The same room, before and after. Labs like this one are where our online sessions with mentors from across India and abroad happen.</p></div>
+      <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
+        <img class="cn" src="img/lab-after.jpg" alt="The same room turned into a computer lab with desktops and an interactive panel" loading="lazy" style="object-position:50% 40%">
+        <div class="ct"><img src="img/lab-before.jpg" alt="An empty storeroom at The Himalayan International School" loading="lazy" style="object-position:50% 40%"></div>
+        <span class="cl ctl">then</span><span class="cl cnl">now</span>
+        <span class="ch" aria-hidden="true"><i></i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare then and now">
+      </div>
+      <p class="ccap"><span><b>Then:</b> the empty storeroom</span><span><b>Now:</b> the same room as a computer lab</span></p></div>
+    </article>
 
     <div class="board">
       <h3>From our classrooms</h3>
       <div class="grid4" id="board"></div>
       <p style="text-align:center;margin:30px 0 0"><button type="button" class="more" id="moreph" aria-expanded="false">See all photos</button></p>
     </div>
+  </div>
+</section>
+
+<section class="journey" id="journey" aria-label="My journey so far">
+  <div class="jstick">
+    <div class="jhead"><h2>Journey</h2><p>everything so far, in order. Stamped signs are things I started.</p></div>
+    <a class="jskip" href="#honours">Skip the walk<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="jbar"><i id="jbar"></i></div>
+    <div class="track" id="track">
+      <img class="land" id="land" src="img/journey-sketch.webp" width="3900" height="560" alt="" loading="lazy">
+    </div>
+    <svg class="walker" id="walker" viewBox="0 0 70 120" aria-hidden="true">
+      <path d="M14 116 q20 -5 42 0" fill="none" stroke-width="2" opacity=".5"/>
+      <g class="lg l1"><path d="M33 72 L31 111 L23 113" fill="none"/></g>
+      <g class="lg l2"><path d="M37 72 L39 111 L47 112" fill="none"/></g>
+      <g class="bodyb">
+      <path d="M44 40 h14 a3 3 0 0 1 3 3 v24 a3 3 0 0 1 -3 3 h-14z" fill="#f2a531"/>
+      <path d="M24 42 q11 -6 22 0 l1 34 q-12 3 -24 0z" fill="#fffdf7"/>
+      <g class="lg ar"><path d="M30 46 L30 72" fill="none"/></g>
+      <circle cx="35" cy="24" r="13" fill="#fffdf7"/>
+      <path d="M22 22 q3 -14 15 -13 q12 1 11 12 q-6 -6 -13 -5 q-8 0 -13 6z" fill="#22252e"/>
+      <circle cx="41" cy="25" r="1" fill="#22252e"/><path d="M39 31 q3 2 6 0" fill="none" stroke-width="2"/>
+      </g>
+    </svg>
+    <span class="jhint">scroll ↓</span>
   </div>
 </section>
 
@@ -771,30 +792,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
-<section class="journey" id="journey" aria-label="My journey so far">
-  <div class="jstick">
-    <div class="jhead"><h2>Journey</h2><p>everything so far, in order. Stamped signs are things I started.</p></div>
-    <a class="jskip" href="#honours">Skip the walk<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="jbar"><i id="jbar"></i></div>
-    <div class="track" id="track">
-      <img class="land" id="land" src="img/journey-sketch.webp" width="3900" height="560" alt="" loading="lazy">
-    </div>
-    <svg class="walker" id="walker" viewBox="0 0 70 120" aria-hidden="true">
-      <path d="M14 116 q20 -5 42 0" fill="none" stroke-width="2" opacity=".5"/>
-      <g class="lg l1"><path d="M33 72 L31 111 L23 113" fill="none"/></g>
-      <g class="lg l2"><path d="M37 72 L39 111 L47 112" fill="none"/></g>
-      <g class="bodyb">
-      <path d="M44 40 h14 a3 3 0 0 1 3 3 v24 a3 3 0 0 1 -3 3 h-14z" fill="#f2a531"/>
-      <path d="M24 42 q11 -6 22 0 l1 34 q-12 3 -24 0z" fill="#fffdf7"/>
-      <g class="lg ar"><path d="M30 46 L30 72" fill="none"/></g>
-      <circle cx="35" cy="24" r="13" fill="#fffdf7"/>
-      <path d="M22 22 q3 -14 15 -13 q12 1 11 12 q-6 -6 -13 -5 q-8 0 -13 6z" fill="#22252e"/>
-      <circle cx="41" cy="25" r="1" fill="#22252e"/><path d="M39 31 q3 2 6 0" fill="none" stroke-width="2"/>
-      </g>
-    </svg>
-    <span class="jhint">scroll ↓</span>
-  </div>
-</section>
+
 
 <section class="band hon" id="honours">
   <div class="wrap">
@@ -1012,7 +1010,7 @@ document.querySelectorAll('.sk').forEach(d=>skio.observe(d.parentElement));
 (function(){const r=document.getElementById('route');if(!r||!matchMedia('(min-width:1300px)').matches)return;
 const done=r.querySelector('.done'),L=done.getTotalLength(),g=document.getElementById('rdots'),jr=document.getElementById('journey');
 done.style.strokeDasharray=L;done.style.strokeDashoffset=L;
-const secs=['then','wts','medimate','tmt','journey','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
+const secs=['wts','journey','medimate','tmt','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
 let dots=[];function place(){const H=document.documentElement.scrollHeight-innerHeight;g.innerHTML='';dots=secs.map(el=>{const f=Math.min(1,Math.max(0,(el.offsetTop-innerHeight*.4)/H));const pt=done.getPointAtLength(f*L);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',5);c.setAttribute('vector-effect','non-scaling-stroke');g.appendChild(c);return[f,c]})}
 function tick(){const H=document.documentElement.scrollHeight-innerHeight,f=H>0?scrollY/H:0;done.style.strokeDashoffset=L*(1-f);dots.forEach(([d,c])=>c.classList.toggle('on',f>=d-.002));const jb=jr.getBoundingClientRect();r.classList.toggle('off',scrollY<innerHeight*.6||(jb.top<innerHeight*.5&&jb.bottom>innerHeight*.5))}
 place();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{place();tick()});addEventListener('load',()=>{place();tick()})})();
@@ -1060,7 +1058,7 @@ document.querySelectorAll('.cmp').forEach(c=>{
 <script>
 // Train scroll bar: a train runs from Mussoorie to Delhi as you scroll, stopping at each section. Drag the track to move through the page.
 (function(){
-const S=[['top','Hello'],['then','Where it started'],['wts','Walk The Summit'],['medimate','MediMate'],['tmt','The Money Thesis'],['journey','Journey'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
+const S=[['top','Hello'],['wts','Walk The Summit'],['journey','Journey'],['medimate','MediMate'],['tmt','The Money Thesis'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
 const secs=S.map(s=>s[0]==='top'?document.body:document.getElementById(s[0]));
 const rail=document.createElement('div');rail.className='rail';rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Train journey through the sections');
 const train=`<div class="train" aria-hidden="true"><svg viewBox="0 0 84 30"><g fill="#fffaf0" stroke="#1e2a42" stroke-width="1.8" stroke-linejoin="round"><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><rect x="2" y="6" width="34" height="16" rx="3"/><path d="M7 10h8v6H7zM20 10h8v6h-8z" fill="#cfe3ef"/><path d="M40 10h26v12H40z" fill="#c2412d"/><path d="M58 4h14v18H58z" fill="#1e2a42"/><path d="M61 7h8v6h-8z" fill="#cfe3ef"/><path d="M44 10v-6h6v6" fill="#1e2a42"/><path d="M72 22l8 0-4-6h-4z" fill="#f2a531"/><path d="M36 15h4"/></g><g fill="#1e2a42"><circle cx="10" cy="24" r="3.6"/><circle cx="28" cy="24" r="3.6"/><circle cx="46" cy="24" r="4"/><circle cx="58" cy="24" r="4"/><circle cx="68" cy="24" r="3.2"/></g></svg></div>`;
