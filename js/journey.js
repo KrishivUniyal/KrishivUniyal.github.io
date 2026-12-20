@@ -20,7 +20,7 @@ const STOPS=[
 ];
 const box=document.getElementById('journey');if(!box)return;
 const stick=box.querySelector('.pjstick'),page=box.querySelector('.pjpage'),world=document.getElementById('pjworld'),svg=document.getElementById('pjscene'),kid=document.getElementById('pjkid'),bar=document.getElementById('pjbar');
-const NS='http://www.w3.org/2000/svg',N=STOPS.length,H=700,GAP=360,X0=420,W=X0+GAP*(N-1)+560;
+const NS='http://www.w3.org/2000/svg',N=STOPS.length,H=700,GAP=360,X0=420;let W=X0+GAP*(N-1)+560;
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};const j=a=>(rnd()-.5)*2*a;
 const GR='#2b2f38',SOFT='#7b8697',BLUE='#5d7fa8',MARI='#f2a531';
 function wob(pts,amp,step=12){const o=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=0;k<n;k++){const t=k/n;o.push([a[0]+(b[0]-a[0])*t+j(amp),a[1]+(b[1]-a[1])*t+j(amp)])}}o.push(pts[pts.length-1]);return o}
@@ -33,13 +33,24 @@ function hatch(g,a,b,len,gap){const n=Math.floor(Math.hypot(b[0]-a[0],b[1]-a[1])
 function pine(g,x,y,s){const h=44*s,w=15*s;line(g,[[x,y-h],[x-w*.7,y-h*.5],[x-w*.3,y-h*.5],[x-w*1.2,y],[x+w*1.2,y],[x+w*.3,y-h*.5],[x+w*.7,y-h*.5],[x,y-h]],1,GR,.6);line(g,[[x,y],[x,y+7*s]],1,GR,.3);wash(g,[[x,y-h],[x-w*1.2,y],[x+w*1.2,y]],'#5f8a6a',.35)}
 
 // geometry
-const sx=i=>X0+GAP*i,py=i=>Math.max(330,480-i*12);
-const pos=STOPS.map((s,i)=>[sx(i),py(i)]);
-const route=[[0,640]];for(let i=0;i<N;i++){route.push([sx(i)-GAP/2,604-i*6]);route.push(pos[i])}route.push([sx(N-1)+GAP/2,630]);route.push([W,640]);
+// uneven peaks: different heights, spacing and valley depths, with rocky steps on every climb
+const R=(()=>{let q=29;return()=>{q=(q*16807)%2147483647;return (q-1)/2147483646}})();
+const xs=[X0];for(let i=1;i<N;i++)xs.push(xs[i-1]+GAP*(.82+R()*.4));
+const sx=i=>xs[i];W=xs[N-1]+560;
+const HT=[480,420,455,370,410,350,395,325,375,340,390,320,360,300];
+const pos=STOPS.map((s,i)=>[sx(i),HT[i%HT.length]+(R()-.5)*16]);
+const route=[[0,640]],peakIdx=[],valleys=[];
+function climb(a,b,n){// from a to b in n uneven steps: a steep pitch, then a flat ledge
+ for(let k=1;k<n;k++){const t=k/n,u=t+(R()-.5)*.08,x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*Math.pow(t,.9)+(R()-.5)*10;
+  route.push([x-(b[0]-a[0])*.03,y+(b[1]<a[1]?6:-6)]);route.push([x+(b[0]-a[0])*.03,y])}}
+for(let i=0;i<N;i++){const prevX=i?sx(i-1):0,v=[prevX+(sx(i)-prevX)*(.45+R()*.15),i?Math.min(640,Math.max(pos[i-1][1],pos[i][1])+120+R()*90):620];
+ const last=route[route.length-1];climb(last,v,3+Math.floor(R()*2));route.push(v);valleys.push(v);
+ climb(v,pos[i],4+Math.floor(R()*3));peakIdx.push(route.length);route.push(pos[i])}
+{const last=route[route.length-1],v=[last[0]+GAP*.55,630];climb(last,v,4);route.push(v);route.push([W,640])}
 const RL=[0];for(let i=1;i<route.length;i++)RL.push(RL[i-1]+Math.hypot(route[i][0]-route[i-1][0],route[i][1]-route[i-1][1]));
 function at(len){len=Math.max(0,Math.min(RL[RL.length-1],len));let i=1;while(i<RL.length-1&&RL[i]<len)i++;const t=(len-RL[i-1])/((RL[i]-RL[i-1])||1),a=route[i-1],b=route[i];return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
 // route index of peak i is 2i+2; walking from peak to peak covers that stretch of the path
-const peakLen=i=>RL[2*i+2];
+const peakLen=i=>RL[peakIdx[i]];
 
 // draw
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
@@ -60,9 +71,9 @@ range(420,170,BLUE,.5,.12);range(500,90,BLUE,.6,.14);
 // the main ridge: wash, outline, hatching, snow, flags, pines
 wash(mid,[...route,[W,H],[0,H]],'#9bb3c9',.22);
 line(mid,route,2.1,GR,1.6);
+for(let k=1;k<route.length;k++){const a=route[k-1],b=route[k];if(b[1]>a[1]+2)hatch(mid,a,b,30,7)}
 const flags=[];
-for(let i=0;i<N;i++){const p=pos[i],r=route[2*i+3]||[p[0]+GAP/2,620],l=route[2*i+1];
- hatch(mid,p,r,30,7);
+for(let i=0;i<N;i++){const p=pos[i],r=valleys[i+1]||route[route.length-2],l=valleys[i];
  const sn=[[p[0]-30,p[1]+34],[p[0]-14,p[1]+22],[p[0]-5,p[1]+36],[p[0]+10,p[1]+24],[p[0]+28,p[1]+36]];
  wash(mid,[[p[0],p[1]],...sn.slice().reverse()],'#ffffff',.8);line(mid,sn,1,GR,.7,.8);
  const g=el('g',{class:'pjflag'},mid);line(g,[[p[0],p[1]],[p[0],p[1]-46]],1.5);

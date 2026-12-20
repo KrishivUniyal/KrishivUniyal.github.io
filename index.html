@@ -621,6 +621,21 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .pjbar i{display:block;height:100%;width:0;background:var(--marigold)}
 @media(max-width:760px){.pjstick{padding:18px 6px 8px}.pjstick::before{left:6px;right:6px;top:7px}.pjhead p{font-size:17px}.pjctl{bottom:12px;gap:6px}.pjctl button,.pjskip{padding:9px 12px;font-size:14px}.pjcard{width:210px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#pjworld,.pjcard{transition:none}}
+
+/* story chapters: same photo height everywhere, tighter rows, bigger text */
+.life .chap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin:clamp(40px,5vw,64px) 0 0}
+.life .cmedia{max-width:none}
+.life .cmp{width:min(100%,calc(min(64vh,520px) * var(--ar,1)))}
+.life .cmedia .ccap{max-width:min(100%,calc(min(64vh,520px) * 1))}
+.life .cnum{font-size:clamp(48px,5vw,72px);margin-bottom:-8px;color:rgba(242,165,49,.35)}
+.life .ctext h3{font-size:clamp(28px,3vw,38px);margin-bottom:12px}
+.life .ctext p:not(.cyear){font-size:clamp(17px,1.5vw,20px);line-height:1.6;max-width:42ch}
+.life .ccap{font-size:15.5px}
+.life .tnlede{font-size:clamp(17px,1.5vw,20px)}
+.life .cblank{width:min(100%,calc(min(64vh,520px) * 1))}
+.life .cmedia:has(.cmp[style*="--ar:.75"]) .ccap{max-width:min(100%,calc(min(64vh,520px) * .75))}
+.life .ctext{align-self:center}
+@media(max-width:760px){.life .chap,.life .chap.flip{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -689,7 +704,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div class="sh"><h3 class="h2like">Where it started</h3><p>one school, The Himalayan International School in Kempty, years apart. Drag each photo to compare.</p></div>
     <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now.</p>
     <article class="chap">
-      <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade as one of 100 students invited nationwide.</p></div>
+      <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade on Kartavya Path, New Delhi, as one of 100 students invited nationwide by NITI Aayog.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
         <img class="cn" src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade on Kartavya Path, New Delhi" loading="lazy" style="object-position:50% 30%">
         <div class="ct"><img src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform at the school signboard in Kempty, Mussoorie" loading="lazy" style="object-position:50% 60%"></div>
@@ -700,7 +715,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="ccap"><span><b>Then:</b> me at my primary school in Kempty</span><span><b>Now:</b> at the Republic Day Parade, Kartavya Path</span></p></div>
     </article>
     <article class="chap flip">
-      <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class outside the school building. Years later I came back through the same gate, this time with Walk The Summit.</p></div>
+      <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class outside the school building. Years later I came back through the same gate, this time with Walk The Summit. It was one of the first schools we partnered with.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate" loading="lazy" style="object-position:50% 45%">
         <div class="ct"><img src="img/tn-then-school.jpg" alt="Krishiv as a small boy with his classmates and teacher outside The Himalayan International School" loading="lazy" style="object-position:50% 50%"></div>
@@ -711,7 +726,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="ccap"><span><b>Then:</b> my class outside the school building</span><span><b>Now:</b> back at the same gate with my co-founder, Vansh Gupta</span></p></div>
     </article>
     <article class="chap">
-      <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>With my Class II classmates. Years later, handing out new books to the kids at the same school.</p></div>
+      <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>With my Class II classmates. Years later, back at the same school, handing out new books to the kids through Walk The Summit.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books" loading="lazy" style="object-position:50% 35%">
         <div class="ct"><img src="img/tn-then-friends.jpg" alt="Krishiv at seven with his Class II classmates in school uniform" loading="lazy" style="object-position:39% 40%"></div>
