@@ -49,7 +49,7 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate,drop .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--s,0s),var(--d,0s)}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes drop{from{translate:0 -50px;opacity:0}to{translate:0 0;opacity:1}}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(14px,3vw,34px) 0 clamp(250px,30vw,420px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center;padding:clamp(14px,3vw,34px) 0 clamp(48px,6vw,84px)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .page{position:relative;background-color:var(--paper);color:var(--ink);border-radius:6px;padding:32px clamp(20px,3.4vw,40px) 32px clamp(56px,7vw,84px);transform:rotate(-1.2deg);box-shadow:0 24px 50px rgba(5,8,20,.55);background-image:linear-gradient(90deg,transparent clamp(40px,5.4vw,64px),#e36a5e clamp(40px,5.4vw,64px) calc(clamp(40px,5.4vw,64px) + 2px),transparent calc(clamp(40px,5.4vw,64px) + 2px)),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 26px;animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) backwards}
 .page::before{content:"";position:absolute;left:clamp(14px,2vw,22px);top:24px;bottom:24px;width:14px;background:radial-gradient(circle,#141c26 5px,transparent 5.5px) 0 0/14px 46px repeat-y;opacity:.85}
@@ -79,7 +79,7 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 @keyframes tw{from{opacity:.25}to{opacity:1}}
 
 /* journey: a small scroll-driven walk from the hills to Delhi */
-.journey{position:relative;height:760vh;background:#063b34}
+.journey{position:relative;height:760vh;background:#08384a}
 .jstick{position:sticky;top:58px;height:calc(100vh - 58px);overflow:hidden;background:linear-gradient(180deg,var(--sky1,#0b2140) 0%,var(--sky2,#063b34) 100%);color:#fff}
 .jhead{position:absolute;top:16px;left:max(5vw,16px);right:max(5vw,16px);z-index:4;display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
 .jhead h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,44px);color:#fff;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
@@ -325,7 +325,7 @@ footer{background:#081a33;color:#9aa5c4;text-align:center;padding:22px 16px 30px
 footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 /* then and now */
-.tn{background:linear-gradient(180deg,#0b2140 0%,#08384a 60%,#063b34 100%)}
+.tn{background:linear-gradient(180deg,#0b2140 0%,#08384a 55%,#0b2140 100%)}
 .tnpair{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;gap:10px;margin:0 auto clamp(40px,5vw,64px);max-width:1440px}
 .tnpair:last-child{margin-bottom:0}
 .tnpair .pol{max-width:660px;width:100%;justify-self:center}
@@ -479,6 +479,9 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .bic{float:right;width:46px;height:46px;object-fit:contain;margin:0 -4px 4px 8px}
 .bgo{display:inline-block;margin-top:6px;font-family:var(--hand);font-weight:700;font-size:20px;color:#1f4fa3;text-underline-offset:3px}
 @media(max-width:760px),(max-height:500px){.sign.built{width:auto;margin-left:0}}
+.tnlede{max-width:70ch;margin:-12px 0 clamp(30px,4vw,48px)}
+.wtslede{max-width:70ch;margin:-12px 0 clamp(26px,3.5vw,40px)}
+.jhead p{max-width:44ch}
 </style>
 </head>
 <body>
@@ -496,7 +499,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 <nav aria-label="Sections"><div class="wrap">
   <b>Krishiv<i>.</i></b>
-  <div class="links"><a href="#journey">journey</a><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#tmt">money thesis</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
+  <div class="links"><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#tmt">money thesis</a><a href="#journey">journey</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
 </div></nav>
 
 <header class="hero">
@@ -509,8 +512,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="intro">I grew up in the hills of Mussoorie and now study in Delhi. Growing up between these two worlds shaped how I see opportunity and inequality.</p>
       <p class="intro">I'm the founder of Walk The Summit, a student-led initiative bringing technology and 21st-century learning opportunities to children in remote Himalayan communities.</p>
       <p class="intro">Beyond social impact, I'm deeply interested in business, finance and entrepreneurship.</p>
-      <p class="where">Delhi &amp; Uttarakhand, IST +5:30</p>
-      <div class="btns"><a class="btn" href="#journey">See my journey</a><a class="btn ghost" href="#connect">Say hi</a></div>
+      <p class="where">Class 12 student at Bal Bharati Public School, Delhi. From Mussoorie.</p>
+      <div class="btns"><a class="btn" href="#wts">See my work</a><a class="btn ghost" href="#connect">Say hi</a></div>
     </div>
     <div class="hduo">
       <figure class="pol tape hthen" style="--r:-5deg;--a:3/4"><span class="tntag">then</span><img src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform looking up at the school signboard in Kempty, Mussoorie"><figcaption>Me, at my primary school in Kempty, 2012</figcaption></figure>
@@ -519,19 +522,19 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     </div>
   </div>
 
-  <img class="pano-img px" data-d=".12" src="img/hero-areas.webp" alt="" aria-hidden="true">
 </header>
 <section class="impact" aria-label="Krishiv in numbers">
   <div class="tally">
-    <div><strong>2,500+</strong><span>students impacted</span></div>
-    <div><strong><b>₹16.5L+</b> <span class="usd">($17.7K+)</span></strong><span>raised for rural schools</span></div>
-    <div><strong>1 of 100</strong><span>students invited nationwide, Republic Day 2026</span></div>
+    <div><strong>2,500+</strong><span>students impacted through Walk The Summit</span></div>
+    <div><strong><b>₹16.5L+</b> <span class="usd">($17.7K+)</span></strong><span>raised for rural schools through CSR and crowdfunding</span></div>
+    <div><strong>1 of 100</strong><span>students invited nationwide by NITI Aayog to the Republic Day Parade 2026</span></div>
     <div><strong>10+</strong><span>newspapers have covered my work</span></div>
   </div>
 </section>
 <section class="band tn" id="then" aria-label="Then and now">
   <div class="wrap">
-    <div class="sh"><h2>Then and now</h2><p>one of Walk The Summit's first partner schools was my own primary school</p></div>
+    <div class="sh"><h2>Then and now</h2><p>the same school, years apart</p></div>
+    <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now.</p>
     <div class="tnpair">
       <figure class="pol tape tnthen" style="--r:-1.5deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-school.jpg" alt="Krishiv as a small boy with his classmates and teacher outside the school building in Kempty, Mussoorie"><span class="me" style="--x:49.5%;--y:61%" aria-hidden="true"><i>me</i></span></div><figcaption>My primary school in Kempty, 2012</figcaption></figure>
       <div class="tngap"><svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg><span>12 years later</span></div>
@@ -549,36 +552,13 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     </div>
   </div>
 </section>
-<section class="journey" id="journey" aria-label="My journey so far">
-  <div class="jstick">
-    <div class="jhead"><h2>Journey</h2><p>keep scrolling to walk with me</p></div>
-    <a class="jskip" href="#wts">Skip the walk<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="jbar"><i id="jbar"></i></div>
-    <div class="track" id="track">
-      <img class="land" id="land" src="img/journey-sketch.webp" width="3900" height="560" alt="" loading="lazy">
-    </div>
-    <svg class="walker" id="walker" viewBox="0 0 70 120" aria-hidden="true">
-      <path d="M14 116 q20 -5 42 0" fill="none" stroke-width="2" opacity=".5"/>
-      <g class="lg l1"><path d="M33 72 L31 111 L23 113" fill="none"/></g>
-      <g class="lg l2"><path d="M37 72 L39 111 L47 112" fill="none"/></g>
-      <g class="bodyb">
-      <path d="M44 40 h14 a3 3 0 0 1 3 3 v24 a3 3 0 0 1 -3 3 h-14z" fill="#f2a531"/>
-      <path d="M24 42 q11 -6 22 0 l1 34 q-12 3 -24 0z" fill="#fffdf7"/>
-      <g class="lg ar"><path d="M30 46 L30 72" fill="none"/></g>
-      <circle cx="35" cy="24" r="13" fill="#fffdf7"/>
-      <path d="M22 22 q3 -14 15 -13 q12 1 11 12 q-6 -6 -13 -5 q-8 0 -13 6z" fill="#22252e"/>
-      <circle cx="41" cy="25" r="1" fill="#22252e"/><path d="M39 31 q3 2 6 0" fill="none" stroke-width="2"/>
-      </g>
-    </svg>
-    <span class="jhint">scroll ↓</span>
-  </div>
-</section>
 
 <section class="band wts" id="wts">
   <img class="sk" src="img/sk-wts.webp" alt="" aria-hidden="true" style="right:4%;top:clamp(110px,12vw,180px);width:160px">
   <img class="ridge-img" src="img/ridge-sketch.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
     <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
+    <p class="lede wtslede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas: 2,500+ students and 75+ classrooms so far.</p>
     <div class="founder">
     <div class="homes">
       <figure class="pol tape" style="--r:-3deg;--a:1/1.05;--p:50% 60%"><img loading="lazy" src="img/hills.jpg" alt="Krishiv smiling on a hilltop with valleys behind him"><figcaption>The hills, where I grew up</figcaption></figure>
@@ -668,6 +648,31 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <ul class="tmtfacts"><li><b>52</b>students</li><li><b>2</b>countries</li><li><b>10-day</b>live-market simulation</li></ul>
     </div>
     <figure class="pol tape" style="--r:2deg;--a:4/3"><img loading="lazy" src="img/tmt.jpg" alt="An online Money Thesis session with participants on a video call"><figcaption>A Money Thesis session, 2026</figcaption></figure>
+  </div>
+</section>
+
+<section class="journey" id="journey" aria-label="My journey so far">
+  <div class="jstick">
+    <div class="jhead"><h2>Journey</h2><p>everything so far, in order. Stamped signs are things I started.</p></div>
+    <a class="jskip" href="#honours">Skip the walk<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="jbar"><i id="jbar"></i></div>
+    <div class="track" id="track">
+      <img class="land" id="land" src="img/journey-sketch.webp" width="3900" height="560" alt="" loading="lazy">
+    </div>
+    <svg class="walker" id="walker" viewBox="0 0 70 120" aria-hidden="true">
+      <path d="M14 116 q20 -5 42 0" fill="none" stroke-width="2" opacity=".5"/>
+      <g class="lg l1"><path d="M33 72 L31 111 L23 113" fill="none"/></g>
+      <g class="lg l2"><path d="M37 72 L39 111 L47 112" fill="none"/></g>
+      <g class="bodyb">
+      <path d="M44 40 h14 a3 3 0 0 1 3 3 v24 a3 3 0 0 1 -3 3 h-14z" fill="#f2a531"/>
+      <path d="M24 42 q11 -6 22 0 l1 34 q-12 3 -24 0z" fill="#fffdf7"/>
+      <g class="lg ar"><path d="M30 46 L30 72" fill="none"/></g>
+      <circle cx="35" cy="24" r="13" fill="#fffdf7"/>
+      <path d="M22 22 q3 -14 15 -13 q12 1 11 12 q-6 -6 -13 -5 q-8 0 -13 6z" fill="#22252e"/>
+      <circle cx="41" cy="25" r="1" fill="#22252e"/><path d="M39 31 q3 2 6 0" fill="none" stroke-width="2"/>
+      </g>
+    </svg>
+    <span class="jhint">scroll ↓</span>
   </div>
 </section>
 
@@ -818,7 +823,7 @@ stops.forEach(([d,t,txt,ic,href],i)=>{const x=300+i*262;const el=document.create
 
 const J=document.getElementById('journey'),stick=J.querySelector('.jstick'),bar=document.getElementById('jbar'),walker=document.getElementById('walker');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const skies=[[11,33,64,6,59,52],[8,56,74,5,91,78],[11,33,64,8,56,74]];
+const skies=[[5,91,78,8,56,74],[11,33,64,8,56,74],[8,56,74,5,91,78]];
 const signs=[...track.querySelectorAll('.sign')],px=[...document.querySelectorAll('.hero .px')],heroEl=document.querySelector('.hero');
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 let tmr;
@@ -889,7 +894,7 @@ document.querySelectorAll('.sk').forEach(d=>skio.observe(d.parentElement));
 (function(){const r=document.getElementById('route');if(!r||!matchMedia('(min-width:1300px)').matches)return;
 const done=r.querySelector('.done'),L=done.getTotalLength(),g=document.getElementById('rdots'),jr=document.getElementById('journey');
 done.style.strokeDasharray=L;done.style.strokeDashoffset=L;
-const secs=['then','journey','wts','medimate','tmt','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
+const secs=['then','wts','medimate','tmt','journey','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
 let dots=[];function place(){const H=document.documentElement.scrollHeight-innerHeight;g.innerHTML='';dots=secs.map(el=>{const f=Math.min(1,Math.max(0,(el.offsetTop-innerHeight*.4)/H));const pt=done.getPointAtLength(f*L);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',5);c.setAttribute('vector-effect','non-scaling-stroke');g.appendChild(c);return[f,c]})}
 function tick(){const H=document.documentElement.scrollHeight-innerHeight,f=H>0?scrollY/H:0;done.style.strokeDashoffset=L*(1-f);dots.forEach(([d,c])=>c.classList.toggle('on',f>=d-.002));const jb=jr.getBoundingClientRect();r.classList.toggle('off',scrollY<innerHeight*.6||(jb.top<innerHeight*.5&&jb.bottom>innerHeight*.5))}
 place();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{place();tick()});addEventListener('load',()=>{place();tick()})})();
@@ -921,7 +926,7 @@ setTimeout(go,3000);
 <script>
 // Train scroll bar: a train runs from Mussoorie to Delhi as you scroll, stopping at each section. Drag the track to move through the page.
 (function(){
-const S=[['top','Hello'],['then','Then and now'],['journey','Journey'],['wts','Walk The Summit'],['medimate','MediMate'],['tmt','The Money Thesis'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
+const S=[['top','Hello'],['then','Then and now'],['wts','Walk The Summit'],['medimate','MediMate'],['tmt','The Money Thesis'],['journey','Journey'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
 const secs=S.map(s=>s[0]==='top'?document.body:document.getElementById(s[0]));
 const rail=document.createElement('div');rail.className='rail';rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Train journey through the sections');
 const train=`<div class="train" aria-hidden="true"><svg viewBox="0 0 84 30"><g fill="#fffaf0" stroke="#1e2a42" stroke-width="1.8" stroke-linejoin="round"><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><rect x="2" y="6" width="34" height="16" rx="3"/><path d="M7 10h8v6H7zM20 10h8v6h-8z" fill="#cfe3ef"/><path d="M40 10h26v12H40z" fill="#c2412d"/><path d="M58 4h14v18H58z" fill="#1e2a42"/><path d="M61 7h8v6h-8z" fill="#cfe3ef"/><path d="M44 10v-6h6v6" fill="#1e2a42"/><path d="M72 22l8 0-4-6h-4z" fill="#f2a531"/><path d="M36 15h4"/></g><g fill="#1e2a42"><circle cx="10" cy="24" r="3.6"/><circle cx="28" cy="24" r="3.6"/><circle cx="46" cy="24" r="4"/><circle cx="58" cy="24" r="4"/><circle cx="68" cy="24" r="3.2"/></g></svg></div>`;
