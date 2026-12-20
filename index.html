@@ -625,20 +625,27 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 @media(max-width:760px){.pjstick{padding:18px 6px 8px}.pjstick::before{left:6px;right:6px;top:7px}.pjhead p{font-size:17px}.pjctl{bottom:12px;gap:6px}.pjctl button,.pjskip{padding:9px 12px;font-size:14px}.pjcard{width:210px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#pjworld,.pjcard{transition:none}}
 
-/* story chapters: same photo height everywhere, tighter rows, bigger text */
-.life .chap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin:clamp(40px,5vw,64px) 0 0}
-.life .cmedia{max-width:none}
-.life .cmp{width:min(100%,calc(min(64vh,520px) * var(--ar,1)))}
-.life .cmedia .ccap{max-width:min(100%,calc(min(64vh,520px) * 1))}
-.life .cnum{font-size:clamp(48px,5vw,72px);margin-bottom:-8px;color:rgba(242,165,49,.35)}
-.life .ctext h3{font-size:clamp(28px,3vw,38px);margin-bottom:12px}
-.life .ctext p:not(.cyear){font-size:clamp(17px,1.5vw,20px);line-height:1.6;max-width:42ch}
-.life .ccap{font-size:15.5px}
-.life .tnlede{font-size:clamp(17px,1.5vw,20px)}
-.life .cblank{width:min(100%,calc(min(64vh,520px) * 1))}
-.life .cmedia:has(.cmp[style*="--ar:.75"]) .ccap{max-width:min(100%,calc(min(64vh,520px) * .75))}
-.life .ctext{align-self:center}
-@media(max-width:760px){.life .chap,.life .chap.flip{grid-template-columns:minmax(0,1fr)}}
+/* My life: one screen. Two-column intro, five then/now photos in one row at one size, notes underneath */
+.life{padding-top:clamp(70px,7vw,96px);padding-bottom:clamp(40px,5vw,60px)}
+.lintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lintro .sh{margin-bottom:12px}
+.lintro .lede{font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.55;margin:0 0 10px;max-width:none}
+.life .lchaps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin:clamp(18px,2.5vw,30px) 0 0}
+.life .lchaps .chap{display:flex;flex-direction:column;gap:10px;margin:0}
+.life .lchaps .cmedia{order:-1;max-width:none;width:100%}
+.life .lchaps .cmp{width:100%;aspect-ratio:4/5;border-width:4px;border-radius:12px}
+.life .lchaps .ccap{display:none}
+.life .lchaps .cblank{width:100%;margin:0;padding:6px 6px 0}
+.life .lchaps .cslot{aspect-ratio:4/5}
+.life .lchaps .cblank figcaption{display:none}
+.life .lchaps .cnum{display:inline;font-size:15px;margin:0 6px 0 0;color:var(--marigold);font-family:var(--hand)}
+.life .lchaps .ctext h3{display:inline;font-size:clamp(16px,1.3vw,19px);line-height:1.25;margin:0}
+.life .lchaps .ctext p:not(.cyear){font-size:14px;line-height:1.5;margin:6px 0 0;max-width:none}
+.lnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(16px,2vw,24px)}
+.lnotes .note{padding:12px 16px;font-size:14px;line-height:1.45}
+.lnotes .note b{font-size:21px;margin-bottom:2px}
+@media(max-width:1000px){.life .lchaps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.lintro{grid-template-columns:minmax(0,1fr)}.life .lchaps{grid-template-columns:repeat(2,minmax(0,1fr))}.lnotes{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -685,13 +692,13 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 <section class="band life" id="life">
   <div class="wrap">
-    <div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div>
-    <div class="storyin" id="then">
-    <p class="lede tnlede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p>
-    <p class="lede tnlede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p>
-    <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now. Drag each photo to compare.</p>
+    <div class="lintro">
+      <div><div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div><p class="lede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p></div>
+      <div><p class="lede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p><p class="lede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now. Drag each photo to compare.</p></div>
+    </div>
+    <div class="storyin lchaps" id="then">
     <article class="chap">
-      <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade as one of 100 students invited nationwide by NITI Aayog.</p><div class="note n1 cnote"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div></div>
+      <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade as one of 100 students invited nationwide by NITI Aayog.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
         <img class="cn" src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade on Kartavya Path, New Delhi" loading="lazy" style="object-position:50% 30%">
         <div class="ct"><img src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform at the school signboard in Kempty, Mussoorie" loading="lazy" style="object-position:50% 60%"></div>
@@ -701,8 +708,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       </div>
       <p class="ccap"><span><b>Then:</b> me at my primary school in Kempty</span><span><b>Now:</b> at the Republic Day Parade, Kartavya Path</span></p></div>
     </article>
-    <article class="chap flip">
-      <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class outside the school building. Years later I came back through the same gate, this time with Walk The Summit.</p><div class="note n2 cnote"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div></div>
+    <article class="chap">
+      <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class outside the school building. Years later I came back through the same gate, this time with Walk The Summit.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate" loading="lazy" style="object-position:50% 45%">
         <div class="ct"><img src="img/tn-then-school.jpg" alt="Krishiv as a small boy with his classmates and teacher outside The Himalayan International School" loading="lazy" style="object-position:50% 50%"></div>
@@ -713,7 +720,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="ccap"><span><b>Then:</b> my class outside the school building</span><span><b>Now:</b> back at the same gate with my co-founder, Vansh Gupta</span></p></div>
     </article>
     <article class="chap">
-      <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>With my Class II classmates. Years later, back at the same school, handing out new books to the kids through Walk The Summit.</p><div class="note n3 cnote"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div></div>
+      <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>With my Class II classmates. Years later, back at the same school, handing out new books to the kids through Walk The Summit.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books" loading="lazy" style="object-position:50% 35%">
         <div class="ct"><img src="img/tn-then-friends.jpg" alt="Krishiv at seven with his Class II classmates in school uniform" loading="lazy" style="object-position:39% 40%"></div>
@@ -723,7 +730,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       </div>
       <p class="ccap"><span><b>Then:</b> with my Class II classmates</span><span><b>Now:</b> book day with the kids</span></p></div>
     </article>
-    <article class="chap flip">
+    <article class="chap">
       <div class="ctext"><span class="cnum">04</span><h3>The same football ground</h3><p>Volunteers from England came to our school and played football with us. Years later I was on the same ground, playing with the kids there through Walk The Summit.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
         <img class="cn" src="img/tn-now-football2.jpg" alt="Krishiv playing football with schoolchildren on the same ground" loading="lazy" style="object-position:50% 0%">
@@ -739,6 +746,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div class="cmedia"><figure class="pol tape cfig cblank" style="--r:-1.5deg"><div class="cslot" aria-hidden="true"></div><figcaption>&nbsp;</figcaption></figure></div>
     </article>
     </div>
+    <div class="lnotes"><div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div><div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div><div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div></div>
   </div>
 </section>
 <section class="band wts" id="wts">
@@ -862,6 +870,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
         <div class="rdcsmall">
           <figure class="pol tape" style="--r:-1.5deg;--a:975/1300"><img loading="lazy" src="img/invites.jpg" alt="Official Republic Day 2026 invitation cards" width="975" height="1300"><figcaption>The invitations</figcaption></figure>
           <figure class="pol tape" style="--r:1.5deg;--a:1131/1600"><img loading="lazy" src="img/dj.jpg" alt="Dainik Jagran Delhi page with a report on the Republic Day invitees" width="1131" height="1600"><figcaption>In Dainik Jagran</figcaption></figure>
+          <figure class="pol tape" style="--r:-1deg;--a:767/1300"><img loading="lazy" src="img/rashtrapati.jpg" alt="Krishiv standing in front of Rashtrapati Bhavan in Delhi" width="767" height="1300"><figcaption>At Rashtrapati Bhavan</figcaption></figure>
         </div>
       </div>
     </div>
