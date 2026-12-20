@@ -527,6 +527,11 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .card img{height:auto!important;object-fit:contain!important}
 .hphoto img{aspect-ratio:auto!important}
 .pol img{object-fit:contain}
+.divider{position:relative;z-index:3;height:90px;padding:20px max(5vw,16px) 10px;color:rgba(236,230,216,.45);background:transparent;margin:0}
+.divider svg{display:block;width:min(1100px,100%);height:60px;margin:0 auto;overflow:visible}
+.subdiv{display:flex;align-items:center;gap:14px;max-width:420px;margin:clamp(50px,7vw,90px) auto}
+.subdiv span{flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(236,230,216,.4) 0 10px,transparent 10px 16px)}
+.subdiv i{width:12px;height:12px;border-radius:50%;background:var(--marigold);box-shadow:0 0 0 5px rgba(242,165,49,.18)}
 /* story */
 .story{background:linear-gradient(180deg,#055b4e 0%,#0b2140 22%,#0b2140 100%)}
 .chap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,70px);align-items:center;margin:clamp(60px,8vw,110px) 0 0}
@@ -616,6 +621,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div><strong>10+</strong><span>newspapers have covered my work</span></div>
   </div>
 </section>
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band wts" id="wts">
   <div class="wrap">
     <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
@@ -673,6 +679,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     </article>
     </div>
 
+    <div class="subdiv" aria-hidden="true"><span></span><i></i><span></span></div>
     <div class="founder">
     <div class="homes">
       <figure class="pol tape" style="--r:-3deg;--a:1287/1214"><img loading="lazy" src="img/hills.jpg" alt="Krishiv smiling on a hilltop with valleys behind him" width="1287" height="1214"><figcaption>The hills, where I grew up</figcaption></figure>
@@ -689,6 +696,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div>
     </div>
     </div>
+    <div class="subdiv" aria-hidden="true"><span></span><i></i><span></span></div>
     <div class="two">
       <div>
         <p class="lede">Walk The Summit is the student-led organisation I started to close part of the gap between city and mountain schools. We raise money through crowdfunding and CSR partnerships to equip schools with computer labs, interactive panels and Wi-Fi.</p>
@@ -734,6 +742,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="journey" id="journey" aria-label="My journey so far">
   <div class="jstick">
     <div class="jhead"><h2>Journey</h2><p>everything so far, in order. Stamped signs are things I started.</p></div>
@@ -759,6 +768,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band mm" id="medimate">
   <div class="wrap mmgrid">
     <div>
@@ -783,6 +793,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band tmtsec" id="tmt">
   <div class="wrap tmtgrid">
     <div>
@@ -797,6 +808,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 
 
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band hon" id="honours">
   <div class="wrap">
     <div class="sh"><h2>Honours</h2><p>for me and for Walk The Summit</p></div>
@@ -849,6 +861,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band school" id="school">
   <div class="wrap">
     <div class="sh"><h2>School</h2><p>class of 2027</p></div>
@@ -868,6 +881,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
 <section class="band night" id="connect">
   <svg id="stars" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:70%;z-index:1"></svg>
   <div class="wrap">
