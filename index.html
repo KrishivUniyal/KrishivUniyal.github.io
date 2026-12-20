@@ -546,7 +546,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .ccap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 2px 0;font-size:15px;line-height:1.45;color:var(--dim)}
 .ccap span:last-child{text-align:right}.ccap b{color:var(--chalk);font-weight:700}
 .cfig{max-width:560px;margin:0 auto}
-.cmp{max-height:80vh}
+.cmp{margin:0 auto;width:min(100%,calc(78vh * var(--ar,1)))}
+.cmedia .ccap{max-width:min(100%,calc(78vh * 1));margin-left:auto;margin-right:auto}
 .cslot{aspect-ratio:4/3;background:#e9e4d8}
 .storyend{text-align:center;margin:clamp(60px,8vw,100px) 0 0}
 @media(max-width:760px){.chap,.chap.flip{grid-template-columns:minmax(0,1fr);gap:18px}.chap.flip .ctext{order:0}.ccap{grid-template-columns:1fr}.ccap span:last-child{text-align:left}}
@@ -615,7 +616,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now.</p>
     <article class="chap">
       <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade as one of 100 students invited nationwide.</p></div>
-      <div class="cmedia"><div class="cmp" style="--a:3/4">
+      <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
         <img class="cn" src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade on Kartavya Path, New Delhi" loading="lazy" style="object-position:50% 30%">
         <div class="ct"><img src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform at the school signboard in Kempty, Mussoorie" loading="lazy" style="object-position:50% 60%"></div>
         <span class="cl ctl">then</span><span class="cl cnl">now</span>
@@ -626,7 +627,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     </article>
     <article class="chap flip">
       <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class outside the school building. Years later I came back through the same gate, this time with Walk The Summit.</p></div>
-      <div class="cmedia"><div class="cmp" style="--a:1/1">
+      <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate" loading="lazy" style="object-position:50% 45%">
         <div class="ct"><img src="img/tn-then-school.jpg" alt="Krishiv as a small boy with his classmates and teacher outside The Himalayan International School" loading="lazy" style="object-position:50% 50%"></div>
         <span class="cl ctl">then</span><span class="cl cnl">now</span>
@@ -637,7 +638,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     </article>
     <article class="chap">
       <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>With my Class II classmates. Years later, handing out new books to the kids at the same school.</p></div>
-      <div class="cmedia"><div class="cmp" style="--a:1/1">
+      <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books" loading="lazy" style="object-position:50% 35%">
         <div class="ct"><img src="img/tn-then-friends.jpg" alt="Krishiv at seven with his Class II classmates in school uniform" loading="lazy" style="object-position:39% 40%"></div>
         <span class="cl ctl">then</span><span class="cl cnl">now</span>
@@ -648,9 +649,9 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     </article>
     <article class="chap flip">
       <div class="ctext"><span class="cnum">04</span><h3>The same football ground</h3><p>Volunteers from England came to our school and played football with us. Years later I was on the same ground, playing with the kids there through Walk The Summit.</p></div>
-      <div class="cmedia"><div class="cmp" style="--a:1/1">
-        <img class="cn" src="img/tn-now-football2.jpg" alt="Krishiv playing football with schoolchildren on the same ground" loading="lazy" style="object-position:50% 55%">
-        <div class="ct"><img src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school" loading="lazy" style="object-position:54% 50%"></div>
+      <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
+        <img class="cn" src="img/tn-now-football2.jpg" alt="Krishiv playing football with schoolchildren on the same ground" loading="lazy" style="object-position:50% 0%">
+        <div class="ct"><img src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school" loading="lazy" style="object-position:55% 50%"></div>
         <span class="cl ctl">then</span><span class="cl cnl">now</span>
         <span class="ch" aria-hidden="true"><i></i></span>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare then and now">
@@ -663,7 +664,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     </article>
     <article class="chap flip">
       <div class="ctext"><span class="cnum">06</span><h3>From storeroom to computer lab</h3><p>An empty storeroom at my old school became a computer lab with desktops and an interactive panel. It is where our online classes with mentors happen.</p></div>
-      <div class="cmedia"><div class="cmp" style="--a:3/4">
+      <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
         <img class="cn" src="img/lab-after.jpg" alt="The same room turned into a computer lab with desktops and an interactive panel" loading="lazy" style="object-position:50% 40%">
         <div class="ct"><img src="img/lab-before.jpg" alt="An empty storeroom at The Himalayan International School" loading="lazy" style="object-position:50% 40%"></div>
         <span class="cl ctl">then</span><span class="cl cnl">now</span>
