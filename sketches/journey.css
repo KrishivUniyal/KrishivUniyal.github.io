@@ -1,0 +1,41 @@
+:root{--night:#0b2140;--ink:#1d2433;--paper:#fbf7ee;--mari:#f2a531;--chalk:#ece6d8}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:linear-gradient(180deg,#0b2140 0%,#0b2140 30%,#08384a 100%) fixed;color:var(--chalk);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(4vw,14px);background:var(--night);color:var(--chalk);font-family:Caveat,cursive;font-size:21px}
+.top b{color:var(--mari);margin-right:6px}
+.top a{color:var(--chalk);text-decoration:none;padding:4px 10px;border-radius:8px}
+.top a.on{background:var(--mari);color:var(--night);font-weight:700}
+.top a.back{margin-left:auto;opacity:.8}
+.intro{max-width:760px;margin:0 auto;padding:clamp(40px,7vw,80px) 20px 20px;text-align:center}
+.intro h1{font:700 clamp(40px,6vw,64px)/1.05 Fraunces,Georgia,serif;margin:0 0 10px}
+.intro p{margin:0;color:#b8c0cc}
+.intro .hand{font-family:Caveat,cursive;font-size:26px;color:var(--mari);margin-top:10px}
+#journey{position:relative}
+.stick{position:sticky;top:46px;height:calc(100vh - 46px);overflow:hidden}
+#world{position:absolute;top:50%;left:0;width:max-content;height:700px;margin-top:-350px;transform-origin:0 50%}
+#world svg{display:block}
+.card{position:absolute;width:236px;color:var(--ink);transform:translate(-50%,-100%) rotate(var(--r));background:#fffdf7;border:1.6px solid var(--ink);border-radius:4px 10px 6px 12px;padding:12px 14px 12px;box-shadow:4px 5px 0 rgba(29,36,51,.14);transition:transform .35s,box-shadow .35s;font-size:14.5px;line-height:1.45}
+.card.mine{background:#fff6e2}
+.card.here{transform:translate(-50%,-100%) rotate(0deg) scale(1.08);box-shadow:6px 8px 0 rgba(242,165,49,.55);z-index:3}
+.card .cd{font-family:Caveat,cursive;font-size:19px;color:#c0602f;margin:0}
+.card h3{font:700 17px/1.25 Fraunces,Georgia,serif;margin:2px 0 4px}
+.card .cx{margin:0;color:#3a4255}
+.card .stamp{position:absolute;top:-14px;right:-8px;font:700 15px Caveat,cursive;background:var(--mari);border:1.4px solid var(--ink);border-radius:999px;padding:1px 10px;rotate:6deg}
+.flag path{transform-box:fill-box;transform-origin:0 50%;transition:transform .4s}
+.flag:not(.on) path{transform:scaleX(.15)}
+#kid,#train{position:absolute;pointer-events:none;transition:opacity .4s}
+#kid{width:44px;height:74px;filter:drop-shadow(0 0 1px #ece6d8);transform:translate(-50%,-96%)}
+#kid .lg{transform-box:fill-box;transform-origin:50% 0}
+#kid.walking .l1{animation:step .32s infinite alternate}#kid.walking .l2{animation:step .32s infinite alternate-reverse}
+@keyframes step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+#train{width:190px;height:60px;transform-origin:88% 100%}
+#train .smoke circle{animation:puff 1.6s infinite;transform-box:fill-box;transform-origin:center}
+#train .smoke circle:nth-child(2){animation-delay:.5s}#train .smoke circle:nth-child(3){animation-delay:1s}
+@keyframes puff{from{opacity:.9;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(-26px,-30px) scale(1.6)}}
+.bar{position:absolute;left:0;bottom:0;height:4px;background:var(--mari);width:0}
+.hint{position:absolute;right:20px;bottom:16px;font:700 22px Caveat,cursive;color:var(--mari)}
+.after{padding:80px 20px 120px;text-align:center;font-family:Caveat,cursive;font-size:28px}
+.after a{color:var(--mari)}
+@media(prefers-reduced-motion:reduce){#kid.walking .lg,#train .smoke circle{animation:none}}
