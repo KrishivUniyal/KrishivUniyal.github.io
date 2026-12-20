@@ -499,6 +499,68 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .tnlede{max-width:70ch;margin:-12px 0 clamp(30px,4vw,48px)}
 .wtslede{max-width:70ch;margin:-12px 0 clamp(26px,3.5vw,40px)}
 .jhead p{max-width:44ch}
+
+/* ===== redesign 2026-12-21 ===== */
+.hero{padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(18px,3vw,40px) 0 clamp(56px,7vw,96px)!important}
+.hcopy .hi{color:var(--marigold);font-family:var(--hand);font-size:clamp(24px,2.6vw,30px);margin:0}
+.hcopy .sig text{stroke:var(--chalk)}
+@keyframes inkc{to{fill:var(--chalk)}}
+.hcopy .sig text{animation:write 2.2s .5s ease-in-out forwards,inkc .6s 2.4s forwards}
+.hcopy .tag{font-family:var(--display);font-style:italic;font-weight:500;color:var(--marigold);font-size:clamp(21px,2.2vw,27px);line-height:1.35;margin:6px 0 18px;max-width:30ch}
+.hcopy .intro{color:#d3d9e2;max-width:58ch;margin:0 0 .7em}
+.hcopy .where{color:var(--dim);font-size:15px;margin:14px 0 0}
+.hcopy .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn.hb1{background:var(--marigold);color:var(--night)}
+.btn.hb2{background:transparent;color:var(--chalk);border:2px solid rgba(236,230,216,.5)}
+.btn:hover{translate:0 -2px}
+.hphoto{margin:0;position:relative;justify-self:center;width:100%;max-width:440px;animation:rise .9s .2s cubic-bezier(.2,.8,.2,1) backwards}
+.hphoto img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:18px;box-shadow:0 30px 60px rgba(3,8,20,.55);border:6px solid #fff}
+.hphoto figcaption{font-family:var(--hand);font-size:20px;line-height:1.25;color:var(--chalk);text-align:center;margin-top:12px}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.hphoto{order:-1;max-width:340px}.hphoto img{aspect-ratio:1/1}}
+@media(max-width:520px){.hphoto{max-width:none}.hphoto img{aspect-ratio:16/11;object-position:50% 28%}.hcopy .intro{font-size:16.5px}}
+/* story */
+.story{background:linear-gradient(180deg,#055b4e 0%,#0b2140 22%,#0b2140 100%)}
+.chap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,5vw,70px);align-items:center;margin:clamp(60px,8vw,110px) 0 0}
+.chap.flip .ctext{order:2}
+.ctext{position:relative}
+.cnum{font-family:var(--display);font-weight:800;font-size:clamp(64px,8vw,110px);line-height:.8;color:rgba(242,165,49,.18);display:block;margin-bottom:-18px}
+.cyear{font-family:var(--hand);font-size:26px;color:var(--marigold);margin:0 0 2px}
+.ctext h3{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.2vw,40px);color:var(--chalk);margin:0 0 14px}
+.ctext p:not(.cyear){color:#d3d9e2;max-width:44ch}
+.cmedia{width:100%;max-width:620px;justify-self:center}
+.cmp{position:relative;aspect-ratio:var(--a,3/4);overflow:hidden;border-radius:16px;border:6px solid #fff;box-shadow:0 24px 50px rgba(3,8,20,.55);background:#111;touch-action:pan-y;user-select:none;--pos:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.cmp .ct{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp .ct img{filter:sepia(.25) saturate(.9)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:4}
+.cmp .ch{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;z-index:3;pointer-events:none;box-shadow:0 0 12px rgba(0,0,0,.4)}
+.cmp .ch i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--marigold);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.cmp .ch i::before,.cmp .ch i::after{content:"";position:absolute;top:50%;width:0;height:0;border:7px solid transparent;margin-top:-7px}
+.cmp .ch i::before{left:5px;border-right-color:var(--night)}.cmp .ch i::after{right:5px;border-left-color:var(--night)}
+.cmp input:focus-visible~.ch i,.cmp:has(input:focus-visible) .ch i{outline:3px solid #fff;outline-offset:3px}
+.cl{position:absolute;top:12px;z-index:2;font-family:var(--hand);font-weight:700;font-size:21px;line-height:1;padding:6px 12px;border-radius:999px;pointer-events:none}
+.ctl{left:12px;background:var(--chalk);color:var(--ink)}.cnl{right:12px;background:var(--marigold);color:var(--night)}
+.ccap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 2px 0;font-size:15px;line-height:1.45;color:var(--dim)}
+.ccap span:last-child{text-align:right}.ccap b{color:var(--chalk);font-weight:700}
+.cfig{max-width:560px;margin:0 auto}
+.storyend{text-align:center;margin:clamp(60px,8vw,100px) 0 0}
+@media(max-width:760px){.chap,.chap.flip{grid-template-columns:minmax(0,1fr);gap:18px}.chap.flip .ctext{order:0}.ccap{grid-template-columns:1fr}.ccap span:last-child{text-align:left}}
+/* journey timeline */
+.jsec{background:#0a1d38}
+.tl{list-style:none;margin:0;padding:0;position:relative;max-width:900px}
+.tl::before{content:"";position:absolute;left:150px;top:8px;bottom:8px;width:2px;background:rgba(236,230,216,.18)}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:40px;padding:0 0 30px;position:relative}
+.tl li::before{content:"";position:absolute;left:144px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid var(--dim)}
+.tl li.mine::before{background:var(--marigold);border-color:var(--marigold)}
+.tl .jd{font-family:var(--hand);font-size:20px;line-height:1.3;color:var(--marigold);text-align:right}
+.tl h3{font-family:var(--display);font-size:22px;color:var(--chalk);margin:0 0 4px}
+.tl h3 a{text-decoration-color:var(--marigold);text-underline-offset:4px}
+.tl li.mine h3::after{content:"started by me";font-family:var(--hand);font-weight:700;font-size:16px;margin-left:10px;padding:2px 9px;border-radius:999px;background:var(--marigold);color:var(--night);vertical-align:3px}
+.tl p{color:#c8d0dc;margin:0;max-width:60ch;font-size:16.5px}
+.jfig{max-width:440px;margin:18px 0 6px}
+@media(max-width:640px){.tl::before{left:7px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding-left:30px}.tl li::before{left:0}.tl .jd{text-align:left}}
+@media(prefers-reduced-motion:reduce){.hphoto{animation:none}}
 </style>
 </head>
 <body>
@@ -519,10 +581,10 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   <div class="links"><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#tmt">money thesis</a><a href="#journey">journey</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
 </div></nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <svg class="flags" id="flags" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <div class="wrap">
-    <div class="page">
+  <div class="wrap hgrid">
+    <div class="hcopy">
       <p class="hi">नमस्ते, I'm</p>
       <h1><svg class="sig" viewBox="0 0 600 112" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Krishiv Uniyal"><text x="2" y="90">Krishiv Uniyal</text></svg></h1>
       <p class="tag">A kid from the hills, with dreams a little bigger than the peaks around me.</p>
@@ -530,15 +592,10 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="intro">I'm the founder of Walk The Summit, a student-led initiative bringing technology and 21st-century learning opportunities to children in remote Himalayan communities.</p>
       <p class="intro">Beyond social impact, I'm deeply interested in business, finance and entrepreneurship.</p>
       <p class="where">Class 12 student at Bal Bharati Public School, Delhi. From Mussoorie.</p>
-      <div class="btns"><a class="btn" href="#wts">See my work</a><a class="btn ghost" href="#connect">Say hi</a></div>
+      <div class="btns"><a class="btn hb1" href="#then">See where it started <span aria-hidden="true">↓</span></a><a class="btn hb2" href="files/Krishiv_Uniyal_CV.pdf" download>Download CV</a></div>
     </div>
-    <div class="hduo">
-      <figure class="pol tape hthen" style="--r:-5deg;--a:3/4"><span class="tntag">then</span><img src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform looking up at the school signboard in Kempty, Mussoorie" width="975" height="1300"><figcaption>Me, at my primary school in Kempty, 2012</figcaption></figure>
-      <div class="hgap"><svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg><span>14 years later</span></div>
-      <figure class="pol tape hnow" style="--r:3deg;--a:3/4;--p:50% 30%"><span class="tntag">now</span><img src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade on Kartavya Path, New Delhi" width="975" height="1300"><figcaption>Republic Day Parade, Kartavya Path, 2026</figcaption></figure>
-    </div>
+    <figure class="hphoto"><img src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade on Kartavya Path, New Delhi" width="975" height="1300" fetchpriority="high"><figcaption>Republic Day Parade, Kartavya Path, 2026 · 1 of 100 students invited nationwide</figcaption></figure>
   </div>
-
 </header>
 <section class="impact" aria-label="Krishiv in numbers">
   <div class="tally">
@@ -548,31 +605,63 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div><strong>10+</strong><span>newspapers have covered my work</span></div>
   </div>
 </section>
-<section class="band tn" id="then" aria-label="Then and now">
+<section class="band story" id="then" aria-label="Where it started">
   <div class="wrap">
-    <div class="sh"><h2>Then and now</h2><p>the same school, years apart</p></div>
+    <div class="sh"><h2>Where it started</h2><p>the same places, years apart. Drag each photo to compare.</p></div>
     <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now.</p>
-    <div class="tnpair">
-      <figure class="pol tape tnthen" style="--r:-1.5deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-school.jpg" alt="Krishiv as a small boy with his classmates and teacher outside the school building in Kempty, Mussoorie" width="1400" height="1050"><span class="me" style="--x:49.5%;--y:61%" aria-hidden="true"><i>me</i></span></div><figcaption>My primary school in Kempty, 2012</figcaption></figure>
-      <div class="tngap"><svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg><span>12 years later</span></div>
-      <figure class="pol tape tnnow" style="--r:2deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate" width="975" height="1300"><figcaption>Back at the same gate with my co-founder, Vansh Gupta, 2024</figcaption></figure>
-    </div>
-    <div class="tnpair">
-      <figure class="pol tape tnthen" style="--r:2deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school" width="1300" height="674"><span class="me" style="--x:54.5%;--y:31%" aria-hidden="true"><i>me</i></span></div><figcaption>Football with volunteers who came from England, 2015</figcaption></figure>
-      <div class="tngap"><svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg><span>9 years later</span></div>
-      <figure class="pol tape tnnow" style="--r:-2deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/tn-now-football2.jpg" alt="Krishiv playing football with schoolchildren while his co-founder Vansh Gupta watches" width="1050" height="1400"><figcaption>Football at the same school, this time with Walk The Summit, 2024</figcaption></figure>
-    </div>
-    <div class="tnpair">
-      <figure class="pol tape tnthen" style="--r:-1.5deg;--a:4/3"><span class="tntag">then</span><div class="phwrap"><img loading="lazy" src="img/tn-then-friends.jpg" alt="Krishiv at seven with his Class II classmates in school uniform" width="1300" height="975"><span class="me" style="--x:38.7%;--y:35.5%" aria-hidden="true"><i>me</i></span></div><figcaption>With my Class II classmates, 2016</figcaption></figure>
-      <div class="tngap"><svg class="tnarrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 38 C34 6 74 6 108 30"/><path d="M92 18 L109 31 L90 40"/></svg><span>10 years later</span></div>
-      <figure class="pol tape tnnow" style="--r:2.5deg;--a:3/4"><span class="tntag">now</span><img loading="lazy" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books" width="825" height="1100"><figcaption>Book day with the kids, 2026</figcaption></figure>
-    </div>
+    <article class="chap">
+      <div class="ctext"><span class="cnum">01</span><p class="cyear">2012 → 2024</p><h3>The school gate</h3><p>My primary school in Kempty, a village near Mussoorie. Twelve years later I came back through the same gate, this time with Walk The Summit.</p></div>
+      <div class="cmedia"><div class="cmp" style="--a:3/4">
+        <img class="cn" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate" loading="lazy" style="object-position:50% 40%">
+        <div class="ct"><img src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform at the school signboard in Kempty, Mussoorie" loading="lazy" style="object-position:50% 60%"></div>
+        <span class="cl ctl">then · 2012</span><span class="cl cnl">now · 2024</span>
+        <span class="ch" aria-hidden="true"><i></i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare 2012 with 2024">
+      </div>
+      <p class="ccap"><span><b>Then:</b> me at my primary school in Kempty, 2012</span><span><b>Now:</b> back at the same gate with my co-founder, Vansh Gupta, 2024</span></p></div>
+    </article>
+    <article class="chap flip">
+      <div class="ctext"><span class="cnum">02</span><p class="cyear">2015 → 2024</p><h3>The same football ground</h3><p>Volunteers from England came to our school and played football with us. Nine years later I was on the same ground with the kids from Walk The Summit.</p></div>
+      <div class="cmedia"><div class="cmp" style="--a:1/1">
+        <img class="cn" src="img/tn-now-football2.jpg" alt="Krishiv playing football with schoolchildren at the same school" loading="lazy" style="object-position:50% 55%">
+        <div class="ct"><img src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school" loading="lazy" style="object-position:54% 50%"></div>
+        <span class="cl ctl">then · 2015</span><span class="cl cnl">now · 2024</span>
+        <span class="ch" aria-hidden="true"><i></i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare 2015 with 2024">
+      </div>
+      <p class="ccap"><span><b>Then:</b> football with volunteers who came from England, 2015</span><span><b>Now:</b> football at the same school, this time with Walk The Summit, 2024</span></p></div>
+    </article>
+    <article class="chap">
+      <div class="ctext"><span class="cnum">03</span><p class="cyear">2020</p><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie and school moved to a screen. My dad taught me maths over video calls. Many kids I grew up with had no way to join a class at all.</p></div>
+      <div class="cmedia"><figure class="pol tape cfig" style="--r:-1.5deg;--a:4/3"><img loading="lazy" src="img/covid-maths.jpg" alt="Krishiv smiling at his desk while his father teaches him maths on a video call" width="1400" height="1050"><figcaption>Maths with Dad over a video call, lockdown</figcaption></figure></div>
+    </article>
+    <article class="chap flip">
+      <div class="ctext"><span class="cnum">04</span><p class="cyear">2016 → 2026</p><h3>Class II, then book day</h3><p>With my Class II classmates. Ten years later, handing out new books to the kids at the same school.</p></div>
+      <div class="cmedia"><div class="cmp" style="--a:1/1">
+        <img class="cn" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books" loading="lazy" style="object-position:50% 35%">
+        <div class="ct"><img src="img/tn-then-friends.jpg" alt="Krishiv at seven with his Class II classmates in school uniform" loading="lazy" style="object-position:39% 40%"></div>
+        <span class="cl ctl">then · 2016</span><span class="cl cnl">now · 2026</span>
+        <span class="ch" aria-hidden="true"><i></i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare 2016 with 2026">
+      </div>
+      <p class="ccap"><span><b>Then:</b> with my Class II classmates, 2016</span><span><b>Now:</b> book day with the kids, 2026</span></p></div>
+    </article>
+    <article class="chap">
+      <div class="ctext"><span class="cnum">05</span><p class="cyear">2024</p><h3>From storeroom to computer lab</h3><p>An empty storeroom at a partner school became a computer lab with desktops and an interactive panel. It is where our online classes with mentors happen.</p></div>
+      <div class="cmedia"><div class="cmp" style="--a:3/4">
+        <img class="cn" src="img/lab-after.jpg" alt="The same room turned into a computer lab with desktops and an interactive panel" loading="lazy" style="object-position:50% 40%">
+        <div class="ct"><img src="img/lab-before.jpg" alt="An empty storeroom at a partner school" loading="lazy" style="object-position:50% 40%"></div>
+        <span class="cl ctl">then · before</span><span class="cl cnl">now · after</span>
+        <span class="ch" aria-hidden="true"><i></i></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before with after">
+      </div>
+      <p class="ccap"><span><b>Then:</b> the empty storeroom</span><span><b>Now:</b> the same room as a computer lab</span></p></div>
+    </article>
+    <p class="storyend"><a class="btn hb1" href="#wts">What I built from here <span aria-hidden="true">↓</span></a></p>
   </div>
 </section>
 
 <section class="band wts" id="wts">
-  <img class="sk" src="img/sk-wts.webp" alt="" aria-hidden="true" style="right:4%;top:clamp(110px,12vw,180px);width:160px" width="520" height="510">
-  <img class="ridge-img" src="img/ridge-sketch.webp" alt="" aria-hidden="true" loading="lazy" width="2000" height="502">
   <div class="wrap">
     <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
     <p class="lede wtslede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas: 2,500+ students and 75+ classrooms so far.</p>
@@ -631,7 +720,6 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band mm" id="medimate">
-  <img class="sk" src="img/sk-mm.webp" alt="" aria-hidden="true" style="right:4%;top:40px;width:130px" width="371" height="520">
   <div class="wrap mmgrid">
     <div>
       <div class="mmhead"><img loading="lazy" src="img/mm-logo.png" alt="MediMate logo" width="240" height="233"><div class="sh" style="margin:0"><h2>MediMate</h2><p style="color:#7fe0f0">simplifying healthcare, since May 2023</p></div></div>
@@ -656,7 +744,6 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band tmtsec" id="tmt">
-  <img class="sk" src="img/sk-work.webp" alt="" aria-hidden="true" style="right:4%;top:36px;width:170px" width="520" height="372">
   <div class="wrap tmtgrid">
     <div>
       <div class="sh"><h2>The Money Thesis</h2><p>co-founder, Jan to Mar 2026</p></div>
@@ -668,33 +755,28 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
   </div>
 </section>
 
-<section class="journey" id="journey" aria-label="My journey so far">
-  <div class="jstick">
-    <div class="jhead"><h2>Journey</h2><p>everything so far, in order. Stamped signs are things I started.</p></div>
-    <a class="jskip" href="#honours">Skip the walk<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="jbar"><i id="jbar"></i></div>
-    <div class="track" id="track">
-      <img class="land" id="land" src="img/journey-sketch.webp" width="3900" height="560" alt="" loading="lazy">
-    </div>
-    <svg class="walker" id="walker" viewBox="0 0 70 120" aria-hidden="true">
-      <path d="M14 116 q20 -5 42 0" fill="none" stroke-width="2" opacity=".5"/>
-      <g class="lg l1"><path d="M33 72 L31 111 L23 113" fill="none"/></g>
-      <g class="lg l2"><path d="M37 72 L39 111 L47 112" fill="none"/></g>
-      <g class="bodyb">
-      <path d="M44 40 h14 a3 3 0 0 1 3 3 v24 a3 3 0 0 1 -3 3 h-14z" fill="#f2a531"/>
-      <path d="M24 42 q11 -6 22 0 l1 34 q-12 3 -24 0z" fill="#fffdf7"/>
-      <g class="lg ar"><path d="M30 46 L30 72" fill="none"/></g>
-      <circle cx="35" cy="24" r="13" fill="#fffdf7"/>
-      <path d="M22 22 q3 -14 15 -13 q12 1 11 12 q-6 -6 -13 -5 q-8 0 -13 6z" fill="#22252e"/>
-      <circle cx="41" cy="25" r="1" fill="#22252e"/><path d="M39 31 q3 2 6 0" fill="none" stroke-width="2"/>
-      </g>
-    </svg>
-    <span class="jhint">scroll ↓</span>
+<section class="band jsec" id="journey" aria-label="My journey so far">
+  <div class="wrap">
+    <div class="sh"><h2>Journey</h2><p>everything so far, in order. Marked ones are things I started.</p></div>
+    <ol class="tl">
+      <li><span class="jd">Mussoorie</span><div><h3>Where it starts</h3><p>I grew up in the hills, where talented kids had very little to learn with.</p></div></li>
+      <li class="mine"><span class="jd">May 2023 – Present</span><div><h3><a href="#medimate">Founder, MediMate</a></h3><p>Taught myself to code and built an app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB.</p></div></li>
+      <li><span class="jd">Aug 2023 – Jun 2024</span><div><h3>Director, Teach A Man To Fish</h3><p>Led student-run startups in the School Enterprise Challenge to profit and a Silver Award.</p></div></li>
+      <li class="mine"><span class="jd">May 2024 – Present</span><div><h3><a href="#wts">Founder, Walk The Summit</a></h3><p>A student-led non-profit bringing quality education to remote Himalayan villages.</p></div></li>
+      <li><span class="jd">Apr – Oct 2025</span><div><h3>ESL Instructor, ENGin</h3><p>1:1 spoken English for Ukrainian learners, built around their job goals.</p><figure class="pol tape jfig" style="--r:1.5deg;--a:1300/621"><img loading="lazy" src="img/engin-call.jpg" alt="Krishiv on a video call teaching spoken English to a learner from Ukraine" width="1300" height="621"><figcaption>A 1:1 English lesson with a learner in Ukraine, 2025</figcaption></figure></div></li>
+      <li><span class="jd">Jul – Aug 2025</span><div><h3>Finance Research Fellowship, SRCC</h3><p>Top 6% of applicants; trained by investment banking, VC and consulting professionals.</p></div></li>
+      <li><span class="jd">2025</span><div><h3>Recognition</h3><p>Commended by the Uttarakhand SCPCR. Project MATE Excellence Award, AIIMS. PHDCCI Junior Astitva Samman. Top 500 of 300,000+ in CBSE Youth Ideathon.</p></div></li>
+      <li><span class="jd">Dec 2025 – Jan 2026</span><div><h3>Young Changemakers Bootcamp, IIT Delhi</h3><p>Design thinking, teamwork and turning ideas into real-world solutions.</p></div></li>
+      <li class="mine"><span class="jd">Jan – Mar 2026</span><div><h3><a href="#tmt">Co-Founder, The Money Thesis</a></h3><p>A finance and trading programme for teens: 52 students in 2 countries and a 10-day live-market simulation.</p></div></li>
+      <li><span class="jd">Jan 2026</span><div><h3>Republic Day Parade, AIM, NITI Aayog</h3><p>Invited by the Government of India as 1 of 100 students nationwide.</p></div></li>
+      <li><span class="jd">Apr – May 2026</span><div><h3>The Himalayan Adventure Institute</h3><p>Business Development Intern at Kempty Falls, Mussoorie, working directly with the director.</p></div></li>
+      <li><span class="jd">Oct 2026 – Present</span><div><h3>Independent Researcher</h3><p>Studying whether microcredit-funded skill centers can create jobs and slow migration from the Himalayas.</p></div></li>
+      <li><span class="jd">Today</span><div><h3>Walk The Summit so far</h3><p>2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh ($16K) in CSR and ₹1.6 lakh+ ($1.7K+) crowdfunded.</p></div></li>
+    </ol>
   </div>
 </section>
 
 <section class="band hon" id="honours">
-  <img class="sk" src="img/sk-hon.webp" alt="" aria-hidden="true" style="right:4%;top:36px;width:150px" width="469" height="520">
   <div class="wrap">
     <div class="sh"><h2>Honours</h2><p>for me and for Walk The Summit</p></div>
     <div class="rdc">
@@ -748,7 +830,6 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band school" id="school">
-  <img class="sk" src="img/sk-school.webp" alt="" aria-hidden="true" style="right:5%;top:30px;width:120px" width="357" height="520">
   <div class="wrap">
     <div class="sh"><h2>School</h2><p>class of 2027</p></div>
     <div class="edu two">
@@ -768,7 +849,6 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 </section>
 
 <section class="band night" id="connect">
-  <img class="sk" src="img/sk-connect.webp" alt="" aria-hidden="true" style="right:6%;top:50px;width:190px" width="520" height="339">
   <svg id="stars" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:70%;z-index:1"></svg>
   <div class="wrap">
     <h2>Let's talk</h2>
@@ -781,10 +861,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <a href="files/Krishiv_Uniyal_CV.pdf" download><small>CV</small><b>Download my CV (PDF)</b></a>
     </div>
   </div>
-  <img class="skyline-img" src="img/hero-sketch.webp" alt="" aria-hidden="true" loading="lazy" width="2400" height="660">
 </section>
 <dialog class="lb" id="lb" aria-label="Enlarged picture"><button class="lbx" type="button" aria-label="Close">×</button><img loading="lazy" src="" alt=""><p></p></dialog>
-<div class="route off" id="route" aria-hidden="true"><span class="top">Mussoorie</span><svg viewBox="0 0 44 1000" preserveAspectRatio="none"><path class="base" d="M22 0 C4 120 40 220 22 340 C6 450 40 560 22 680 C6 790 40 890 22 1000"/><path class="done" d="M22 0 C4 120 40 220 22 340 C6 450 40 560 22 680 C6 790 40 890 22 1000"/><g id="rdots"></g></svg><span class="bot">Delhi</span></div>
 <footer><span>Dream higher than the peaks around you.</span>Krishiv Uniyal, Delhi and Uttarakhand, India</footer>
 
 <script>
@@ -816,53 +894,7 @@ let w='';[[1030,214,26,46],[1060,196,22,64],[1086,222,30,38],[1210,206,28,54],[1
 const wn=document.getElementById('windows');if(wn)wn.innerHTML=w;
 
 
-// ---- journey ----
 
-
-const stops=[
- ['Mussoorie','Where it starts','I grew up in the hills, where talented kids had very little to learn with.'],
- ['May 2023 – Present','Founder, MediMate','Taught myself to code and built an app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB.','mm','#medimate'],
- ['Aug 2023 – Jun 2024','Director, Teach A Man To Fish','Led student-run startups in the School Enterprise Challenge to profit and a Silver Award.'],
- ['May 2024 – Present','Founder, Walk The Summit','A student-led non-profit bringing quality education to remote Himalayan villages.','wts','#wts'],
- ['Apr – Oct 2025','ESL Instructor, ENGin','1:1 spoken English for Ukrainian learners, built around their job goals.'],
- ['Jul – Aug 2025','Finance Research Fellowship, SRCC','Top 6% of applicants; trained by investment banking, VC and consulting professionals.'],
- ['2025','Recognition','Commended by the Uttarakhand SCPCR. Project MATE Excellence Award, AIIMS. PHDCCI Junior Astitva Samman. Top 500 of 300,000+ in CBSE Youth Ideathon.'],
- ['Dec 2025 – Jan 2026','Young Changemakers Bootcamp, IIT Delhi','Design thinking, teamwork and turning ideas into real-world solutions.'],
- ['Jan – Mar 2026','Co-Founder, The Money Thesis','A finance and trading programme for teens: 52 students in 2 countries and a 10-day live-market simulation.','work','#tmt'],
- ['Jan 2026','Republic Day Parade, AIM, NITI Aayog','Invited by the Government of India as 1 of 100 students nationwide.'],
- ['Apr – May 2026','The Himalayan Adventure Institute','Business Development Intern at Kempty Falls, Mussoorie, working directly with the director.'],
- ['Oct 2026 – Present','Independent Researcher','Studying whether microcredit-funded skill centers can create jobs and slow migration from the Himalayas.','research',''],
- ['Today','Walk The Summit so far','2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh ($16K) in CSR and ₹1.6 lakh+ ($1.7K+) crowdfunded.'],
- ['2027','The next summit?','']
-];
-const track=document.getElementById('track');
-stops.forEach(([d,t,txt,ic,href],i)=>{const x=300+i*262;const el=document.createElement('div');el.className='sign';el.style.left=(x-100)+'px';const hb=i%2?430:290;el.style.bottom=hb+'px';el.style.setProperty('--post',(hb-60)+'px');if(ic)el.classList.add('built');el.innerHTML=(ic?`<span class="bstamp">${{mm:'I built this',wts:'I founded this',work:'I co-founded this',research:'My research'}[ic]}</span><img class="bic" src="img/ink-${ic}.webp" alt="" loading="lazy">`:'')+`<time>${esc(d)}</time><b>${esc(t)}</b>${esc(txt)}`+(href?`<a class="bgo" href="${href}">See it</a>`:'');track.appendChild(el)});
-
-const J=document.getElementById('journey'),stick=J.querySelector('.jstick'),bar=document.getElementById('jbar'),walker=document.getElementById('walker');
-const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const skies=[[5,91,78,8,56,74],[11,33,64,8,56,74],[8,56,74,5,91,78]];
-const signs=[...track.querySelectorAll('.sign')],px=[...document.querySelectorAll('.hero .px')],heroEl=document.querySelector('.hero');
-const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
-let tmr;
-const phone=matchMedia('(max-width:760px),(max-height:500px)');
-function onScroll(){
-  if(reduce)return;
-  const y=scrollY;if(y<heroEl.offsetHeight)px.forEach(g=>g.style.transform=`translateY(${(y*g.dataset.d).toFixed(1)}px)`);
-  if(phone.matches)return;
-  const r=J.getBoundingClientRect(),total=J.offsetHeight-stick.offsetHeight;
-  const prog=Math.min(1,Math.max(0,-r.top/total));
-  const sc=Math.min(1.3,stick.offsetHeight/760);
-  const W=stick.offsetWidth,wx0=W*0.24+35,P=wx0+prog*(3810*sc-wx0),T=Math.max(0,Math.min(P-wx0,3900*sc-W)),wx=P-T;
-  track.style.transform=`translateX(${-T}px) scale(${sc})`;
-  walker.style.left=(wx-35)+'px';walker.style.transform=`scale(${Math.max(.7,sc)})`;walker.style.transformOrigin='50% 100%';
-  bar.style.width=(prog*100)+'%';
-  const k=prog<.5?0:1,t=prog<.5?prog*2:(prog-.5)*2,c=mix(skies[k],skies[k+1],t);
-  stick.style.setProperty('--sky1',`rgb(${c[0]},${c[1]},${c[2]})`);stick.style.setProperty('--sky2',`rgb(${c[3]},${c[4]},${c[5]})`);
-  const hint=stick.querySelector('.jhint');if(hint)hint.style.opacity=prog>.85?0:1;
-  signs.forEach(el=>{const c=(parseFloat(el.style.left)+100)*sc;el.classList.toggle('here',Math.abs(c-T-wx)<131*sc)});
-  if(r.top<=0&&r.bottom>=stick.offsetHeight){walker.classList.add('walking');clearTimeout(tmr);tmr=setTimeout(()=>walker.classList.remove('walking'),180)}
-}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 const photos=[
  ['valley','Class with the Himalaya for a backdrop','4/3'],
@@ -890,11 +922,12 @@ const photos=[
  ['laptop-call','A live online session, seen from our side','3/4'],
  ['wave-call','Students waving to their mentors on a live call','16/9'],
  ['volunteers2','Volunteers leading a classroom session, 2024','4/3'],
- ['desks','Students at their desks during a session','16/9']
+ ['desks','Students at their desks during a session','16/9'],
+ ['wts-live','A live session: me in Delhi, a classroom in the hills','16/7','30% 50%']
 ];
 const rot=[-3,2,-1.5,2.5,-2,1.5,3,-2.5,1,-1,2,-3,1.5,-2,2.5,-1,2,-2,1,-1.5,2.5,-2,1.5,-1,2,-2.5,1];
 document.getElementById('moreph').addEventListener('click',e=>{const b=document.getElementById('board'),on=b.classList.toggle('all');e.target.textContent=on?'Show fewer':'See all photos';e.target.setAttribute('aria-expanded',on)});
-const best=['valley','kits','circle','dharamshala','smart','aasraa-b','virtual','games'];
+const best=['wts-live','valley','kits','circle','dharamshala','smart','aasraa-b','virtual','games'];
 photos.sort((a,b)=>{const i=best.indexOf(a[0]),j=best.indexOf(b[0]);return (i<0?99:i)-(j<0?99:j)});
 document.getElementById('board').innerHTML=photos.map(([s,c,a,pp],i)=>`<figure class="pol pin${i>=8?' extra':''}" style="--r:${rot[i]}deg;--a:${a};--p:${pp||'50% 50%'}"><img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
@@ -940,38 +973,20 @@ Promise.all([...hero,document.fonts?document.fonts.ready:0]).then(ready);
 setTimeout(go,3000);
 }
 </script>
+
+
 <script>
-// Train scroll bar: a train runs from Mussoorie to Delhi as you scroll, stopping at each section. Drag the track to move through the page.
+// then/now compare: drag (or arrow keys) to reveal; each one sweeps once when it first comes into view
 (function(){
-const S=[['top','Hello'],['then','Then and now'],['wts','Walk The Summit'],['medimate','MediMate'],['tmt','The Money Thesis'],['journey','Journey'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
-const secs=S.map(s=>s[0]==='top'?document.body:document.getElementById(s[0]));
-const rail=document.createElement('div');rail.className='rail';rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Train journey through the sections');
-const train=`<div class="train" aria-hidden="true"><svg viewBox="0 0 84 30"><g fill="#fffaf0" stroke="#1e2a42" stroke-width="1.8" stroke-linejoin="round"><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><rect x="2" y="6" width="34" height="16" rx="3"/><path d="M7 10h8v6H7zM20 10h8v6h-8z" fill="#cfe3ef"/><path d="M40 10h26v12H40z" fill="#c2412d"/><path d="M58 4h14v18H58z" fill="#1e2a42"/><path d="M61 7h8v6h-8z" fill="#cfe3ef"/><path d="M44 10v-6h6v6" fill="#1e2a42"/><path d="M72 22l8 0-4-6h-4z" fill="#f2a531"/><path d="M36 15h4"/></g><g fill="#1e2a42"><circle cx="10" cy="24" r="3.6"/><circle cx="28" cy="24" r="3.6"/><circle cx="46" cy="24" r="4"/><circle cx="58" cy="24" r="4"/><circle cx="68" cy="24" r="3.2"/></g></svg></div>`;
-rail.innerHTML=`<div class="rtrack"></div><div class="stops">${S.map((s,i)=>`<div class="stop"><a class="hit" href="#${s[0]==='top'?'':s[0]}" data-i="${i}" aria-label="${s[1]}"></a><a class="board" href="#${s[0]==='top'?'':s[0]}" data-i="${i}" tabindex="-1">${s[1]}</a></div>`).join('')}</div>${train}`;
-document.body.appendChild(rail);
-const stops=[...rail.querySelectorAll('.stop')],tr=rail.querySelector('.train'),trk=rail.querySelector('.rtrack');
-const wide=()=>innerWidth>=1100;
-let pos=[],marks=[],moveT,showT;
-function measure(){const H=document.documentElement.scrollHeight-innerHeight;
- pos=secs.map((el,i)=>i===0?0:Math.min(H,Math.max(0,el.getBoundingClientRect().top+scrollY-70)));
- for(let i=1;i<pos.length;i++)if(pos[i]<pos[i-1])pos[i]=pos[i-1];
- const rr=rail.getBoundingClientRect();
- marks=stops.map(s=>{const b=s.getBoundingClientRect();return wide()?b.top+b.height/2-rr.top:b.left+b.width/2-rr.left})}
-function at(y){let i=0;while(i<pos.length-2&&y>=pos[i+1])i++;const span=pos[i+1]-pos[i];const t=span>0?Math.min(1,Math.max(0,(y-pos[i])/span)):1;return{i,t,m:marks[i]+(marks[i+1]-marks[i])*t}}
-let last=-1;
-function tick(){const a=at(scrollY),cur=a.t>.98?a.i+1:a.i;
- if(wide())tr.style.transform=`translateY(${a.m-37}px)`;else tr.style.transform=`translateX(${Math.max(0,a.m-27)}px)`;
- stops.forEach((s,k)=>s.classList.toggle('on',k===cur));
- tr.classList.add('moving');clearTimeout(moveT);moveT=setTimeout(()=>tr.classList.remove('moving'),260);
- if(cur!==last){last=cur;rail.classList.add('show');clearTimeout(showT);showT=setTimeout(()=>rail.classList.remove('show'),1600)}}
-function toScroll(m){let i=0;while(i<marks.length-2&&m>=marks[i+1])i++;const span=marks[i+1]-marks[i];const t=span?Math.min(1,Math.max(0,(m-marks[i])/span)):0;return pos[i]+(pos[i+1]-pos[i])*t}
-let drag=false;
-function pointAt(e){const rr=rail.getBoundingClientRect();return wide()?e.clientY-rr.top:e.clientX-rr.left}
-trk.addEventListener('pointerdown',e=>{drag=true;trk.setPointerCapture(e.pointerId);document.documentElement.style.scrollBehavior='auto';scrollTo(0,toScroll(pointAt(e)));rail.classList.add('show')});
-trk.addEventListener('pointermove',e=>{if(drag)scrollTo(0,toScroll(pointAt(e)))});
-trk.addEventListener('pointerup',()=>{drag=false;document.documentElement.style.scrollBehavior=''});
-rail.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const i=+b.dataset.i;scrollTo({top:pos[i],behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}));
-measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{measure();tick()});addEventListener('load',()=>{measure();tick()});setTimeout(()=>{measure();tick()},1500);
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.cmp').forEach(c=>{
+ const r=c.querySelector('input');const set=v=>c.style.setProperty('--pos',v+'%');
+ r.addEventListener('input',()=>{c.dataset.touched=1;set(r.value)});
+ if(reduce)return;
+ const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();
+  const t0=performance.now(),D=2200;
+  (function f(t){if(c.dataset.touched)return;const k=Math.min(1,(t-t0)/D);const v=50+38*Math.sin(k*Math.PI*2)*(1-k*.3)*(k<1?1:0);r.value=v;set(v);if(k<1)requestAnimationFrame(f);else{r.value=50;set(50)}})(t0)
+ },{threshold:.6});io.observe(c)});
 })();
 </script>
 </body>
