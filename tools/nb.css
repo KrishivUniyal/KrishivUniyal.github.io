@@ -1,0 +1,72 @@
+/* ===== White notebook skin (preview) ===== */
+:root{color-scheme:light;--nbpaper:#fcfbf7;--nbink:#1e2a42;--nbsoft:#4a5468;--nbred:#c2412d;--nbblue:#2441a0;--nbline:#dfe6f1;--nbhi:rgba(255,209,102,.55)}
+html,body{background:var(--nbpaper)}
+body{color:var(--nbink);background-color:var(--nbpaper);background-image:linear-gradient(90deg,transparent calc(max(5vw,16px) - 22px),rgba(194,65,45,.35) calc(max(5vw,16px) - 22px) calc(max(5vw,16px) - 20px),transparent calc(max(5vw,16px) - 20px)),repeating-linear-gradient(transparent 0 31px,var(--nbline) 31px 32px)}
+body::after{mix-blend-mode:multiply;opacity:.06}
+.hero,.impact,.band,.tn,.about,.wts,.mm,.ventures,.hon,.school,.night,.build,.journey{background:none!important}
+.hero::after,.mm::before{display:none}
+/* nav */
+nav{background:rgba(252,251,247,.92);border-bottom:2px solid var(--nbink)}
+nav b{color:var(--nbink)}nav .links a{color:var(--nbsoft)}
+nav .links a:hover,nav .links a.on{color:var(--nbink);background:var(--nbhi)}
+nav .cvl{color:var(--nbink);background:#ffd166;border:2px solid var(--nbink)}
+/* type */
+.sh h2,.night h2{font-family:var(--hand);font-weight:700;color:var(--nbink);font-size:clamp(46px,6.4vw,76px);letter-spacing:0;line-height:1;display:inline;background:linear-gradient(transparent 62%,var(--nbhi) 62% 92%,transparent 92%);padding:0 6px}
+.sh p,.mmhead .sh p[style]{color:var(--nbred)!important;margin-top:10px}
+.lede,.about p,.wts p,.mm p,.ventures p,.hon p,.school p,.night p,.tn p{color:var(--nbink)}
+a{color:inherit}
+.hlink,.proof{color:var(--nbblue)}
+.sk{opacity:.85}
+.doodle{stroke:var(--nbink)}
+/* impact numbers */
+.impact,.impact *{color:var(--nbink)!important}
+.impact .usd{color:var(--nbred)!important}
+.impact{border-top:2px solid var(--nbink);border-bottom:2px solid var(--nbink)}
+/* boxes that were translucent on dark: hand-drawn ink boxes */
+.ev li,.places li,.stat,.contact a,.scpcr{background:#fff!important;border:2px solid var(--nbink)!important;border-radius:14px 4px 16px 5px/5px 16px 4px 14px!important;color:var(--nbink)!important;box-shadow:4px 5px 0 rgba(30,42,66,.12)}
+.ev li{border-top:6px solid #e8a23a!important}
+.places li{border-left:6px solid #e8a23a!important}
+.ev b,.places b{color:var(--nbred)!important}
+.ev li *,.places li,.places li *,.stat *,.scpcr *{color:var(--nbink)}
+.stat strong{color:#0b7285!important}
+.ranks span{background:#fff;border:2px solid var(--nbink);color:var(--nbink)}
+.contact small{color:var(--nbsoft)}
+.busstory mark{background:var(--nbhi);color:var(--nbink)}
+/* paper things get an ink outline and a softer shadow */
+.card,.bcard,.tk,.edu,.journal,.page,.feat li,.chips button,.pol{border:2px solid var(--nbink);box-shadow:5px 6px 0 rgba(30,42,66,.14)!important}
+.pol{border-width:1.5px}
+.board{background:none!important;border:2px dashed var(--nbink);box-shadow:none}
+.board h3{color:var(--nbink)}
+.more{background:#fff;border:2px solid var(--nbink);color:var(--nbink)}
+.kick{color:var(--nbred)!important}
+.tntag{border:2px solid var(--nbink);color:var(--nbink)}
+/* journey: same ink panorama, on paper instead of sky */
+.jstick{background:var(--nbpaper)!important;color:var(--nbink)}
+.jstick::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 31px,var(--nbline) 31px 32px);opacity:.8;pointer-events:none}
+.jhead h2{color:var(--nbink)!important;font-family:var(--hand)}
+.jhead p{color:var(--nbred)!important}
+.jskip{border:2px solid var(--nbink)}
+/* contact + footer */
+.skyline{display:none}
+.skyink{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;object-position:50% 100%;margin-top:clamp(40px,6vw,70px)}
+footer{background:none;color:var(--nbsoft);border-top:2px solid var(--nbink)}
+footer span{color:var(--nbblue)}
+/* loader on paper */
+.js .loader{background:var(--nbpaper)!important;color:var(--nbink)}
+/* route rail in pencil */
+.route .base{stroke:rgba(30,42,66,.35)}
+.route circle{fill:var(--nbpaper);stroke:var(--nbink)}
+.route circle.on{fill:#e8a23a;stroke:var(--nbink)}
+.route .done{stroke:#e8a23a}
+.route span{color:var(--nbink)}
+.lb,dialog.lb{color:#fff}
+@media(max-width:760px){body{background-image:repeating-linear-gradient(transparent 0 31px,var(--nbline) 31px 32px)}}
+/* headings outside .sh, and any leftover light text */
+.homes h2,.rdc h3,.txt h3{font-family:var(--hand);font-weight:700;color:var(--nbink)!important}
+.homes h2{font-size:clamp(44px,5.6vw,64px)}
+.rdc h3{font-size:clamp(34px,4vw,46px)}
+.band h3{color:var(--nbink)}
+.ridge path:first-child{display:none}
+.ridge path{fill:none!important;stroke:var(--nbink);stroke-width:2;vector-effect:non-scaling-stroke;opacity:.75}
+.loader p{color:var(--nbink)}
+.ridge{clip-path:inset(0 3px 4px 3px)}
