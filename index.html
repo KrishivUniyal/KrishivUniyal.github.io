@@ -209,7 +209,9 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 @media(min-width:1300px){.tally{display:flex;justify-content:space-between;gap:28px;max-width:1280px}.tally>div{flex:0 0 auto}.tally strong{white-space:nowrap;font-size:clamp(30px,2.4vw,38px)}}
 
 /* WTS: pine night into mountain teal */
-.wts{background:linear-gradient(180deg,#0b2140 0%,#08384a 50%,#055b4e 100%);padding-top:clamp(120px,14vw,200px)}
+.wts{background:linear-gradient(180deg,#0a2d4a 0%,#08384a 50%,#055b4e 100%);padding-top:clamp(120px,14vw,200px)}
+.life{background:linear-gradient(180deg,#0b2140 0%,#0a2d4a 100%);padding-top:clamp(120px,14vw,200px)}
+.life .founder{margin-top:10px}
 .ridge-img{position:absolute;top:0;left:0;width:100%;height:clamp(100px,13vw,190px);object-fit:cover;object-position:50% 0;opacity:.75;pointer-events:none}
 .places{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .places li{background:rgba(236,230,216,.06);border-left:4px solid var(--marigold);border-radius:10px;padding:12px 16px;color:var(--dim);font-size:16px}
@@ -636,7 +638,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 <nav aria-label="Sections"><div class="wrap">
   <b>Krishiv<i>.</i></b>
-  <div class="links"><a href="#wts">walk the summit</a><a href="#journey">journey</a><a href="#medimate">medimate</a><a href="#tmt">money thesis</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
+  <div class="links"><a href="#life">my life</a><a href="#wts">walk the summit</a><a href="#journey">journey</a><a href="#medimate">medimate</a><a href="#tmt">money thesis</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -663,11 +665,26 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div><strong>10+</strong><span>newspapers have covered my work</span></div>
   </div>
 </section>
-<section class="band wts" id="wts">
-  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
+<section class="band life" id="life">
   <div class="wrap">
-    <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
-    <p class="lede wtslede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas: 2,500+ students and 75+ classrooms so far.</p>
+    <div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div>
+    <div class="founder">
+    <div class="homes">
+      <figure class="pol tape" style="--r:-3deg;--a:1287/1214"><img loading="lazy" src="img/hills.jpg" alt="Krishiv smiling on a hilltop with valleys behind him" width="1287" height="1214"><figcaption>The hills, where I grew up</figcaption></figure>
+      <div class="mid">
+        <h3 class="fhead">Two homes, one gap</h3><p class="fsub">how it started</p>
+        <p class="lede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p>
+        <p class="lede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p>
+      </div>
+      <figure class="pol tape" style="--r:3deg;--a:767/1300"><img loading="lazy" src="img/rashtrapati.jpg" alt="Krishiv standing in front of Rashtrapati Bhavan in Delhi" width="767" height="1300"><figcaption>Delhi, at Rashtrapati Bhavan</figcaption></figure>
+    </div>
+    <div class="notes">
+      <div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div>
+      <div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div>
+      <div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div>
+    </div>
+    </div>
+    <div class="subdiv" aria-hidden="true"><span></span><i></i><span></span></div>
     <div class="storyin" id="then">
     <div class="sh"><h3 class="h2like">Where it started</h3><p>one school, The Himalayan International School in Kempty, years apart. Drag each photo to compare.</p></div>
     <p class="lede tnlede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now.</p>
@@ -720,25 +737,14 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div class="cmedia"><figure class="pol tape cfig cblank" style="--r:-1.5deg"><div class="cslot" aria-hidden="true"></div><figcaption>&nbsp;</figcaption></figure></div>
     </article>
     </div>
+  </div>
+</section>
+<section class="band wts" id="wts">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
+  <div class="wrap">
+    <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
+    <p class="lede wtslede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas: 2,500+ students and 75+ classrooms so far.</p>
 
-    <div class="subdiv" aria-hidden="true"><span></span><i></i><span></span></div>
-    <div class="founder">
-    <div class="homes">
-      <figure class="pol tape" style="--r:-3deg;--a:1287/1214"><img loading="lazy" src="img/hills.jpg" alt="Krishiv smiling on a hilltop with valleys behind him" width="1287" height="1214"><figcaption>The hills, where I grew up</figcaption></figure>
-      <div class="mid">
-        <h3 class="fhead">Two homes, one gap</h3><p class="fsub">how it started</p>
-        <p class="lede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p>
-        <p class="lede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p>
-      </div>
-      <figure class="pol tape" style="--r:3deg;--a:767/1300"><img loading="lazy" src="img/rashtrapati.jpg" alt="Krishiv standing in front of Rashtrapati Bhavan in Delhi" width="767" height="1300"><figcaption>Delhi, at Rashtrapati Bhavan</figcaption></figure>
-    </div>
-    <div class="notes">
-      <div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div>
-      <div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div>
-      <div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div>
-    </div>
-    </div>
-    <div class="subdiv" aria-hidden="true"><span></span><i></i><span></span></div>
     <div class="two">
       <div>
         <p class="lede">Walk The Summit is the student-led organisation I started to close part of the gap between city and mountain schools. We raise money through crowdfunding and CSR partnerships to equip schools with computer labs, interactive panels and Wi-Fi.</p>
@@ -1016,7 +1022,7 @@ document.querySelectorAll('.sk').forEach(d=>skio.observe(d.parentElement));
 (function(){const r=document.getElementById('route');if(!r||!matchMedia('(min-width:1300px)').matches)return;
 const done=r.querySelector('.done'),L=done.getTotalLength(),g=document.getElementById('rdots'),jr=document.getElementById('journey');
 done.style.strokeDasharray=L;done.style.strokeDashoffset=L;
-const secs=['wts','journey','medimate','tmt','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
+const secs=['life','wts','journey','medimate','tmt','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
 let dots=[];function place(){const H=document.documentElement.scrollHeight-innerHeight;g.innerHTML='';dots=secs.map(el=>{const f=Math.min(1,Math.max(0,(el.offsetTop-innerHeight*.4)/H));const pt=done.getPointAtLength(f*L);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',5);c.setAttribute('vector-effect','non-scaling-stroke');g.appendChild(c);return[f,c]})}
 function tick(){const H=document.documentElement.scrollHeight-innerHeight,f=H>0?scrollY/H:0;done.style.strokeDashoffset=L*(1-f);dots.forEach(([d,c])=>c.classList.toggle('on',f>=d-.002));const jb=jr.getBoundingClientRect();r.classList.toggle('off',scrollY<innerHeight*.6||(jb.top<innerHeight*.5&&jb.bottom>innerHeight*.5))}
 place();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{place();tick()});addEventListener('load',()=>{place();tick()})})();
@@ -1064,7 +1070,7 @@ document.querySelectorAll('.cmp').forEach(c=>{
 <script>
 // Train scroll bar: a train runs from Mussoorie to Delhi as you scroll, stopping at each section. Drag the track to move through the page.
 (function(){
-const S=[['top','Hello'],['wts','Walk The Summit'],['journey','Journey'],['medimate','MediMate'],['tmt','The Money Thesis'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
+const S=[['top','Hello'],['life','My life'],['wts','Walk The Summit'],['journey','Journey'],['medimate','MediMate'],['tmt','The Money Thesis'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
 const secs=S.map(s=>s[0]==='top'?document.body:document.getElementById(s[0]));
 const rail=document.createElement('div');rail.className='rail';rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Train journey through the sections');
 const train=`<div class="train" aria-hidden="true"><svg viewBox="0 0 84 30"><g fill="#fffaf0" stroke="#1e2a42" stroke-width="1.8" stroke-linejoin="round"><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><rect x="2" y="6" width="34" height="16" rx="3"/><path d="M7 10h8v6H7zM20 10h8v6h-8z" fill="#cfe3ef"/><path d="M40 10h26v12H40z" fill="#c2412d"/><path d="M58 4h14v18H58z" fill="#1e2a42"/><path d="M61 7h8v6h-8z" fill="#cfe3ef"/><path d="M44 10v-6h6v6" fill="#1e2a42"/><path d="M72 22l8 0-4-6h-4z" fill="#f2a531"/><path d="M36 15h4"/></g><g fill="#1e2a42"><circle cx="10" cy="24" r="3.6"/><circle cx="28" cy="24" r="3.6"/><circle cx="46" cy="24" r="4"/><circle cx="58" cy="24" r="4"/><circle cx="68" cy="24" r="3.2"/></g></svg></div>`;
