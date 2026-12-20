@@ -450,17 +450,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .moving .puff{animation:puff 1.1s ease-out infinite}
 .moving .puff:nth-of-type(2){animation-delay:.35s}.moving .puff:nth-of-type(3){animation-delay:.7s}
 @keyframes puff{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-14px,-22px) scale(1.4)}}
-@media(min-width:1100px){
- html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
- body{padding-left:46px}
- .rail{left:0;top:58px;bottom:0;width:46px}
- .rail .rtrack{top:24px;bottom:24px;left:12px;width:22px;background:linear-gradient(90deg,transparent 3px,#c9b896 3px 5px,transparent 5px 17px,#c9b896 17px 19px,transparent 19px),repeating-linear-gradient(transparent 0 8px,rgba(201,184,150,.55) 8px 11px)}
- .rail .stops{top:18px;bottom:18px;left:16px;width:14px;flex-direction:column}
- .rail .board{left:22px;top:50%;transform:translateY(-50%)}
- .train{left:9px;top:0;width:28px;height:74px}
- .train svg{width:74px;height:28px;transform-origin:0 0;transform:translate(28px,0) rotate(90deg)}
-}
-@media(max-width:1099px){
+/* train bar: a bottom bar on every screen size */
+@media all{
  body{padding-bottom:30px}
  .rail{left:0;right:0;bottom:0;height:30px;background:rgba(11,33,64,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-top:1px solid rgba(236,230,216,.18)}
  .rail .rtrack{left:14px;right:14px;bottom:7px;height:14px;background:linear-gradient(transparent 2px,#c9b896 2px 4px,transparent 4px 10px,#c9b896 10px 12px,transparent 12px),repeating-linear-gradient(90deg,transparent 0 7px,rgba(201,184,150,.55) 7px 10px)}
@@ -586,7 +577,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 /* journey: a sketchbook page of peaks, one peak per CV point (js/journey.js) */
 .pj{position:relative;background:#08384a}
-.pjstick{position:sticky;top:58px;height:calc(100vh - 58px);padding:22px max(2vw,10px) 14px}
+.pjstick{position:sticky;top:58px;height:calc(100vh - 88px);padding:22px max(2vw,10px) 14px}
 .pjpage{position:relative;height:100%;overflow:hidden;border-radius:6px 10px 8px 6px;background:#f6efdd;box-shadow:0 0 0 1px rgba(0,0,0,.25),6px 10px 0 rgba(0,0,0,.25),inset 0 0 60px rgba(150,120,60,.18);color:#2b2f38}
 .pjpage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .pjstick::before{content:"";position:absolute;left:max(2vw,10px);right:max(2vw,10px);top:10px;height:26px;z-index:6;pointer-events:none;background:radial-gradient(circle at 50% 70%,#08384a 0 5px,transparent 5.5px) 0 0/34px 26px repeat-x,repeating-linear-gradient(90deg,transparent 0 13px,#b9bec7 13px 15px,#7d838e 15px 18px,transparent 18px 34px);-webkit-mask:linear-gradient(#000 0 0);opacity:.95}
@@ -625,27 +616,29 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 @media(max-width:760px){.pjstick{padding:18px 6px 8px}.pjstick::before{left:6px;right:6px;top:7px}.pjhead p{font-size:17px}.pjctl{bottom:12px;gap:6px}.pjctl button,.pjskip{padding:9px 12px;font-size:14px}.pjcard{width:210px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#pjworld,.pjcard{transition:none}}
 
-/* My life: one screen. Two-column intro, five then/now photos in one row at one size, notes underneath */
+/* My life: each then/now photo gets its own card with its story beside it, two cards a row, no empty gaps */
 .life{padding-top:clamp(70px,7vw,96px);padding-bottom:clamp(40px,5vw,60px)}
 .lintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 .lintro .sh{margin-bottom:12px}
-.lintro .lede{font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.55;margin:0 0 10px;max-width:none}
-.life .lchaps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin:clamp(18px,2.5vw,30px) 0 0}
-.life .lchaps .chap{display:flex;flex-direction:column;gap:10px;margin:0}
+.lintro .lede{font-size:clamp(16px,1.25vw,18px);line-height:1.55;margin:0 0 10px;max-width:none}
+.life .lchaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin:clamp(20px,2.6vw,32px) 0 0}
+.life .lchaps .chap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.8vw,24px);align-items:center;margin:0;padding:clamp(12px,1.4vw,18px);background:rgba(236,230,216,.05);border:1px solid rgba(236,230,216,.12);border-radius:16px}
 .life .lchaps .cmedia{order:-1;max-width:none;width:100%}
 .life .lchaps .cmp{width:100%;aspect-ratio:4/5;border-width:4px;border-radius:12px}
-.life .lchaps .ccap{display:none}
+.life .lchaps .ccap{display:block;margin:8px 2px 0;font-size:13px;line-height:1.4}
+.life .lchaps .ccap span{display:block;text-align:left!important}
 .life .lchaps .cblank{width:100%;margin:0;padding:6px 6px 0}
 .life .lchaps .cslot{aspect-ratio:4/5}
 .life .lchaps .cblank figcaption{display:none}
-.life .lchaps .cnum{display:inline;font-size:15px;margin:0 6px 0 0;color:var(--marigold);font-family:var(--hand)}
-.life .lchaps .ctext h3{display:inline;font-size:clamp(16px,1.3vw,19px);line-height:1.25;margin:0}
-.life .lchaps .ctext p:not(.cyear){font-size:14px;line-height:1.5;margin:6px 0 0;max-width:none}
-.lnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(16px,2vw,24px)}
-.lnotes .note{padding:12px 16px;font-size:14px;line-height:1.45}
-.lnotes .note b{font-size:21px;margin-bottom:2px}
-@media(max-width:1000px){.life .lchaps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.lintro{grid-template-columns:minmax(0,1fr)}.life .lchaps{grid-template-columns:repeat(2,minmax(0,1fr))}.lnotes{grid-template-columns:minmax(0,1fr)}}
+.life .lchaps .cnum{display:block;font-size:clamp(34px,3vw,46px);line-height:.9;margin:0 0 4px;color:rgba(242,165,49,.55)}
+.life .lchaps .ctext h3{font-size:clamp(20px,1.8vw,26px);line-height:1.2;margin:0 0 10px}
+.life .lchaps .ctext p:not(.cyear){font-size:clamp(15px,1.15vw,17px);line-height:1.55;margin:0;max-width:none}
+.life .lchaps .lnotes{display:flex;flex-direction:column;justify-content:center;gap:14px;margin:0}
+.lnotes .note{padding:12px 16px;font-size:14.5px;line-height:1.45}
+.lnotes .note b{font-size:22px;margin-bottom:2px}
+@media(max-width:900px){.life .lchaps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.lintro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.life .lchaps .chap{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -745,8 +738,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div class="ctext"><span class="cnum">05</span><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie and school moved to a screen. Many kids I grew up with had no way to join a class at all.</p></div>
       <div class="cmedia"><figure class="pol tape cfig cblank" style="--r:-1.5deg"><div class="cslot" aria-hidden="true"></div><figcaption>&nbsp;</figcaption></figure></div>
     </article>
-    </div>
     <div class="lnotes"><div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div><div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div><div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div></div>
+    </div>
   </div>
 </section>
 <section class="band wts" id="wts">
@@ -1088,7 +1081,7 @@ const train=`<div class="train" aria-hidden="true"><svg viewBox="0 0 84 30"><g f
 rail.innerHTML=`<div class="rtrack"></div><div class="stops">${S.map((s,i)=>`<div class="stop"><a class="hit" href="#${s[0]==='top'?'':s[0]}" data-i="${i}" aria-label="${s[1]}"></a><a class="board" href="#${s[0]==='top'?'':s[0]}" data-i="${i}" tabindex="-1">${s[1]}</a></div>`).join('')}</div>${train}`;
 document.body.appendChild(rail);
 const stops=[...rail.querySelectorAll('.stop')],tr=rail.querySelector('.train'),trk=rail.querySelector('.rtrack');
-const wide=()=>innerWidth>=1100;
+const wide=()=>false;
 let pos=[],marks=[],moveT,showT;
 function measure(){const H=document.documentElement.scrollHeight-innerHeight;
  pos=secs.map((el,i)=>i===0?0:Math.min(H,Math.max(0,el.getBoundingClientRect().top+scrollY-70)));
