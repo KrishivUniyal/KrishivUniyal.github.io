@@ -618,7 +618,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 /* My life: each then/now photo gets its own card with its story beside it, two cards a row, no empty gaps */
 .life{padding-top:clamp(70px,7vw,96px);padding-bottom:clamp(40px,5vw,60px)}
-.lintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.62fr);gap:clamp(20px,4vw,56px);align-items:end}
 .lintro .sh{margin-bottom:12px}
 .lintro .lede{font-size:clamp(16px,1.25vw,18px);line-height:1.55;margin:0 0 10px;max-width:none}
 .life .lchaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin:clamp(20px,2.6vw,32px) 0 0}
@@ -637,7 +637,9 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .lnotes .note{padding:12px 16px;font-size:14.5px;line-height:1.45}
 .lnotes .note b{font-size:22px;margin-bottom:2px}
 @media(max-width:900px){.life .lchaps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.lintro{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lplum{grid-column:1/-1;max-width:320px;justify-self:center}}
 @media(max-width:760px){.lintro{grid-template-columns:minmax(0,1fr)}}
+.lplum{margin:0;align-self:center}.lplum img{object-fit:contain}
 @media(max-width:480px){.life .lchaps .chap{grid-template-columns:minmax(0,1fr)}}
 
 /* chalk doodles in the empty spots (js/doodles.js) */
@@ -704,6 +706,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
     <div class="lintro">
       <div><div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div><p class="lede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p></div>
       <div><p class="lede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p><p class="lede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now. Drag each photo to compare.</p></div>
+      <figure class="pol tape lplum" style="--r:2deg;--a:590/844"><img loading="lazy" src="img/plums.jpg" alt="Krishiv at five behind a roadside stall selling plums and aam panna under a big rainbow umbrella" width="590" height="844"><figcaption>Me at 5, selling plums I plucked from my grandparents' plum tree</figcaption></figure>
     </div>
     <div class="storyin lchaps" id="then">
     <article class="chap">
