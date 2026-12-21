@@ -44,12 +44,13 @@ function place(){
  const small=innerWidth<700;
  Object.keys(SETS).forEach(id=>{const sec=document.getElementById(id);if(!sec)return;
   const sr=sec.getBoundingClientRect(),ox=sr.left,oy=sr.top;
-  const rects=[...sec.querySelectorAll(SEL)].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0&&r.width<sr.width*.98).map(r=>[r.left-ox-PAD,r.top-oy-PAD,r.right-ox+PAD,r.bottom-oy+PAD]);
+  const boxy=e=>{if(e.matches(SEL))return true;if(e.closest('.ddl')||e.classList.contains('wrap'))return false;const cs=getComputedStyle(e);return (cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||cs.backgroundImage!=='none'||parseFloat(cs.borderTopWidth)>0||parseFloat(cs.borderLeftWidth)>0};
+  const rects=[...sec.querySelectorAll('*')].filter(boxy).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0&&r.width<sr.width*.98).map(r=>[r.left-ox-PAD,r.top-oy-PAD,r.right-ox+PAD,r.bottom-oy+PAD]);
   const layer=document.createElement('div');layer.className='ddl';layer.setAttribute('aria-hidden','true');
   const set=SETS[id];let n=0,k=0;const placed=[];
   const cols=Math.floor(sr.width/CELL),rows=Math.floor(sr.height/CELL);
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-   const sz=(small?44:58)+rnd()*(small?16:30),x=c*CELL+rnd()*(CELL-sz),y=r*CELL+rnd()*(CELL-sz);
+   const roll=rnd(),sz=(small?.7:1)*(roll<.22?96+rnd()*64:roll<.55?28+rnd()*18:52+rnd()*30),x=c*CELL+rnd()*Math.max(4,CELL-sz),y=r*CELL+rnd()*Math.max(4,CELL-sz);
    if(y<80)continue; // keep clear of the divider line at the top
    const box=[x,y,x+sz,y+sz];
    if(rects.some(q=>!(box[2]<q[0]||box[0]>q[2]||box[3]<q[1]||box[1]>q[3])))continue;
@@ -57,7 +58,7 @@ function place(){
    if(rnd()<.15)continue; // leave some breathing room
    placed.push([x,y]);
    const name=set[k++%set.length],s=document.createElementNS(NS,'svg');
-   s.setAttribute('viewBox','0 0 100 100');s.setAttribute('class','dd'+(rnd()<.28?' dm':''));
+   s.setAttribute('viewBox','0 0 100 100');s.setAttribute('class','dd'+(rnd()<.28?' dm':'')+(sz>90?' dbig':''));
    s.style.cssText=`left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${sz.toFixed(0)}px;height:${sz.toFixed(0)}px;--r:${((rnd()-.5)*30).toFixed(0)}deg;--d:${(rnd()*.6).toFixed(2)}s`;
    const p=document.createElementNS(NS,'path');p.setAttribute('d',P[name]);p.setAttribute('pathLength','1');s.appendChild(p);layer.appendChild(s);n++}
   if(n){if(getComputedStyle(sec).position==='static')sec.style.position='relative';sec.insertBefore(layer,sec.firstChild);io&&io.observe(layer)}

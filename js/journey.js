@@ -7,7 +7,7 @@ const STOPS=[
  {d:"May 2023 – Present",t:"Founder, MediMate",x:"Taught myself to code and built an app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB.",mine:1,href:"#medimate"},
  {d:"Aug 2023 – Jun 2024",t:"Director, Teach A Man To Fish",x:"Led student-run startups in the School Enterprise Challenge to profit and a Silver Award."},
  {d:"May 2024 – Present",t:"Founder, Walk The Summit",x:"A student-led non-profit bringing quality education to remote Himalayan villages.",mine:1,href:"#wts"},
- {d:"Apr – Oct 2025",t:"ESL Instructor, ENGin",x:"1:1 spoken English for Ukrainian learners, built around their job goals."},
+ {d:"Apr – Oct 2025",t:"ESL Instructor, ENGin",x:"1:1 spoken English for Ukrainian learners, built around their job goals.",img:"img/engin.jpg",alt:"A 1:1 ENGin English session on a video call with a learner in Ukraine"},
  {d:"Jul – Aug 2025",t:"Finance Research Fellowship, SRCC",x:"Top 6% of applicants; trained by investment banking, VC and consulting professionals."},
  {d:"2025",t:"Recognition",x:"Commended by the Uttarakhand SCPCR. Project MATE Excellence Award, AIIMS. PHDCCI Junior Astitva Samman. Top 500 of 300,000+ in CBSE Youth Ideathon."},
  {d:"Dec 2025 – Jan 2026",t:"Young Changemakers Bootcamp, IIT Delhi",x:"Design thinking, teamwork and turning ideas into real-world solutions."},
@@ -85,8 +85,8 @@ const lbl=el('text',{x:70,y:572,class:'pjplace'},fg);lbl.textContent='Mussoorie'
 
 // cards: notes taped into the sketchbook
 const cards=STOPS.map((s,i)=>{const c=document.createElement('div');c.className='pjcard'+(s.mine?' mine':'');c.style.left=pos[i][0]+'px';c.style.top=(pos[i][1]-86)+'px';c.style.setProperty('--r',((i%2?1:-1)*(.8+rnd()*1.4)).toFixed(1)+'deg');
- c.innerHTML=(s.mine?'<span class="pjstamp">I started this</span>':'')+'<p class="cd"></p><h3></h3>'+(s.x?'<p class="cx"></p>':'')+(s.href?'<a class="pjgo"></a>':'');
- c.querySelector('.cd').textContent=s.d;c.querySelector('h3').textContent=s.t;if(s.x)c.querySelector('.cx').textContent=s.x;if(s.href){const a=c.querySelector('.pjgo');a.href=s.href;a.textContent='see it →'}
+ c.innerHTML=(s.mine?'<span class="pjstamp">I started this</span>':'')+'<p class="cd"></p><h3></h3>'+(s.x?'<p class="cx"></p>':'')+(s.img?'<img class="pjimg" loading="lazy" width="1200" height="610">':'')+(s.href?'<a class="pjgo"></a>':'');
+ c.querySelector('.cd').textContent=s.d;c.querySelector('h3').textContent=s.t;if(s.x)c.querySelector('.cx').textContent=s.x;if(s.img){const im=c.querySelector('.pjimg');im.src=s.img;im.alt=s.alt}if(s.href){const a=c.querySelector('.pjgo');a.href=s.href;a.textContent='see it →'}
  world.appendChild(c);return c});
 
 // scroll: each peak gets most of a screen of scrolling, so it never rushes

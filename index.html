@@ -595,6 +595,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .pjcard .cd{font-family:var(--hand);font-weight:700;font-size:20px;line-height:1.1;color:#b5521f;margin:0}
 .pjcard h3{font:700 17px/1.25 var(--display);margin:3px 0 4px;color:#2b2f38}
 .pjcard .cx{margin:0;color:#3d4454}
+.pjcard .pjimg{display:block;width:100%;height:auto;margin:8px 0 2px;border:1.4px solid #3a3f4a;border-radius:4px;cursor:zoom-in}
 .pjgo{display:inline-block;margin-top:4px;font:700 19px/1 var(--hand);color:#1f4fa3}
 .pjstamp{position:absolute;top:-15px;right:-10px;z-index:1;font:700 15px var(--hand);background:var(--marigold);color:#1d2433;border:1.4px solid #2b2f38;border-radius:999px;padding:1px 10px;rotate:6deg}
 .pjflag path:last-child{transform-box:fill-box;transform-origin:0 50%;transition:transform .5s}
@@ -646,6 +647,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .ddl{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .dd{position:absolute;overflow:visible;transform:rotate(var(--r))}
 .dd path{fill:none;stroke:#ece6d8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.26;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0;opacity:.32}
+.dd.dbig path{opacity:.22;stroke-width:2}
 .dd.dm path{stroke:#f2a531;opacity:.45}
 .ddl:not(.on) .dd path{stroke-dashoffset:1}
 .ddl .dd path{transition:stroke-dashoffset 1.6s ease-in-out var(--d)}
@@ -861,7 +863,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="lede">Our first cohort had 52 students in 2 countries, with expert-led workshops and a 10-day live-market trading simulation.</p>
       <ul class="tmtfacts"><li><b>52</b>students</li><li><b>2</b>countries</li><li><b>10-day</b>live-market simulation</li></ul>
     </div>
-    <figure class="pol tape" style="--r:2deg;--a:1600/749"><img loading="lazy" src="img/tmt.jpg" alt="An online Money Thesis session with participants on a video call" width="1600" height="749"><figcaption>A Money Thesis session, 2026</figcaption></figure>
+    <figure class="pol tape" style="--r:2deg;--a:1600/686"><img loading="lazy" src="img/tmt.jpg" alt="An online Money Thesis session with participants on a video call, other students' names blurred" width="1600" height="686"><figcaption>A Money Thesis session, 2026</figcaption></figure>
   </div>
 </section>
 
@@ -1059,7 +1061,7 @@ document.getElementById('chips').innerHTML=outlets.map(([o,f],i)=>`<li style="--
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('p');
 function openLB(src,cap){lbi.src=src;lbi.alt=cap;lbc.textContent=cap;lb.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-full]');if(b){openLB(b.dataset.full,b.dataset.cap);return}
- const im=e.target.closest('.pol img,.lab img,.phones img,.card img');if(im){const f=im.closest('figure');openLB(im.currentSrc||im.src,(f&&f.querySelector('figcaption')?.textContent)||im.alt)}});
+ const im=e.target.closest('.pol img,.lab img,.phones img,.card img,.pjcard img');if(im){const f=im.closest('figure');openLB(im.currentSrc||im.src,(f&&f.querySelector('figcaption')?.textContent)||im.alt)}});
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.lbx'))lb.close()});
 }
 
