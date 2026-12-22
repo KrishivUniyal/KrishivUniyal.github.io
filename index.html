@@ -619,7 +619,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 /* My life: each then/now photo gets its own card with its story beside it, two cards a row, no empty gaps */
 .life{padding-top:clamp(70px,7vw,96px);padding-bottom:clamp(40px,5vw,60px)}
-.lintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.62fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lintro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 .lintro .sh{margin-bottom:12px}
 .lintro .lede{font-size:clamp(16px,1.25vw,18px);line-height:1.55;margin:0 0 10px;max-width:none}
 .life .lchaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin:clamp(20px,2.6vw,32px) 0 0}
@@ -638,7 +638,6 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .lnotes .note{padding:12px 16px;font-size:14.5px;line-height:1.45}
 .lnotes .note b{font-size:22px;margin-bottom:2px}
 @media(max-width:900px){.life .lchaps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){.lintro{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lplum{grid-column:1/-1;max-width:320px;justify-self:center}}
 @media(max-width:760px){.lintro{grid-template-columns:minmax(0,1fr)}}
 .lplum{margin:0;align-self:center}.lplum img{object-fit:contain}
 @media(max-width:480px){.life .lchaps .chap{grid-template-columns:minmax(0,1fr)}}
@@ -659,6 +658,45 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .labchap .cmp{width:min(100%,calc(min(62vh,500px) * .75))}
 .labchap .ctext h3{font-size:clamp(26px,2.6vw,34px)}
 .labchap .ctext p{font-size:clamp(16px,1.3vw,18px)}
+
+/* landing: an open notebook I've scribbled in about myself */
+.nb{position:relative;z-index:2;max-width:1240px;margin:8px auto clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);filter:drop-shadow(0 26px 40px rgba(3,8,20,.55))}
+.nbp{position:relative;color:#2b2f38;padding:clamp(26px,3vw,40px) clamp(22px,3vw,44px) clamp(24px,3vw,36px)}
+.nbl{background:linear-gradient(90deg,transparent clamp(46px,5vw,64px),rgba(214,82,70,.55) 0 calc(clamp(46px,5vw,64px) + 2px),transparent 0),repeating-linear-gradient(180deg,transparent 0 31px,#c9d6ea 31px 32px),#fbf7ec;background-position:0 0,0 18px,0 0;border-radius:10px 0 0 10px;padding-left:clamp(62px,7vw,90px);box-shadow:inset -30px 0 40px -30px rgba(80,60,30,.35)}
+.nbr{background:radial-gradient(circle,#cfc6b3 1.1px,transparent 1.4px) 0 0/22px 22px,#fbf7ec;border-radius:0 10px 10px 0;box-shadow:inset 30px 0 40px -30px rgba(80,60,30,.35)}
+.nb::before{content:"";position:absolute;left:50%;top:18px;bottom:18px;width:26px;margin-left:-13px;z-index:3;background:radial-gradient(ellipse 9px 6px at 50% 50%,#0b2140 60%,transparent 64%) 0 0/26px 30px repeat-y,repeating-linear-gradient(180deg,transparent 0 9px,#9aa1ad 9px 12px,#6c727d 12px 15px,transparent 15px 30px) 50% 0/6px 100% no-repeat}
+.nbl .hi{font-family:var(--hand);font-size:clamp(24px,2.2vw,30px);color:#c0602f;margin:0;line-height:32px}
+.nbl h1{margin:0}
+.nbl .sig{height:84px}
+.nbl .tag{font-family:var(--hand);font-weight:700;font-size:clamp(21px,1.8vw,25px);line-height:32px;color:var(--pen);margin:0 0 32px}
+.nbl .intro{font-family:var(--hand);font-size:clamp(20px,1.7vw,23px);line-height:32px;color:#2b2f38;margin:0 0 32px;max-width:none}
+.nbl .where{font-family:var(--hand);font-size:19px;line-height:32px;color:#6a5a43;margin:0 0 20px}
+.nbl .btns{gap:12px}
+.nbphotos{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:start;padding-top:10px}
+.nbphotos .pol{margin:0;max-width:none;width:100%}
+.nbphotos .pol img{object-fit:contain}
+.nbphotos .pol figcaption{font-size:clamp(16px,1.4vw,19px);line-height:1.2}
+.nbrdc{margin-top:46px!important}
+.nbscrib{position:absolute;right:0;top:-14px;margin:0;font:700 clamp(19px,1.7vw,24px)/1.1 var(--hand);color:#c0602f;rotate:-4deg;display:flex;align-items:flex-start;gap:4px;max-width:52%}
+.nbscrib svg{width:62px;height:34px;flex:none;margin-top:6px;fill:none;stroke:#c0602f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nbhead{font:700 clamp(24px,2.2vw,30px)/1 var(--hand);color:var(--pen);margin:22px 0 6px;text-decoration:underline wavy rgba(36,65,160,.45);text-underline-offset:6px}
+.nbstats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 22px}
+.nbstats li{font-family:var(--hand);font-size:clamp(17px,1.4vw,20px);line-height:1.2;color:#3d4454}
+.nbstats b{display:block;font-weight:700;font-size:clamp(30px,2.8vw,40px);line-height:1.15;color:#1d2433;margin-bottom:2px}
+.nbstats i{font-style:normal;font-size:.6em;color:#c0602f}
+.nbstats .circ{display:inline-block;padding:0 12px;border:2.4px solid #c0602f;border-radius:50% 46% 52% 44%/58% 50% 54% 46%;rotate:-2deg}
+.nbstats .ul{background:linear-gradient(transparent 62%,rgba(242,165,49,.55) 62% 90%,transparent 90%)}
+@media(max-width:900px){.nb{grid-template-columns:minmax(0,1fr)}.nb::before{display:none}.nbl{border-radius:10px 10px 0 0;box-shadow:none}.nbr{border-radius:0 0 10px 10px;box-shadow:inset 0 30px 30px -30px rgba(80,60,30,.35)}}
+@media(max-width:480px){.nbstats{grid-template-columns:minmax(0,1fr)}.nbscrib{position:static;max-width:none;margin:12px 0 0;grid-column:1/-1}}
+/* nav: ventures grouped under one tab */
+.vent{position:relative;flex:none}
+.vbtn{font-family:var(--hand);font-size:22px;padding:6px 10px;border-radius:8px;color:var(--dim);background:none;border:0;cursor:pointer}
+.vbtn:hover,.vent:focus-within .vbtn,.vent.open .vbtn{color:var(--chalk);background:rgba(236,230,216,.08)}
+.vmenu{display:none;position:absolute;top:100%;left:0;min-width:200px;padding:8px;background:#0e2547;border:1px solid rgba(236,230,216,.15);border-radius:12px;box-shadow:0 16px 30px rgba(0,0,0,.4);z-index:30}
+.vmenu a{display:block}
+.vent:hover .vmenu,.vent:focus-within .vmenu,.vent.open .vmenu{display:block}
+@media(min-width:901px){nav .links{overflow:visible}}
+@media(max-width:900px){.vbtn{display:none}.vent,.vmenu{display:contents!important}}
 </style>
 </head>
 <body>
@@ -676,13 +714,13 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 <nav aria-label="Sections"><div class="wrap">
   <b>Krishiv<i>.</i></b>
-  <div class="links"><a href="#life">my life</a><a href="#wts">walk the summit</a><a href="#journey">journey</a><a href="#medimate">medimate</a><a href="#tmt">money thesis</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
+  <div class="links"><a href="#life">my life</a><div class="vent"><button type="button" class="vbtn" aria-expanded="false" aria-haspopup="true">my ventures <span aria-hidden="true">▾</span></button><div class="vmenu"><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#tmt">the money thesis</a></div></div><a href="#journey">journey</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
 </div></nav>
 
 <header class="hero" id="top">
   <svg class="flags" id="flags" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <div class="wrap hgrid">
-    <div class="page">
+  <div class="nb">
+    <div class="nbp nbl">
       <p class="hi">नमस्ते, I'm</p>
       <h1><svg class="sig" viewBox="0 0 600 112" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Krishiv Uniyal"><text x="2" y="90">Krishiv Uniyal</text></svg></h1>
       <p class="tag">A kid from the hills, with dreams a little bigger than the peaks around me.</p>
@@ -690,25 +728,29 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="intro">I'm the founder of Walk The Summit, a student-led initiative bringing technology and 21st-century learning opportunities to children in remote Himalayan communities.</p>
       <p class="intro">Beyond social impact, I'm deeply interested in business, finance and entrepreneurship.</p>
       <p class="where">Class 12 student at Bal Bharati Public School, Delhi. From Mussoorie.</p>
-      <div class="btns"><a class="btn" href="#wts">See my work</a><a class="btn ghost" href="#connect">Say hi</a></div>
+      <div class="btns"><a class="btn" href="#life">See my story</a><a class="btn ghost" href="#connect">Say hi</a></div>
     </div>
-    <figure class="hphoto"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path, New Delhi" width="788" height="1280" fetchpriority="high"><figcaption>Kartavya Path, Republic Day 2026 · 1 of 100 students invited nationwide</figcaption></figure>
+    <div class="nbp nbr">
+      <div class="nbphotos">
+        <figure class="pol tape nbplum" style="--r:-4deg;--a:590/844"><img src="img/plums.jpg" alt="Krishiv at five behind a roadside stall selling plums and aam panna under a big rainbow umbrella" width="590" height="844" fetchpriority="high"><figcaption>Me at 5, selling plums I plucked from my grandparents' plum tree</figcaption></figure>
+        <figure class="pol tape nbrdc" style="--r:3deg;--a:788/1280"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path, New Delhi" width="788" height="1280"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure>
+        <p class="nbscrib s1"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M76 6 C50 4 26 14 12 32 M10 19 L11 33 L25 32"/></svg>building businesses since I was 5</p>
+      </div>
+      <p class="nbhead">so far…</p>
+      <ul class="nbstats">
+        <li><b><span class="circ">2,500+</span></b> students reached through Walk The Summit</li>
+        <li><b><span class="ul">₹16.5L+</span> <i>($17.7K+)</i></b> raised for rural schools through CSR and crowdfunding</li>
+        <li><b><span class="ul">1 of 100</span></b> students invited nationwide by NITI Aayog to the Republic Day Parade 2026</li>
+        <li><b><span class="circ">10+</span></b> newspapers have covered my work</li>
+      </ul>
+    </div>
   </div>
 </header>
-<section class="impact" aria-label="Krishiv in numbers">
-  <div class="tally">
-    <div><strong>2,500+</strong><span>students impacted through Walk The Summit</span></div>
-    <div><strong><b>₹16.5L+</b> <span class="usd">($17.7K+)</span></strong><span>raised for rural schools through CSR and crowdfunding</span></div>
-    <div><strong>1 of 100</strong><span>students invited nationwide by NITI Aayog to the Republic Day Parade 2026</span></div>
-    <div><strong>10+</strong><span>newspapers have covered my work</span></div>
-  </div>
-</section>
 <section class="band life" id="life">
   <div class="wrap">
     <div class="lintro">
       <div><div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div><p class="lede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p></div>
       <div><p class="lede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p><p class="lede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now. Drag each photo to compare.</p></div>
-      <figure class="pol tape lplum" style="--r:2deg;--a:590/844"><img loading="lazy" src="img/plums.jpg" alt="Krishiv at five behind a roadside stall selling plums and aam panna under a big rainbow umbrella" width="590" height="844"><figcaption>Me at 5, selling plums I plucked from my grandparents' plum tree</figcaption></figure>
     </div>
     <div class="storyin lchaps" id="then">
     <article class="chap">
@@ -1128,5 +1170,6 @@ measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener
 </script>
 <script src="js/journey.js"></script>
 <script src="js/doodles.js"></script>
+<script>document.querySelectorAll('.vent').forEach(v=>{const b=v.querySelector('.vbtn');b.addEventListener('click',()=>{const o=v.classList.toggle('open');b.setAttribute('aria-expanded',o)});v.querySelectorAll('.vmenu a').forEach(a=>a.addEventListener('click',()=>{v.classList.remove('open');b.setAttribute('aria-expanded',false);b.blur()}))});</script>
 </body>
 </html>
