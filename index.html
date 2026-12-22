@@ -737,6 +737,16 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .nbv a{font-size:clamp(25px,2.2vw,30px)!important;line-height:38px!important}
 .nbv span{font-size:clamp(19px,1.6vw,22px)!important}
 .nbv li::before{font-size:24px}
+
+/* my ventures: three pencil sketches, each a link */
+.nbv{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:4px 0 28px!important}
+.nbv li{display:block!important;line-height:1.1!important;text-align:center}
+.nbv li::before{content:none!important}
+.nbv a{display:block;text-decoration:none!important;color:var(--pen)!important}
+.nbv img{display:block;width:100%;height:clamp(80px,8vw,112px);object-fit:contain;mix-blend-mode:multiply;transition:transform .25s}
+.nbv a:hover img{transform:rotate(-3deg) scale(1.06)}
+.nbv b{display:block;font:700 clamp(21px,1.9vw,26px)/1.1 var(--hand);margin-top:4px;text-decoration:underline wavy rgba(36,65,160,.4);text-underline-offset:5px}
+.nbv span{display:block;margin-top:2px}
 </style>
 </head>
 <body>
@@ -769,7 +779,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="intro">I love building ventures that look outward, towards the community.</p>
       <p class="where">Grade 12 student, studying Commerce with Maths and AI.</p>
       <p class="nbvh">my ventures, so far:</p>
-      <ul class="nbv"><li><a href="#wts">Walk The Summit</a><span>founder · since May 2024</span></li><li><a href="#medimate">MediMate</a><span>founder · since May 2023</span></li><li><a href="#tmt">The Money Thesis</a><span>co-founder · Jan to Mar 2026</span></li></ul>
+      <ul class="nbv"><li><a href="#wts"><img src="img/nk-wts.webp" alt="" width="520" height="510" loading="lazy"><b>Walk The Summit</b></a><span>founder</span></li><li><a href="#medimate"><img src="img/nk-mm.webp" alt="" width="371" height="520" loading="lazy"><b>MediMate</b></a><span>founder</span></li><li><a href="#tmt"><img src="img/nk-work.webp" alt="" width="520" height="372" loading="lazy"><b>The Money Thesis</b></a><span>co-founder</span></li></ul>
       <div class="btns"><a class="btn" href="#journey">See my journey</a><a class="btn ghost" href="#connect">Say hi</a></div>
     </div>
     <div class="nbp nbr">
