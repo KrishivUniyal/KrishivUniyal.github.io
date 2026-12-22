@@ -764,52 +764,11 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .nbclimb{margin:auto 0 0;padding-top:18px;align-self:flex-end;font:700 clamp(24px,2.2vw,30px)/1 var(--hand);color:#c0602f;display:flex;align-items:flex-end;gap:8px;rotate:-3deg}
 .nbclimb svg{width:70px;height:40px;fill:none;stroke:#2b2f38;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* 23 Dec: ventures moved to right page; stats spread down; same rhythm on every screen */
-.nbl{display:flex;flex-direction:column}
-.nbl .btns{margin-top:auto!important;padding-top:38px}
-.nbr .nbvh2{margin-top:30px!important}
-.nbr .nbv{margin:10px 0 4px!important}
-.nbstats{row-gap:clamp(26px,3vw,44px)!important;margin-top:8px!important}
-.nbstats li{display:flex;flex-direction:column;align-items:flex-start}
-.nbclimb{padding-top:30px}
-@media(max-width:900px){.nbl .btns{margin-top:30px!important;padding-top:0}}
-
 /* year labels: only the year of the photo you're looking at */
 .cmp .cl{transition:opacity .25s,scale .25s}
 .cmp .cnl{opacity:0;scale:.85}
 .cmp.isnew .cnl{opacity:1;scale:1}
 .cmp.isnew .ctl{opacity:0;scale:.85}
-
-/* 23 Dec b: plums photo fills the left page; Republic Day photo + ventures share the right page top */
-.nbplumw{display:grid;grid-template-columns:minmax(0,56%) minmax(0,1fr);gap:18px;align-items:center;margin:26px 0 0}
-.nbplumw .pol{margin:0;max-width:none;width:100%}
-.nbplumw .pol img,.nbtop .pol img{object-fit:contain}
-.nbplumw .pol figcaption,.nbtop .pol figcaption{font-size:clamp(16px,1.4vw,19px);line-height:1.2}
-.nbscrib2{position:static!important;max-width:none!important;flex-direction:column-reverse;align-items:flex-start!important;rotate:-6deg!important;font-size:clamp(22px,2vw,28px)!important}
-.nbscrib2 svg{width:80px!important;height:44px!important}
-.nbtop{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start;padding-top:10px}
-.nbtop .pol{margin:0;max-width:none;width:100%}
-.nbvent .nbvh2{margin-top:4px!important}
-.nbvent .nbv{grid-template-columns:1fr!important;gap:10px!important;margin:8px 0 0!important}
-.nbvent .nbv li{display:grid!important;grid-template-columns:clamp(70px,6.5vw,96px) 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left}
-.nbvent .nbv a{display:contents!important}
-.nbvent .nbv img{grid-row:1/3;width:100%;height:clamp(64px,6vw,88px)!important}
-.nbvent .nbv b{align-self:end}
-.nbvent .nbv span{grid-column:2;align-self:start}
-@media(max-width:480px){.nbplumw{grid-template-columns:minmax(0,62%) 1fr}.nbtop{grid-template-columns:1fr}.nbtop .pol{width:80%;margin:0 auto}}
-
-.nbvent .nbv b{font-size:clamp(20px,1.8vw,25px)!important;text-align:left}
-.nbvent .nbv span{font-size:clamp(17px,1.4vw,20px)}
-.nbr .nbstats{flex:1;align-content:space-evenly}
-
-.nbr .nbstats{grid-template-columns:1fr!important;grid-auto-rows:auto!important;row-gap:clamp(14px,1.6vw,22px)!important}
-.nbr .nbstats li{display:grid!important;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:18px;align-items:center}
-.nbr .nbstats li b{justify-self:start}
-.nbvent .nbv li{grid-template-columns:clamp(84px,7.5vw,112px) 1fr!important}
-.nbvent .nbv img{height:clamp(74px,7vw,100px)!important}
-@media(max-width:480px){.nbr .nbstats li{grid-template-columns:1fr}}
-
-.nbvent .nbvh2{white-space:nowrap;font-size:clamp(22px,2vw,30px)!important}
 </style>
 </head>
 <body>
@@ -841,11 +800,16 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="intro">I grew up observing what resources I had around me, what I lacked, and how I could bring a change with what I had.</p>
       <p class="intro">I love building ventures that look outward, towards the community.</p>
       <p class="where">Grade 12 student, studying Commerce with Maths and AI.</p>
-      <div class="nbplumw"><figure class="pol tape nbplum" style="--r:-4deg;--a:590/844"><img src="img/plums.jpg" alt="Krishiv at five behind a roadside stall selling plums and aam panna under a big rainbow umbrella" width="590" height="844" fetchpriority="high"><figcaption>Me at 5, selling plums I plucked from my grandparents' plum tree</figcaption></figure><p class="nbscrib s1 nbscrib2"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M76 6 C50 4 26 14 12 32 M10 19 L11 33 L25 32"/></svg>building businesses since I was 5</p></div>
+      <p class="nbvh">my ventures, so far:</p>
+      <ul class="nbv"><li><a href="#wts"><img src="img/nk-wts.webp" alt="" width="520" height="510" loading="lazy"><b>Walk The Summit</b></a><span>founder</span></li><li><a href="#medimate"><img src="img/nk-mm.webp" alt="" width="371" height="520" loading="lazy"><b>MediMate</b></a><span>founder</span></li><li><a href="#tmt"><img src="img/nk-work.webp" alt="" width="520" height="372" loading="lazy"><b>The Money Thesis</b></a><span>co-founder</span></li></ul>
       <div class="btns"><a class="btn" href="#journey">See my journey</a><a class="btn ghost" href="#connect">Say hi</a></div>
     </div>
     <div class="nbp nbr">
-      <div class="nbtop"><figure class="pol tape nbrdc" style="--r:3deg;--a:788/1280"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path, New Delhi" width="788" height="1280"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure><div class="nbvent"><p class="nbhead nbvh2">my ventures, so far:</p><ul class="nbv"><li><a href="#wts"><img src="img/nk-wts.webp" alt="" width="520" height="510" loading="lazy"><b>Walk The Summit</b></a><span>founder</span></li><li><a href="#medimate"><img src="img/nk-mm.webp" alt="" width="371" height="520" loading="lazy"><b>MediMate</b></a><span>founder</span></li><li><a href="#tmt"><img src="img/nk-work.webp" alt="" width="520" height="372" loading="lazy"><b>The Money Thesis</b></a><span>co-founder</span></li></ul></div></div>
+      <div class="nbphotos">
+        <figure class="pol tape nbplum" style="--r:-4deg;--a:590/844"><img src="img/plums.jpg" alt="Krishiv at five behind a roadside stall selling plums and aam panna under a big rainbow umbrella" width="590" height="844" fetchpriority="high"><figcaption>Me at 5, selling plums I plucked from my grandparents' plum tree</figcaption></figure>
+        <figure class="pol tape nbrdc" style="--r:3deg;--a:788/1280"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path, New Delhi" width="788" height="1280"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure>
+        <p class="nbscrib s1"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M76 6 C50 4 26 14 12 32 M10 19 L11 33 L25 32"/></svg>building businesses since I was 5</p>
+      </div>
       <p class="nbhead">so far…</p>
       <ul class="nbstats">
         <li><b><span class="circ"><span class="cnt" data-to="2500" data-fmt="int">2,500</span>+<svg class="ring" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M108 8 C160 6 196 22 194 42 C192 66 140 76 96 74 C44 72 6 62 6 40 C6 18 52 6 118 10"/></svg></span></b> students reached through Walk The Summit</li>
