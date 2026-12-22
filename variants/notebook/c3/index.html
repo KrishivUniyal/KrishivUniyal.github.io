@@ -814,6 +814,13 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .nbstats li{color:#2a2416!important}
 
 .varbadge{position:fixed;left:12px;top:70px;z-index:9999;background:#f2a531;color:#0b2140;font:700 14px/1 system-ui;padding:8px 12px;border-radius:999px}
+
+/* ventures: names only, no sketches */
+.nbl .nbv img{display:none!important}
+.nbl .nbv{grid-template-columns:1fr!important;gap:2px!important}
+.nbl .nbv li{display:flex!important;align-items:baseline;gap:10px;line-height:38px!important}
+.nbl .nbv li::before{content:"→"!important;font-family:var(--hand);color:var(--pen);font-weight:700;font-size:24px}
+.nbl .nbv span::before{content:none!important}
 </style>
 </head>
 <body><div class="varbadge">Option C3: marigold sticky notes</div>
@@ -845,7 +852,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <p class="intro">I grew up observing what resources I had around me, what I lacked, and how I could bring a change with what I had.</p>
       <p class="intro">I love building ventures that look outward, towards the community.</p>
       <p class="where">Grade 12 student, studying Commerce with Maths and AI.</p>
-      <p class="nbvh">my ventures, so far:</p>
+      <p class="nbvh">ventures:</p>
       <ul class="nbv"><li><a href="#wts"><img src="img/nk-wts.webp" alt="" width="520" height="510" loading="lazy"><b>Walk The Summit</b></a><span>founder</span></li><li><a href="#medimate"><img src="img/nk-mm.webp" alt="" width="371" height="520" loading="lazy"><b>MediMate</b></a><span>founder</span></li><li><a href="#tmt"><img src="img/nk-work.webp" alt="" width="520" height="372" loading="lazy"><b>The Money Thesis</b></a><span>co-founder</span></li></ul>
       <div class="btns"><a class="btn" href="#journey">See my journey</a><a class="btn ghost" href="#connect">Say hi</a></div>
     </div>
