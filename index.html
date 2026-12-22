@@ -747,6 +747,22 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .nbv a:hover img{transform:rotate(-3deg) scale(1.06)}
 .nbv b{display:block;font:700 clamp(21px,1.9vw,26px)/1.1 var(--hand);margin-top:4px;text-decoration:underline wavy rgba(36,65,160,.4);text-underline-offset:5px}
 .nbv span{display:block;margin-top:2px}
+
+/* notebook polish: handwriting sits on the rules, names don't wrap, right page filled to the bottom */
+.nbl{padding-top:38px!important;background-position:0 0,0 0,0 0!important}
+.nbl .hi{margin:0!important;height:38px}
+.nbl h1{height:76px;display:flex;align-items:flex-end}
+.nbl .sig{height:76px!important}
+.nbl .tag{margin:0 0 38px!important}
+.nbl .intro{margin:0 0 38px!important}
+.nbl .where{margin:0 0 0!important}
+.nbvh{margin:0!important}
+.nbv{margin:6px 0 30px!important}
+.nbv b{white-space:nowrap;font-size:clamp(18px,1.6vw,23px)!important}
+.nbr{display:flex;flex-direction:column}
+.nbstats{grid-auto-rows:1fr}
+.nbclimb{margin:auto 0 0;padding-top:18px;align-self:flex-end;font:700 clamp(24px,2.2vw,30px)/1 var(--hand);color:#c0602f;display:flex;align-items:flex-end;gap:8px;rotate:-3deg}
+.nbclimb svg{width:70px;height:40px;fill:none;stroke:#2b2f38;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -795,6 +811,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
         <li><b><span class="ul">1 of <span class="cnt" data-to="100" data-fmt="int">100</span></span></b> students invited nationwide by NITI Aayog to the Republic Day Parade 2026</li>
         <li><b><span class="circ"><span class="cnt" data-to="10" data-fmt="int">10</span>+<svg class="ring" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M108 8 C160 6 196 22 194 42 C192 66 140 76 96 74 C44 72 6 62 6 40 C6 18 52 6 118 10"/></svg></span></b> newspapers have covered my work</li>
       </ul>
+      <p class="nbclimb">…and still climbing <svg viewBox="0 0 90 50" aria-hidden="true"><path d="M4 46 L30 14 L42 28 L52 18 L86 46 M30 14 V2 L42 6 L30 10"/></svg></p>
     </div>
   </div>
 </header>
