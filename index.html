@@ -769,6 +769,17 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .cmp .cnl{opacity:0;scale:.85}
 .cmp.isnew .cnl{opacity:1;scale:1}
 .cmp.isnew .ctl{opacity:0;scale:.85}
+.lhint{font-style:italic;opacity:.85}
+
+/* ventures: sketch in front of each name */
+.nbl .nbv{grid-template-columns:1fr!important;gap:6px!important;margin:6px 0 8px!important}
+.nbl .nbv li{display:grid!important;grid-template-columns:clamp(70px,6vw,88px) auto 1fr;align-items:center;column-gap:14px;text-align:left!important;line-height:1.1!important}
+.nbl .nbv a{display:contents!important}
+.nbl .nbv img{grid-column:1;width:100%;height:clamp(58px,5vw,72px)!important;object-fit:contain}
+.nbl .nbv b{grid-column:2;white-space:nowrap}
+.nbl .nbv span{grid-column:3;align-self:center}
+.nbl .nbv span::before{content:"· ";color:#999}
+.nbl .nbv b{font-size:clamp(22px,2vw,28px)!important}.nbl .nbv span{white-space:nowrap;font-size:clamp(17px,1.4vw,20px)}.nbl .nbv+.btns{margin-top:14px}
 </style>
 </head>
 <body>
@@ -824,8 +835,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 <section class="band life" id="life">
   <div class="wrap">
     <div class="lintro">
-      <div><div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div><p class="lede">It started small. At my primary school in the hills I used to split my pencils with a friend whose family couldn't afford one. At fourteen I started Walk The Summit with a PowerPoint, a spreadsheet and a lot more optimism than experience.</p></div>
-      <div><p class="lede">In Mussoorie I saw schools with talented kids and almost nothing to learn with. In Delhi I saw smart classrooms, mentors and competitions everywhere. Walk The Summit, MediMate and most of what I do since come from wanting to close gaps like that one.</p><p class="lede">I went to primary school in Kempty, a village near Mussoorie. In 2024 I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first schools we partnered with was my own. These are the same places, then and now. Drag each photo to compare.</p></div>
+      <div><div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div><p class="lede">It started small. At my primary school in Kempty, a village near Mussoorie, I used to split my pencils with a friend whose family couldn't afford one. We had about sixty students and three computers, and usually one of them worked.</p><p class="lede">In Grade 5, I moved to Delhi, where a single lab had as many computers as my old school had students. There were smart classrooms, mentors and competitions everywhere. The kids in the hills were just as talented. They just had almost nothing to learn with.</p></div>
+      <div><p class="lede">Most of what I do comes from wanting to close that gap. At fourteen, I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first was my own. We now work with partners across Uttarakhand and Himachal Pradesh, but I've still gone back to my roots every single year.</p><p class="lede lhint">Same places, then and now. Drag each photo to compare.</p></div>
     </div>
     <div class="storyin lchaps" id="then">
     <article class="chap">
@@ -843,7 +854,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate" loading="lazy" style="object-position:50% 45%">
         <div class="ct"><img src="img/tn-then-school.jpg" alt="Krishiv as a small boy with his classmates and teacher outside The Himalayan International School" loading="lazy" style="object-position:50% 50%"></div>
-        <span class="cl ctl">2012</span><span class="cl cnl">2026</span>
+        <span class="cl ctl">2012</span><span class="cl cnl">2024</span>
         <span class="ch" aria-hidden="true"><i></i></span>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare then and now">
       </div></div>
