@@ -628,9 +628,8 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .life .lchaps .cmp{width:100%;aspect-ratio:4/5;border-width:4px;border-radius:12px}
 .life .lchaps .ccap{display:block;margin:8px 2px 0;font-size:13px;line-height:1.4}
 .life .lchaps .ccap span{display:block;text-align:left!important}
-.life .lchaps .cblank{width:100%;margin:0;padding:6px 6px 0}
-.life .lchaps .cslot{aspect-ratio:4/5}
-.life .lchaps .cblank figcaption{display:none}
+.life .lchaps .cphoto{width:100%;max-width:none;margin:0;padding:6px}
+.life .lchaps .cphoto img{display:block;height:auto;object-fit:cover}
 .life .lchaps .cnum{display:block;font-size:clamp(34px,3vw,46px);line-height:.9;margin:0 0 4px;color:rgba(242,165,49,.55)}
 .life .lchaps .ctext h3{font-size:clamp(20px,1.8vw,26px);line-height:1.2;margin:0 0 10px}
 .life .lchaps .ctext p:not(.cyear){font-size:clamp(15px,1.15vw,17px);line-height:1.55;margin:0;max-width:none}
@@ -933,7 +932,7 @@ html{scroll-padding-top:58px}
 .life .lintro{grid-template-columns:.62fr .95fr .95fr 1.15fr}
 .lintro .lede:not(.lhint){font-size:max(13px,calc(18.5 * var(--u)))!important;line-height:1.45}
 .lintro .lhint{font-size:max(13px,calc(17 * var(--u)))!important;line-height:1.35}
-.life .lchaps{margin-top:calc(12 * var(--u));gap:calc(14 * var(--u))}.life .lchaps .chap{grid-template-columns:calc(196 * var(--u)) minmax(0,1fr);padding:calc(9 * var(--u))}
+.life .lchaps{margin-top:calc(12 * var(--u));gap:calc(14 * var(--u))}.life .lchaps .chap{grid-template-columns:calc(196 * var(--u)) minmax(0,1fr);padding:calc(9 * var(--u))}.life .lchaps .chapwide{grid-template-columns:calc(290 * var(--u)) minmax(0,1fr)}
 .life .lchaps .ctext h3{font-size:calc(24 * var(--u))}
 .wts .two .lede{font-size:max(13px,calc(18.5 * var(--u)))!important}
 .places{margin-top:calc(10 * var(--u))}.busstory,.chap.labchap{margin-top:calc(16 * var(--u))}
@@ -1058,9 +1057,9 @@ html{scroll-padding-top:58px}
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare then and now">
       </div></div>
     </article>
-    <article class="chap">
+    <article class="chap chapwide">
       <div class="ctext"><span class="cnum">05</span><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie and school moved to a screen. Many kids I grew up with had no way to join a class at all.</p></div>
-      <div class="cmedia"><figure class="pol tape cfig cblank" style="--r:-1.5deg"><div class="cslot" aria-hidden="true"></div><figcaption>&nbsp;</figcaption></figure></div>
+      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.5deg;--a:5/4;--p:70% 50%"><img loading="lazy" src="img/lockdown.jpg" alt="Krishiv as a boy in headphones at a desktop computer, attending online school during the COVID lockdown" width="1600" height="777"></figure></div>
     </article>
     <div class="lnotes"><div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div><div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div><div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div></div>
     </div>
