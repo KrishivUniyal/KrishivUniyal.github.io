@@ -62,7 +62,6 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 
 /* hero: pre-dawn over the hills and the city */
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0a1a33 0%,#0b2140 35%,#055b4e 100%);padding:0 max(5vw,16px)}
-.nbtwig{display:none}
 .flags{display:block;width:100%;height:52px;position:relative;z-index:3}
 .sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate,drop .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--s,0s),var(--d,0s)}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
@@ -830,6 +829,27 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .nbstats li b{color:#0b1730!important}.nbstats li i{color:#a8330f!important}
 .nbr .nbstats b{font-size:clamp(50px,4.7vw,66px)!important}
 @media(min-width:901px) and (max-width:1150px){.nbr .nbstats b{font-size:42px!important}}
+/* walk the summit: page one (story + pin board), page two (bus + lab) */
+.wone{display:grid;gap:clamp(24px,4vw,40px)}
+.wtxt h3{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--marigold);margin:18px 0 6px}
+.wnums{display:flex;flex-wrap:wrap;gap:6px 34px;margin:14px 0 0;font-size:18px;color:var(--dim)}
+.wnums b{font:800 clamp(34px,4vw,46px)/1 var(--display);color:var(--chalk);margin-right:4px}
+.wpart{list-style:none;margin:0;padding:0}
+.wpart li{padding:7px 0 7px 14px;border-left:4px solid var(--marigold);margin:0 0 8px;color:var(--dim);font-size:16px;line-height:1.35}
+.wpart b{display:block;font:700 23px/1.1 var(--hand);color:var(--chalk)}
+.wone .board{margin-top:0}.brk{display:none}
+.csr{margin-top:clamp(56px,8vw,90px)}
+.csr .sh mark{background:none;color:#fff;font-weight:700}
+.csrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,28px);margin-top:20px}
+.csrgrid figure{margin:0}
+.csrbus,.csrlab{grid-column:1/-1}
+.csrbus>img,.vidbtn{display:block;width:100%;height:auto;border:6px solid #fff;border-radius:16px;box-shadow:0 24px 50px rgba(3,8,20,.55)}
+.vidbtn{padding:0;background:#111;overflow:hidden;cursor:pointer}
+.vidbtn video{display:block;width:100%;height:100%;object-fit:cover}
+.csrlab .cmp{width:100%}
+.csrgrid h3{font:700 clamp(21px,2vw,26px)/1.2 var(--display);color:var(--chalk);margin:12px 0 2px}
+.csrgrid p{margin:0;color:#d3d9e2}
+@media(max-width:600px){.csrvid{grid-column:1/-1;max-width:320px;justify-self:center}}
 /* one-screen pages on desktop: --u is 1px on a 1898x917 window and scales with the window, so each page fills the width and fits the height */
 @media(min-width:1001px) and (min-aspect-ratio:3/2){
 :root{--u:min(calc(100vw / 1898),calc((100svh - 89px) / 828));--S:calc(100svh - 89px)}
@@ -884,17 +904,6 @@ html{scroll-padding-top:58px}
 .lnotes .note{padding:calc(9 * var(--u)) calc(14 * var(--u));font-size:max(13.5px,calc(16.5 * var(--u)));line-height:1.38}.lnotes .note b{font-size:max(17.5px,calc(24 * var(--u)))}
 .cl{font-size:max(16px,calc(20 * var(--u)))}
 /* walk the summit */
-.wts>.wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:calc(30 * var(--u))}
-.wts .sh{grid-column:1/5;margin:0 0 calc(12 * var(--u))}.wts .wtslede{grid-column:5/13;align-self:center;max-width:none!important;font-size:max(13px,calc(22 * var(--u)))!important}
-.wts .two{grid-column:1/13;display:block}
-.wts .two>div{display:grid;grid-template-columns:1fr 1fr;gap:0 calc(40 * var(--u))}.wts .two .proofs{grid-column:1/3;margin:calc(2 * var(--u)) 0 0}
-.places{grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(14 * var(--u));margin-top:calc(14 * var(--u))}
-.places li{padding:calc(10 * var(--u)) calc(14 * var(--u));font-size:max(13.5px,calc(16.5 * var(--u)));line-height:1.38}.places b{font-size:max(17.5px,calc(23 * var(--u)))}
-.busstory{grid-column:1/9;margin:calc(24 * var(--u)) 0 0;grid-template-columns:calc(270 * var(--u)) calc(226 * var(--u)) minmax(0,1fr);gap:calc(26 * var(--u))}
-.busstory .pol{padding:calc(9 * var(--u)) calc(9 * var(--u)) calc(7 * var(--u))}.busstory .pol figcaption,.awph figcaption,.rdc figcaption,.press figcaption{font-size:max(15px,calc(20 * var(--u)))!important;padding:calc(6 * var(--u)) calc(2 * var(--u)) calc(2 * var(--u))}
-.busstory h3{font-size:calc(31 * var(--u));margin:0 0 calc(8 * var(--u));line-height:1.15}.busstory p{font-size:max(13px,calc(18 * var(--u)));line-height:1.45;margin:0 0 calc(8 * var(--u))}
-.chap.labchap{grid-column:9/13;max-width:none;width:100%;margin:calc(24 * var(--u)) 0 0;padding:calc(14 * var(--u));gap:calc(20 * var(--u));grid-template-columns:minmax(0,1fr) calc(238 * var(--u))}
-.labchap .cmp{width:100%}.labchap .ctext h3{font-size:calc(27 * var(--u));line-height:1.15;margin:0 0 calc(8 * var(--u))}.labchap .ctext p{font-size:max(13px,calc(18 * var(--u)));line-height:1.45}
 .board{grid-column:1/13;margin:calc(34 * var(--u)) 0 0;padding:calc(18 * var(--u)) calc(24 * var(--u)) calc(20 * var(--u))}
 .board h3{font-size:calc(34 * var(--u));margin:0 0 calc(16 * var(--u))}
 .board .grid4{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:calc(22 * var(--u)) calc(20 * var(--u));align-items:flex-start}
@@ -936,8 +945,6 @@ html{scroll-padding-top:58px}
 .lintro .lhint{font-size:max(13px,calc(17 * var(--u)))!important;line-height:1.35}
 .life .lchaps{margin-top:calc(12 * var(--u));gap:calc(14 * var(--u))}.life .lchaps .chap{grid-template-columns:calc(196 * var(--u)) minmax(0,1fr);padding:calc(9 * var(--u))}.life .lchaps .chapwide{grid-template-columns:calc(290 * var(--u)) minmax(0,1fr)}
 .life .lchaps .ctext h3{font-size:calc(24 * var(--u))}
-.wts .two .lede{font-size:max(13px,calc(18.5 * var(--u)))!important}
-.places{margin-top:calc(10 * var(--u))}.busstory,.chap.labchap{margin-top:calc(16 * var(--u))}
 .mm .phones{height:calc(690 * var(--u));max-height:none;width:min(100%,calc(720 * var(--u)));justify-self:center}
 .hon>.wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:calc(34 * var(--u))}
 .hon>.wrap>*{grid-column:1/13}
@@ -954,7 +961,6 @@ html{scroll-padding-top:58px}
 .press .sh h2{font-size:calc(48 * var(--u))!important}#chips{gap:calc(9 * var(--u))}#chips button{font-size:max(12.5px,calc(15.5 * var(--u)))}
 .scpcr .kick{font-size:max(17.5px,calc(26 * var(--u)));line-height:1.1}
 .cmp .ch i{scale:.85}
-.places li{font-size:max(12.5px,calc(16.5 * var(--u)))}
 .school .edu{font-size:max(13px,calc(18 * var(--u)))}
 .night h2{font-size:calc(54 * var(--u))}
 .contact a{padding-left:calc(16 * var(--u));padding-right:calc(12 * var(--u))}.contact b{font-size:max(12.5px,calc(17 * var(--u)))}.contact small{font-size:max(11.5px,calc(14 * var(--u)))}
@@ -970,7 +976,6 @@ html{scroll-padding-top:58px}
 .nbr .nbstats li:last-child{height:auto;align-self:start}
 .nbr .nbclimb{left:auto;right:calc(40 * var(--u));bottom:calc(26 * var(--u));width:auto;flex-direction:row;align-items:flex-end;gap:calc(10 * var(--u));font-size:max(17.5px,calc(31 * var(--u)))!important}
 .nbr .nbclimb svg{width:calc(104 * var(--u));height:calc(58 * var(--u))}
-.nbr .nbtwig{display:block;position:absolute;left:calc(4 * var(--u));bottom:calc(36 * var(--u));width:calc(140 * var(--u));height:calc(230 * var(--u))}
 .life .lintro{grid-template-columns:auto 1fr 1fr 1fr;gap:0 calc(40 * var(--u));align-items:start}
 .lintro .sh p{white-space:nowrap}
 .lintro .lede:not(.lhint){grid-row:1/3;font-size:max(13px,calc(21 * var(--u)))!important;line-height:1.42}
@@ -988,6 +993,29 @@ html{scroll-padding-top:58px}
 .life{padding-top:calc(34 * var(--u))!important}
 .life .lchaps .ctext h3{font-size:max(14.5px,calc(22 * var(--u)));white-space:nowrap}
 .life .lchaps .cmp,.life .lchaps .cphoto{height:calc(510 * var(--u))}
+.wts{padding-top:calc(66 * var(--u))!important;padding-bottom:calc(30 * var(--u))!important}
+.wone{grid-template-columns:minmax(0,33fr) minmax(0,67fr);gap:calc(40 * var(--u));min-height:calc(100svh - 89px calc(-1 * 90 * var(--u)));align-items:stretch}
+.wtxt{display:flex;flex-direction:column;justify-content:space-between}
+.wtxt .sh{margin:0}.wtxt .sh h2{white-space:nowrap;font-size:calc(62 * var(--u))}.wtxt .lede{font-size:max(13px,calc(22 * var(--u)))!important;line-height:1.45;margin:0!important}
+.wnums{margin:0;font-size:max(13px,calc(23 * var(--u)));gap:0 calc(36 * var(--u))}.wnums b{font-size:calc(52 * var(--u))}
+.wtxt h3{font-size:max(17.5px,calc(32 * var(--u)));margin:0}
+.wpart li{font-size:max(13px,calc(19 * var(--u)));padding:calc(3 * var(--u)) 0 calc(3 * var(--u)) calc(14 * var(--u));margin:0 0 calc(10 * var(--u));line-height:1.3}.wpart li:last-child{margin:0}.wpart b{font-size:max(17.5px,calc(26 * var(--u)))}
+.wtxt .proofs{margin:0}
+.wone .board{grid-column:auto;margin:0;padding:calc(14 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u));border-width:calc(10 * var(--u));display:flex;flex-direction:column;justify-content:space-between}
+.wone .board h3{margin:0 0 calc(10 * var(--u))}
+.wone .board .grid4{gap:calc(16 * var(--u)) calc(16 * var(--u));justify-content:center}
+.wone .board .grid4 .pol{flex:var(--n) 1 calc(var(--n) * calc(150 * var(--u)));padding:calc(8 * var(--u)) calc(8 * var(--u)) calc(4 * var(--u))}
+.wone .board .grid4 .pol img{width:100%;height:auto;aspect-ratio:var(--a)}
+.wone .board .brk{display:block;flex:0 0 100%;height:0;margin:calc(-1 * 8 * var(--u)) 0}
+.wone .board .grid4 .extra{flex:0 1 calc(var(--n) * calc(205 * var(--u)))}
+.wone .board>p{margin:calc(8 * var(--u)) 0 0!important}
+.csr{margin:0;padding-top:calc(64 * var(--u))}
+.csr .sh{display:flex;align-items:baseline;gap:calc(28 * var(--u));margin:0}.csr .sh h2{white-space:nowrap}
+.csrgrid{grid-template-columns:745fr 745fr 292fr;gap:calc(22 * var(--u));margin-top:calc(14 * var(--u))}
+.csrbus,.csrlab{grid-column:auto}
+.csrbus>img,.csrlab .cmp,.vidbtn{height:calc(590 * var(--u));aspect-ratio:auto;object-fit:cover;border-width:5px}
+.csrgrid h3{font-size:max(17.5px,calc(29 * var(--u)));margin:calc(12 * var(--u)) 0 calc(2 * var(--u))}.csrgrid p{font-size:max(13px,calc(20 * var(--u)))}
+.nbr .nbphotos .nbrdc{right:calc(62 * var(--u))}
 }
 </style>
 </head>
@@ -1029,7 +1057,6 @@ html{scroll-padding-top:58px}
         <figure class="pol tape nbplum" style="--r:-4deg;--a:590/844"><img src="img/plums.jpg" alt="Krishiv at five behind a roadside stall selling plums and aam panna under a big rainbow umbrella" width="590" height="844" fetchpriority="high"><figcaption>Me at 5, selling plums I plucked from my grandparents' plum tree</figcaption></figure>
         <figure class="pol tape nbrdc" style="--r:3deg;--a:788/1280"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path, New Delhi" width="788" height="1280"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure>
         <p class="nbscrib s1"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M76 6 C50 4 26 14 12 32 M10 19 L11 33 L25 32"/></svg>building businesses since I was 5</p>
-        <svg class="nbtwig" viewBox="0 0 140 230" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14C40 26 74 50 96 92c12 24 18 48 20 74M58 42c16-2 32-12 40-26M88 78c-20 4-36 16-46 34" stroke="#5a4326" stroke-width="3.2"/><path d="M98 16c14-12 28-12 36-6-6 12-20 18-34 10M70 40c10 12 26 16 40 10-6-12-22-20-40-10M116 118c8-14 18-18 24-16 0 12-8 24-22 28" fill="#bfe8d3" stroke="#2f6b46" stroke-width="2"/><path d="M42 112v14M116 166v12M66 92v26" stroke="#5a4326" stroke-width="2.2"/><circle cx="40" cy="144" r="19" fill="#8d3f66" stroke="#4c1d38" stroke-width="2.2"/><circle cx="72" cy="136" r="19" fill="#a94f6f" stroke="#4c1d38" stroke-width="2.2"/><circle cx="112" cy="198" r="21" fill="#8d3f66" stroke="#4c1d38" stroke-width="2.2"/><path d="M30 138c2-5 5-7 9-8M62 130c2-5 5-7 9-8M101 192c2-6 6-9 11-10" stroke="#ffd9e2" stroke-width="2.6"/></svg>
       </div>
       <p class="nbhead">so far…</p>
       <ul class="nbstats">
@@ -1099,49 +1126,41 @@ html{scroll-padding-top:58px}
 <section class="band wts" id="wts">
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <div class="wrap">
-    <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
-    <p class="lede wtslede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas: 2,500+ students and 75+ classrooms so far.</p>
-
-    <div class="two">
-      <div>
-        <p class="lede">Walk The Summit is the student-led organisation I started to close part of the gap between city and mountain schools. We raise money through crowdfunding and CSR partnerships to equip schools with computer labs, interactive panels and Wi-Fi.</p>
-        <p class="lede">Then we use those rooms for online and hybrid sessions in spoken English, communication, leadership, digital literacy and employability, taught by young volunteers and guest mentors from India and abroad. Our volunteers are students too, so the kids meet mentors close to their own age.</p>
+    <div class="wone">
+      <div class="wtxt">
+        <div class="sh"><h2>Walk The Summit</h2><p>founded May 2024, still climbing</p></div>
+        <p class="lede">The student-led organisation I founded and run. We bring computer labs, books and live online classes with mentors to schools in the Himalayas.</p>
+        <p class="wnums"><span><b>2,500+</b> students</span><span><b>75+</b> classrooms</span></p>
+        <h3>Who we work with</h3>
+        <ul class="wpart">
+          <li><b>Village schools near Mussoorie</b>computer labs and transport</li>
+          <li><b>Aasraa Trust, Dehradun</b>workshops for children in shelter homes</li>
+          <li><b>Dor Foundation</b>English for first-generation college students</li>
+          <li><b>Ramnagar, Uttarakhand</b>workshops for grades 6 to 12</li>
+          <li><b>Dharamshala, Himachal Pradesh</b>classes with Gaddi tribal children</li>
+        </ul>
         <p class="proofs"><a class="hlink" href="https://walkthesummit.org/">Visit walkthesummit.org</a><a class="hlink" href="https://www.instagram.com/walkthesummit/">See @walkthesummit</a><button type="button" class="proof" data-full="img/np-bhaskar24.jpg" data-cap="Dainik Bhaskar, 2024">In Dainik Bhaskar</button></p>
       </div>
-      <ul class="places">
-        <li><b>Village schools near Mussoorie</b>Digital classrooms, computer labs and transport in the hills of Uttarakhand.</li>
-        <li><b>Aasraa Trust, Dehradun</b>Communication, leadership and employability workshops for children in shelter homes.</li>
-        <li><b>Dor Foundation</b>English communication and professional readiness for first-generation college students.</li>
-        <li><b>Ramnagar, Uttarakhand</b>English and employability workshops for grades 6 to 12.</li>
-        <li><b>Dharamshala, Himachal Pradesh</b>Confidence, communication and foundational learning with Gaddi tribal children.</li>
-      </ul>
-    </div>
-
-    <div class="busstory">
-      <figure class="pol tape" style="--r:-3deg;--a:1280/1280"><img loading="lazy" src="img/bus.jpg" alt="Schoolchildren with balloons and a thank-you sign in front of the new yellow school bus" width="1280" height="1280"><figcaption>The day the bus arrived</figcaption></figure>
-      <figure class="pol tape" style="--r:2.5deg;--a:960/1280"><img loading="lazy" src="img/busfront.jpg" alt="Front of the yellow Force Trax mini school bus on a mountain road" width="960" height="1280"><figcaption>Ready for the hill roads</figcaption></figure>
-      <div class="txt">
-        <h3>A school bus for kids who walked 8 to 10 km</h3>
-        <p>Many children at our partner school near Kempty Falls, Mussoorie, walked 8 to 10 kilometres a day over steep mountain paths to reach class. I connected the school with a corporate CSR partner, and the <mark>₹15 lakh ($16K) partnership</mark> funded a mini school bus along with computer labs, interactive panels and Wi-Fi.</p>
-        <p style="margin:0">The bus now brings students in from remote villages every day, and attendance has improved.</p>
-      </div>
-    </div>
-
-    <article class="chap labchap">
-      <div class="ctext"><h3>From storeroom to computer lab</h3><p>The same room, before and after. Labs like this one are where our online sessions with mentors from across India and abroad happen.</p></div>
-      <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
-        <img class="cn" src="img/lab-after.jpg" alt="The same room turned into a computer lab with desktops and an interactive panel" loading="lazy" style="object-position:50% 40%">
-        <div class="ct"><img src="img/lab-before.jpg" alt="An empty storeroom at The Himalayan International School" loading="lazy" style="object-position:50% 40%"></div>
-        <span class="cl ctl">2025</span><span class="cl cnl">2026</span>
-        <span class="ch" aria-hidden="true"><i></i></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare then and now">
-      </div></div>
-    </article>
-
     <div class="board">
       <h3>From our classrooms</h3>
       <div class="grid4" id="board"></div>
       <p style="text-align:center;margin:30px 0 0"><button type="button" class="more" id="moreph" aria-expanded="false">See all photos</button></p>
+    </div>
+    </div>
+
+    <div class="csr" id="csr">
+      <div class="sh"><h2>A bus and a computer lab</h2><p>funded through a <mark>₹15 lakh ($16K)</mark> CSR partnership I connected the school with</p></div>
+      <div class="csrgrid">
+        <figure class="csrbus"><img loading="lazy" src="img/bus-day.jpg" alt="Schoolchildren with balloons and a thank-you sign in front of the new yellow school bus, a teddy bear on its roof" width="1530" height="1230"><figcaption><h3>A school bus for kids who walked 8 to 10 km</h3><p>It now brings students in from remote villages every day.</p></figcaption></figure>
+        <figure class="csrlab"><div class="cmp" style="--a:4/3;--ar:1.333">
+          <img class="cn" src="img/lab-now.jpg" alt="The same room as a finished computer lab, with rows of desktops, new desks and framed posters" loading="lazy">
+          <div class="ct"><img src="img/lab-then.jpg" alt="The room before: covered old computers, a worn blackboard and shelves of loose books" loading="lazy"></div>
+          <span class="cl ctl">2025</span><span class="cl cnl">2026</span>
+          <span class="ch" aria-hidden="true"><i></i></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the room before and after">
+        </div><figcaption><h3>From storeroom to computer lab</h3><p>Same room, before and after. Drag to compare.</p></figcaption></figure>
+        <figure class="csrvid"><button type="button" class="vidbtn" aria-label="Play or pause the lab video"><video src="vid/lab-tour.mp4" poster="img/lab-tour.jpg" muted loop playsinline preload="none" width="540" height="960"></video></button><figcaption><h3>Step inside</h3><p>A quick look round the lab.</p></figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -1333,17 +1352,23 @@ function onScroll(){if(reduce)return;const y=scrollY;if(y<heroEl.offsetHeight)px
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 const photos=[
- ['valley','Class with the Himalaya for a backdrop','1300/975'],
- ['kits','Kit day: notebooks, stationery and smiles','1300/975'],
- ['circle','Life skills circle: speaking up, listening, teamwork','1280/960'],
+ ['valley','Class under the Himalaya','1300/975'],
+ ['kits','Kit day smiles','1300/975'],
+ ['circle-hills','Life skills circle in the hills','4/3'],
+ ['welcome','A welcome I will never forget','4/3'],
+ ['circle-talk','Everyone gets a turn to speak','4/3'],
+ ['group-hall','The whole school, one photo','4/3'],
+ ['event-in','Placards and banners in the classroom','4/3'],
+ ['bus','The day the bus arrived','1/1'],
+ ['busfront','Ready for the hill roads','960/1280'],
  ['placards','Our first school event, placards and all','1300/975'],
- ['smart','Digital lesson in a WTS smart classroom','1300/975'],
+ ['smart','WTS smart classroom','1300/975'],
  ['aasraa-g','Life skills workshop, Aasraa Trust','960/974'],
- ['aasraa-b','Hands-on session at Aasraa','960/1280'],
+ ['aasraa-b','Hands-on at Aasraa','960/1280'],
  ['kits2','Kits and big smiles','1300/975'],
  ['volunteers','Classroom visit, rural Uttarakhand','1280/960'],
  ['virtual','Weekly online session with mentors','1300/845'],
- ['dharamshala','Live class with Gaddi children, Dharamshala','686/576'],
+ ['dharamshala','Live class, Dharamshala','686/576'],
  ['trees','Tree plantation drive','1300/975'],
  ['football','Football on the school ground','800/800'],
  ['games','Games day in the hills','855/1300'],
@@ -1363,13 +1388,17 @@ const photos=[
 ];
 const rot=[-3,2,-1.5,2.5,-2,1.5,3,-2.5,1,-1,2,-3,1.5,-2,2.5,-1,2,-2,1,-1.5,2.5,-2,1.5,-1,2,-2.5,1];
 document.getElementById('moreph').addEventListener('click',e=>{const b=document.getElementById('board'),on=b.classList.toggle('all');e.target.textContent=on?'Show fewer':'See all photos';e.target.setAttribute('aria-expanded',on)});
-const best=['wts-live','valley','kits','circle','dharamshala','smart','aasraa-b','virtual','games'];
+const best=['circle-hills','welcome','aasraa-b','kits','valley','dharamshala','smart','wts-live','virtual','games'];
 photos.sort((a,b)=>{const i=best.indexOf(a[0]),j=best.indexOf(b[0]);return (i<0?99:i)-(j<0?99:j)});
-document.getElementById('board').innerHTML=photos.map(([s,c,a,pp],i)=>`<figure class="pol pin${i>=8?' extra':''}" style="--r:${rot[i]}deg;--a:${a};--p:${pp||'50% 50%'}"><img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+document.getElementById('board').innerHTML=photos.map(([s,c,a,pp],i)=>`<figure class="pol pin${i>=7?' extra':''}" style="--r:${rot[i%rot.length]}deg;--n:${(([w,h])=>(w/h).toFixed(3))(a.split('/'))};--a:${a};--p:${pp||'50% 50%'}"><img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>${i==2||i==6?'<i class="brk" aria-hidden="true"></i>':''}`).join('');
 
 
 const outlets=[['Hindustan Times','ht'],['Dainik Jagran, Delhi','np-jagran-dl'],['Dainik Jagran, Uttarakhand','np-jagran-uk'],['Dainik Bhaskar, 2026','np-bhaskar26'],['Dainik Bhaskar, 2024','np-bhaskar24'],['Amar Ujala','np-amarujala'],['Punjab Kesari','np-punjabkesari'],['Delhi Darpan','np-delhidarpan'],['Garhwal Samachar','np-garhwal'],['The Hills of Mussoorie','np-hills'],['The Report Card','np-reportcard']];
 const tilt=[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2,-1.5];
+// the lab video plays only while it is on screen; a click pauses or resumes it
+(function(){const v=document.querySelector('.csrvid video');if(!v)return;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let off=still;
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!off)v.play().catch(()=>{});else v.pause()},{threshold:.35}).observe(v);
+v.closest('button').addEventListener('click',()=>{off=!v.paused;off?v.pause():v.play()})})();
 // doodles draw themselves when they come into view
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.4});
 document.querySelectorAll('.doodle').forEach(d=>io.observe(d));
