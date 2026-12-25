@@ -837,6 +837,10 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .wpart li{padding:7px 0 7px 14px;border-left:4px solid var(--marigold);margin:0 0 8px;color:var(--dim);font-size:16px;line-height:1.35}
 .wpart b{display:block;font:700 23px/1.1 var(--hand);color:var(--chalk)}
 .wpart b small{font-size:.74em;font-weight:600;color:var(--dim);white-space:nowrap}
+.wtxt .proofs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.wtxt .proofs>*{flex:1 1 auto;margin:0;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border:2px solid var(--marigold);border-radius:999px;background:rgba(242,165,49,.12);color:#ffd48a;font:700 22px/1.1 var(--hand);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,translate .2s}
+.wtxt .proofs>:first-child,.wtxt .proofs>:hover{background:var(--marigold);color:#0b2140}
+.wtxt .proofs>:hover{translate:0 -2px}
 .wone .board{margin-top:0}.brk{display:none}
 .csr{margin-top:clamp(56px,8vw,90px)}
 .csr .sh mark{background:none;color:#fff;font-weight:700}
@@ -1000,7 +1004,7 @@ html{scroll-padding-top:58px}
 .wnums{margin:0;font-size:max(13px,calc(23 * var(--u)));gap:0 calc(36 * var(--u))}.wnums b{font-size:calc(52 * var(--u))}
 .wtxt h3{font-size:max(17.5px,calc(32 * var(--u)));margin:0}
 .wpart li{font-size:max(13px,calc(21 * var(--u)));padding:calc(3 * var(--u)) 0 calc(3 * var(--u)) calc(14 * var(--u));margin:0 0 calc(10 * var(--u));line-height:1.3}.wpart li:last-child{margin:0}.wpart b{font-size:max(17.5px,calc(30 * var(--u)))}
-.wtxt .proofs{margin:0}
+.wtxt .proofs{margin:calc(4 * var(--u)) 0 0;gap:calc(10 * var(--u));flex-wrap:nowrap}.wtxt .proofs>*{font-size:max(14px,calc(22.5 * var(--u)));padding:0 calc(10 * var(--u));min-height:max(34px,calc(54 * var(--u)))}
 .wone .board{grid-column:auto;margin:0;padding:calc(14 * var(--u)) calc(20 * var(--u)) calc(14 * var(--u));border-width:calc(10 * var(--u));display:flex;flex-direction:column;justify-content:space-between}
 .wone .board h3{margin:0 0 calc(10 * var(--u))}
 .wone .board .grid4{gap:calc(16 * var(--u)) calc(16 * var(--u));justify-content:center}
