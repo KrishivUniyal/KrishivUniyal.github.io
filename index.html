@@ -62,7 +62,8 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 
 /* hero: pre-dawn over the hills and the city */
 .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#0a1a33 0%,#0b2140 35%,#055b4e 100%);padding:0 max(5vw,16px)}
-.flags{display:block;width:100%;height:70px;position:relative;z-index:3}
+.nbtwig{display:none}
+.flags{display:block;width:100%;height:52px;position:relative;z-index:3}
 .sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate,drop .7s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--s,0s),var(--d,0s)}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes drop{from{translate:0 -50px;opacity:0}to{translate:0 0;opacity:1}}
@@ -639,6 +640,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 @media(max-width:900px){.life .lchaps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.lintro{grid-template-columns:minmax(0,1fr)}}
 .lplum{margin:0;align-self:center}.lplum img{object-fit:contain}
+@media(min-width:901px){.life .lchaps .chapwide{grid-column:1/-1}}
 @media(max-width:480px){.life .lchaps .chap{grid-template-columns:minmax(0,1fr)}}
 
 /* chalk doodles in the empty spots (js/doodles.js) */
@@ -719,7 +721,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .nbvh{font:700 clamp(22px,1.9vw,26px)/32px var(--hand);color:#c0602f;margin:0}
 .nbv{list-style:none;margin:0 0 32px;padding:0}
 .nbv li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;line-height:32px}
-.nbv li::before{content:"→";font-family:var(--hand);color:var(--pen);font-weight:700}
+.nbv li::before{content:none;font-family:var(--hand);color:var(--pen);font-weight:700}
 .nbv a{font:700 clamp(22px,1.9vw,26px)/32px var(--hand);color:var(--pen);text-decoration:underline wavy rgba(36,65,160,.4);text-underline-offset:5px}
 .nbv a:hover{color:#c0602f}
 .nbv span{font-family:var(--hand);font-size:clamp(17px,1.4vw,20px);color:#6a5a43}
@@ -784,7 +786,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .nbl .nbv img{display:none!important}
 .nbl .nbv{grid-template-columns:1fr!important;gap:2px!important}
 .nbl .nbv li{display:flex!important;align-items:baseline;gap:10px;line-height:38px!important}
-.nbl .nbv li::before{content:"→"!important;font-family:var(--hand);color:var(--pen);font-weight:700;font-size:24px}
+.nbl .nbv li::before{content:none!important;font-family:var(--hand);color:var(--pen);font-weight:700;font-size:24px}
 .nbl .nbv span::before{content:none!important}
 /* notebook readability: bigger, bolder handwriting on wider rules; ventures get room; buttons sit at the foot of the page */
 .nbl{--r:44px;display:flex;flex-direction:column;padding-top:var(--r)!important;padding-bottom:34px!important;background:linear-gradient(90deg,transparent clamp(46px,5vw,64px),rgba(214,82,70,.55) 0 calc(clamp(46px,5vw,64px) + 2px),transparent 0),repeating-linear-gradient(180deg,transparent 0 43px,#c9d6ea 43px 44px),#fbf7ec!important;background-position:0 0,0 -7px,0 0!important}
@@ -957,6 +959,35 @@ html{scroll-padding-top:58px}
 .night h2{font-size:calc(54 * var(--u))}
 .contact a{padding-left:calc(16 * var(--u));padding-right:calc(12 * var(--u))}.contact b{font-size:max(12.5px,calc(17 * var(--u)))}.contact small{font-size:max(11.5px,calc(14 * var(--u)))}
 .school .edu{font-size:max(15px,calc(18 * var(--u)))}
+.flags{height:calc(100vw * 44 / 1440)}
+.nb{min-height:calc(100svh - 89px - 100vw * 44 / 1440 calc(-1 * 14 * var(--u)))}
+.nbl{--r:calc(35 * var(--u));padding:var(--r) calc(34 * var(--u)) calc(16 * var(--u)) calc(82 * var(--u))!important;background:linear-gradient(90deg,transparent calc(56 * var(--u)),rgba(214,82,70,.55) 0 calc(calc(56 * var(--u)) + 2px),transparent 0),repeating-linear-gradient(180deg,transparent 0 calc(var(--r) - 1px),#c9d6ea calc(var(--r) - 1px) var(--r)),#fbf7ec!important;background-position:0 0,0 calc(-1 * 5 * var(--u)),0 0!important}
+.nbl .nbvh{font-size:max(17.5px,calc(38 * var(--u)))!important}
+.nbl .nbv{justify-content:space-between;gap:0 calc(24 * var(--u))!important}
+.nbl .nbv li{display:flex!important;flex-direction:column;align-items:flex-start;gap:0!important}
+.nbl .nbv b{font-size:max(17.5px,calc(39 * var(--u)))!important;white-space:nowrap}
+.nbl .nbv span{grid-column:1!important;font-size:max(17px,calc(26 * var(--u)))!important}
+.nbr .nbstats li:last-child{height:auto;align-self:start}
+.nbr .nbclimb{left:auto;right:calc(40 * var(--u));bottom:calc(26 * var(--u));width:auto;flex-direction:row;align-items:flex-end;gap:calc(10 * var(--u));font-size:max(17.5px,calc(31 * var(--u)))!important}
+.nbr .nbclimb svg{width:calc(104 * var(--u));height:calc(58 * var(--u))}
+.nbr .nbtwig{display:block;position:absolute;left:calc(4 * var(--u));bottom:calc(36 * var(--u));width:calc(140 * var(--u));height:calc(230 * var(--u))}
+.life .lintro{grid-template-columns:auto 1fr 1fr 1fr;gap:0 calc(40 * var(--u));align-items:start}
+.lintro .sh p{white-space:nowrap}
+.lintro .lede:not(.lhint){grid-row:1/3;font-size:max(13px,calc(21 * var(--u)))!important;line-height:1.42}
+.lintro .lhint{font-size:max(13px,calc(18 * var(--u)))!important}
+.life .lchaps{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.38fr);gap:calc(18 * var(--u));margin:calc(20 * var(--u)) 0 0}
+.life .lchaps .chap,.life .lchaps .chapwide{display:flex;flex-direction:column;align-items:stretch;gap:calc(12 * var(--u));padding:0;background:none;border:0;grid-column:auto}
+.life .lchaps .cmp,.life .lchaps .cphoto{width:100%;height:calc(486 * var(--u));aspect-ratio:auto;border-width:5px}
+.life .lchaps .cphoto{padding:calc(8 * var(--u))}.life .lchaps .cphoto img{width:100%;height:100%;aspect-ratio:auto}
+.life .lchaps .cnum{display:none}
+.life .lchaps .ctext h3{font-size:max(17.5px,calc(26 * var(--u)));margin:0 0 calc(3 * var(--u))}
+.life .lchaps .ctext p:not(.cyear){font-size:max(13px,calc(19 * var(--u)));line-height:1.38}
+.nbr .nbclimb{width:calc(196 * var(--u));flex-direction:column;align-items:center;text-align:center;gap:calc(2 * var(--u));bottom:calc(14 * var(--u));line-height:1!important}
+.nbr .nbclimb svg{order:-1;width:calc(100 * var(--u));height:calc(44 * var(--u))}
+.nbl .btns{margin-top:calc(12 * var(--u))!important}
+.life{padding-top:calc(34 * var(--u))!important}
+.life .lchaps .ctext h3{font-size:max(14.5px,calc(22 * var(--u)));white-space:nowrap}
+.life .lchaps .cmp,.life .lchaps .cphoto{height:calc(510 * var(--u))}
 }
 </style>
 </head>
@@ -979,7 +1010,7 @@ html{scroll-padding-top:58px}
 </div></nav>
 
 <header class="hero" id="top">
-  <svg class="flags" id="flags" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <svg class="flags" id="flags" viewBox="0 0 1440 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
   <div class="nb">
     <div class="nbp nbl">
       <p class="hi">नमस्ते, I'm</p>
@@ -998,6 +1029,7 @@ html{scroll-padding-top:58px}
         <figure class="pol tape nbplum" style="--r:-4deg;--a:590/844"><img src="img/plums.jpg" alt="Krishiv at five behind a roadside stall selling plums and aam panna under a big rainbow umbrella" width="590" height="844" fetchpriority="high"><figcaption>Me at 5, selling plums I plucked from my grandparents' plum tree</figcaption></figure>
         <figure class="pol tape nbrdc" style="--r:3deg;--a:788/1280"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path, New Delhi" width="788" height="1280"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure>
         <p class="nbscrib s1"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M76 6 C50 4 26 14 12 32 M10 19 L11 33 L25 32"/></svg>building businesses since I was 5</p>
+        <svg class="nbtwig" viewBox="0 0 140 230" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14C40 26 74 50 96 92c12 24 18 48 20 74M58 42c16-2 32-12 40-26M88 78c-20 4-36 16-46 34" stroke="#5a4326" stroke-width="3.2"/><path d="M98 16c14-12 28-12 36-6-6 12-20 18-34 10M70 40c10 12 26 16 40 10-6-12-22-20-40-10M116 118c8-14 18-18 24-16 0 12-8 24-22 28" fill="#bfe8d3" stroke="#2f6b46" stroke-width="2"/><path d="M42 112v14M116 166v12M66 92v26" stroke="#5a4326" stroke-width="2.2"/><circle cx="40" cy="144" r="19" fill="#8d3f66" stroke="#4c1d38" stroke-width="2.2"/><circle cx="72" cy="136" r="19" fill="#a94f6f" stroke="#4c1d38" stroke-width="2.2"/><circle cx="112" cy="198" r="21" fill="#8d3f66" stroke="#4c1d38" stroke-width="2.2"/><path d="M30 138c2-5 5-7 9-8M62 130c2-5 5-7 9-8M101 192c2-6 6-9 11-10" stroke="#ffd9e2" stroke-width="2.6"/></svg>
       </div>
       <p class="nbhead">so far…</p>
       <ul class="nbstats">
@@ -1013,12 +1045,12 @@ html{scroll-padding-top:58px}
 <section class="band life" id="life">
   <div class="wrap">
     <div class="lintro">
-      <div><div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div><p class="lede">It started small. At my primary school in Kempty, a village near Mussoorie, I used to split my pencils with a friend whose family couldn't afford one. We had about sixty students and three computers, and usually one of them worked.</p><p class="lede">In Grade 5, I moved to Delhi, where a single lab had as many computers as my old school had students. There were smart classrooms, mentors and competitions everywhere. The kids in the hills were just as talented. They just had almost nothing to learn with.</p></div>
-      <div><p class="lede">Most of what I do comes from wanting to close that gap. At fourteen, I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first was my own. We now work with partners across Uttarakhand and Himachal Pradesh, but I've still gone back to my roots every single year.</p><p class="lede lhint">Same places, then and now. Drag each photo to compare.</p></div>
+      <div><div class="sh"><h2>My life</h2><p>growing up between the hills and the city</p></div><p class="lede">It started small. At my primary school in Kempty, a village near Mussoorie, I used to split my pencils with a friend whose family couldn't afford one.</p><p class="lede">In Grade 5, I moved to Delhi, where a single lab had as many computers as my old school had students.</p></div>
+      <div><p class="lede">At fourteen, I started Walk The Summit to bring computers, books and mentors to schools in the hills, and one of the first was my own.</p><p class="lede lhint">Same places, then and now. Drag each photo to compare.</p></div>
     </div>
     <div class="storyin lchaps" id="then">
     <article class="chap">
-      <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>Me at the signboard of my primary school in Kempty. Years later, holding the flag at the Republic Day Parade as one of 100 students invited nationwide by NITI Aayog.</p></div>
+      <div class="ctext"><span class="cnum">01</span><h3>The kid under the signboard</h3><p>My primary school in Kempty, then the flag at the Republic Day Parade.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
         <img class="cn" src="img/rdc.jpg" alt="Krishiv holding the Indian flag at the Republic Day Parade on Kartavya Path, New Delhi" loading="lazy" style="object-position:50% 30%">
         <div class="ct"><img src="img/tn-then-sign.jpg" alt="Krishiv as a small boy in school uniform at the school signboard in Kempty, Mussoorie" loading="lazy" style="object-position:50% 60%"></div>
@@ -1028,7 +1060,7 @@ html{scroll-padding-top:58px}
       </div></div>
     </article>
     <article class="chap">
-      <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class outside the school building. Years later I came back through the same gate, this time with Walk The Summit.</p></div>
+      <div class="ctext"><span class="cnum">02</span><h3>The school gate</h3><p>My class, then me back at the same gate with Walk The Summit.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/tn-now-gate.jpg" alt="Krishiv and his co-founder Vansh Gupta in Walk The Summit T-shirts at the same school gate" loading="lazy" style="object-position:50% 45%">
         <div class="ct"><img src="img/tn-then-school.jpg" alt="Krishiv as a small boy with his classmates and teacher outside The Himalayan International School" loading="lazy" style="object-position:50% 50%"></div>
@@ -1038,7 +1070,7 @@ html{scroll-padding-top:58px}
       </div></div>
     </article>
     <article class="chap">
-      <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>With my Class II classmates. Years later, back at the same school, handing out new books to the kids through Walk The Summit.</p></div>
+      <div class="ctext"><span class="cnum">03</span><h3>Class II, then book day</h3><p>My classmates, then new books for the kids at the same school.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:1/1;--ar:1">
         <img class="cn" src="img/hero-books.jpg" alt="Krishiv in a Walk The Summit hoodie with schoolchildren holding up their new books" loading="lazy" style="object-position:50% 35%">
         <div class="ct"><img src="img/tn-then-friends.jpg" alt="Krishiv at seven with his Class II classmates in school uniform" loading="lazy" style="object-position:39% 40%"></div>
@@ -1048,7 +1080,7 @@ html{scroll-padding-top:58px}
       </div></div>
     </article>
     <article class="chap">
-      <div class="ctext"><span class="cnum">04</span><h3>The same football ground</h3><p>Volunteers from England came to our school and played football with us. Years later I was on the same ground, playing with the kids there through Walk The Summit.</p></div>
+      <div class="ctext"><span class="cnum">04</span><h3>The same football ground</h3><p>English volunteers played here with us. Now I play with the kids.</p></div>
       <div class="cmedia"><div class="cmp" style="--a:3/4;--ar:.75">
         <img class="cn" src="img/tn-now-football2.jpg" alt="Krishiv playing football with schoolchildren on the same ground" loading="lazy" style="object-position:50% 0%">
         <div class="ct"><img src="img/tn-then-football.jpg" alt="Krishiv as a child playing football with visiting volunteers at his school" loading="lazy" style="object-position:55% 50%"></div>
@@ -1058,10 +1090,9 @@ html{scroll-padding-top:58px}
       </div></div>
     </article>
     <article class="chap chapwide">
-      <div class="ctext"><span class="cnum">05</span><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie and school moved to a screen. Many kids I grew up with had no way to join a class at all.</p></div>
-      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.5deg;--a:5/4;--p:70% 50%"><img loading="lazy" src="img/lockdown.jpg" alt="Krishiv as a boy in headphones at a desktop computer, attending online school during the COVID lockdown" width="1600" height="777"></figure></div>
+      <div class="ctext"><span class="cnum">05</span><h3>Lockdown, back in the hills</h3><p>School moved to a screen. Many kids I grew up with had no way to join a class at all.</p></div>
+      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.5deg;--a:5/4;--p:74% 50%"><img loading="lazy" src="img/lockdown.jpg" alt="Krishiv as a boy in headphones at a desktop computer, attending online school during the COVID lockdown" width="1600" height="777"></figure></div>
     </article>
-    <div class="lnotes"><div class="note n1"><b>Talent isn't the gap.</b>The kids in mountain villages were never short of ability, only of computers, mentors and a look beyond the valley.</div><div class="note n2"><b>Money is a decision.</b>Finance isn't counting money. It's deciding what money is for, and being able to prove you decided well.</div><div class="note n3"><b>Learn it by doing it.</b>I learned to build an app by building MediMate and to run a nonprofit by running one. No manual came first.</div></div>
     </div>
   </div>
 </section>
@@ -1268,11 +1299,12 @@ html{scroll-padding-top:58px}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svgNS='http://www.w3.org/2000/svg';
 
-// prayer flags
+// prayer flags: three shallow swags, every flag hangs at right angles to the string
 const cols=['#3d6fb6','#fbf4e6','#c8372a','#3f8a4f','#f0b429'];
-const sag=x=>8+44*(1-((x-720)/720)**2);
-let f=`<path d="M0 8 Q720 96 1440 8" fill="none" stroke="#fbf4e6" stroke-width="1.4" opacity=".7"/>`;
-for(let i=0;i<42;i++){const x=14+i*34,y=sag(x+11)-1;f+=`<rect class="sway" x="${x}" y="${y.toFixed(1)}" width="22" height="24" fill="${cols[i%5]}" style="--s:${(-(i%7)*0.5).toFixed(1)}s;--d:${(0.1+Math.abs(i-21)*0.03).toFixed(2)}s"/>`}
+const SW=480,DIP=11,sag=x=>{const t=(x%SW)/SW;return 3+DIP*4*t*(1-t)};
+let f='<path d="'+[0,1,2].map(i=>`M${i*SW} 3 Q${i*SW+SW/2} ${3+2*DIP} ${(i+1)*SW} 3`).join('')+'" fill="none" stroke="#fbf4e6" stroke-width="1.5"/>';
+for(let i=0;i<45;i++){const x=i*32+16,y=sag(x),a=Math.atan(DIP*4*(1-2*(x%SW)/SW)/SW)*180/Math.PI,c=cols[i%5],ink=i%5==1?'#9a8f78':'#fff';
+f+=`<g transform="translate(${x} ${y.toFixed(1)}) rotate(${a.toFixed(1)})"><g class="sway" style="--s:${(-(i%7)*0.5).toFixed(1)}s;--d:${(0.1+Math.abs(i-22)*0.03).toFixed(2)}s"><path d="M-13 0H13V23l-3.7-1.6-3.7 1.6-3.8-1.6L-2 23l-3.7-1.6L-9.4 23-13 21.4Z" fill="${c}"/><path d="M-8 6H8M-8 10.5H8M-8 15H4" stroke="${ink}" stroke-width="1.1" opacity=".55"/></g></g>`}
 document.getElementById('flags').innerHTML=f;
 
 // deodar pines on the mid ridge
