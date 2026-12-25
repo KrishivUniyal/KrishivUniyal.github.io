@@ -848,6 +848,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .csrgrid figure{margin:0}
 .csrbus,.csrlab{grid-column:1/-1}
 .csrbus>img,.vidbtn{display:block;width:100%;height:auto;border:6px solid #fff;border-radius:16px;box-shadow:0 24px 50px rgba(3,8,20,.55)}
+.pinvid{display:block;width:100%;padding:0;border:0;background:#111;cursor:pointer;line-height:0}.pinvid video{display:block;width:100%;height:auto;aspect-ratio:var(--a);object-fit:cover}
 .vidbtn{padding:0;background:#111;overflow:hidden;cursor:pointer}
 .vidbtn video{display:block;width:100%;height:100%;object-fit:cover}
 .csrlab .cmp{width:100%}
@@ -1147,12 +1148,22 @@ html{scroll-padding-top:58px}
     </div>
     <div class="storyin lchaps">
     <article class="chap">
-      <div class="ctext"><span class="cnum">05</span><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie, and school moved to a screen.</p></div>
-      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.5deg;--a:4/3;--p:80% 50%"><img loading="lazy" src="img/lockdown.jpg" alt="Krishiv as a boy in headphones at a desktop computer, attending online school during the COVID lockdown" width="1600" height="777"></figure></div>
+      <div class="ctext"><span class="cnum">05</span><h3>John Hunt, founder of the Lotus Flower Trust</h3><p>He brought students from Winchester College in England to my old school.</p></div>
+      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.2deg;--a:4/3;--p:50% 100%"><img loading="lazy" src="img/hunt.jpg" alt="Krishiv talking with John Hunt on a terrace in the hills" width="1500" height="1500"></figure></div>
     </article>
     <article class="chap">
-      <div class="ctext"><span class="cnum">06</span><h3>My classroom in lockdown</h3><p>Many kids I grew up with had no way to join a class at all.</p></div>
-      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:1.2deg;--a:4/3"><img loading="lazy" src="img/lockdown2.jpg" alt="Krishiv as a boy in headphones, smiling at the desk where he attended online school" width="1032" height="774"></figure></div>
+      <div class="ctext"><span class="cnum">06</span><h3>The foundation of a new building</h3><p>They helped build the foundation of my old school's new building.</p></div>
+      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:1.2deg;--a:4/3"><img loading="lazy" src="img/hunt-build.jpg" alt="Krishiv in a Walk The Summit T-shirt with John Hunt, on the right, and another guest" width="1500" height="1125"></figure></div>
+    </article>
+    </div>
+    <div class="storyin lchaps">
+    <article class="chap">
+      <div class="ctext"><span class="cnum">07</span><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie, and school moved to a screen.</p></div>
+      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.2deg;--a:4/3"><img loading="lazy" src="img/lockdown2.jpg" alt="Krishiv as a boy in headphones, smiling at the desk where he attended online school" width="1032" height="774"></figure></div>
+    </article>
+    <article class="chap">
+      <div class="ctext"><span class="cnum">08</span><h3>My classroom in lockdown</h3><p>Many kids I grew up with had no way to join a class at all.</p></div>
+      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:1.2deg;--a:4/3;--p:100% 50%"><img loading="lazy" src="img/lockdown3.jpg" alt="Krishiv as a boy in a cap, drawing grids at a desk full of books during the COVID lockdown" width="1500" height="1125"></figure></div>
     </article>
     </div>
   </div>
@@ -1284,8 +1295,9 @@ html{scroll-padding-top:58px}
     <div class="tix">
       <div class="aw">
         <div class="tk"><span class="yr">2025</span><div><h3>Project MATE Excellence Award for Young Changemakers</h3><p>All India Institute of Medical Sciences (AIIMS), Delhi</p></div></div>
-        <div class="awph one">
-          <figure class="pol tape" style="--r:2deg;--a:968/1280"><img loading="lazy" src="img/aiims.jpg" alt="Holding award plaques beside the MATE Excellence Awards 2025 banner at AIIMS New Delhi" width="968" height="1280"><figcaption>AIIMS New Delhi</figcaption></figure>
+        <div class="awph">
+          <figure class="pol tape" style="--r:-2deg;--a:1050/1400"><img loading="lazy" src="img/aiims-award.jpg" alt="Krishiv with the award plaque and certificate beside the MATE Excellence Awards 2025 banner" width="1050" height="1400"><figcaption>AIIMS New Delhi</figcaption></figure>
+          <figure class="pol tape" style="--r:1.5deg;--a:1400/715"><img loading="lazy" src="img/aiims-stage.jpg" alt="Krishiv receiving the MATE Excellence Award on stage at AIIMS" width="1400" height="715"><figcaption>Receiving it on stage</figcaption></figure>
         </div>
       </div>
       <div class="aw">
@@ -1386,12 +1398,15 @@ function onScroll(){if(reduce)return;const y=scrollY;if(y<heroEl.offsetHeight)px
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 const photos=[
+ ['handing','Handing them out, one by one','4/3'],
+ ['talk','Speaking to a full school hall','848/480',null,'vid/talk.mp4'],
+ ['talk-hall','The same talk, from the back row','848/480',null,'vid/talk-hall.mp4'],
+ ['library-class','A live class in the library','720/1280'],
+ ['mentor-screen','A mentor on screen, a full class on the other side','734/392'],
  ['valley','Class under the Himalaya','1300/975'],
  ['kits','Kit day smiles','1300/975'],
  ['circle-hills','Life skills circle in the hills','4/3'],
  ['welcome','A welcome I will never forget','4/3'],
- ['circle-talk','Everyone gets a turn to speak','4/3'],
- ['group-hall','The whole school, one photo','4/3'],
  ['event-in','Placards and banners in the classroom','4/3'],
  ['bus','The day the bus arrived','1/1'],
  ['busfront','Ready for the hill roads','960/1280'],
@@ -1412,27 +1427,27 @@ const photos=[
  ['hillschool','School on the hillside','1300/731'],
  ['hill-class','A Walk The Summit session in a hill classroom, 2026','900/1200'],
  ['screen-class','Class gathered round the smart screen','1200/903'],
- ['gic','Session at a government inter college, Tehri Garhwal','1200/900'],
+ ['gic','Session at a government inter college, Tehri Garhwal','4/3'],
  ['mentor-tv','Mentors joining live on the classroom screen','1200/675'],
  ['laptop-call','A live online session, seen from our side','900/1200'],
- ['wave-call','Students waving to their mentors on a live call','1200/524'],
+ ['wave-call','Students waving to their mentors on a live call','1190/505'],
  ['volunteers2','Volunteers leading a classroom session, 2024','1200/900'],
  ['desks','Students at their desks during a session','1200/674'],
  ['wts-live','A live session: me in Delhi, a classroom in the hills','1600/751']
 ];
 const rot=[-3,2,-1.5,2.5,-2,1.5,3,-2.5,1,-1,2,-3,1.5,-2,2.5,-1,2,-2,1,-1.5,2.5,-2,1.5,-1,2,-2.5,1];
 document.getElementById('moreph').addEventListener('click',e=>{const b=document.getElementById('board'),on=b.classList.toggle('all');e.target.textContent=on?'Show fewer':'See all photos';e.target.setAttribute('aria-expanded',on)});
-const best=['circle-hills','welcome','aasraa-b','kits','valley','dharamshala','smart','wts-live','virtual','games'];
+const best=['handing','busfront','gic','talk','hall','circle-hills','library-class','talk-hall','welcome','aasraa-b','kits','valley','dharamshala','smart','wts-live','virtual','games'];
 photos.sort((a,b)=>{const i=best.indexOf(a[0]),j=best.indexOf(b[0]);return (i<0?99:i)-(j<0?99:j)});
-document.getElementById('board').innerHTML=photos.map(([s,c,a,pp],i)=>`<figure class="pol pin${i>=7?' extra':''}" style="--r:${rot[i%rot.length]}deg;--n:${(([w,h])=>(w/h).toFixed(3))(a.split('/'))};--a:${a};--p:${pp||'50% 50%'}"><img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>${i==2||i==6?'<i class="brk" aria-hidden="true"></i>':''}`).join('');
+document.getElementById('board').innerHTML=photos.map(([s,c,a,pp,vid],i)=>`<figure class="pol pin${i>=7?' extra':''}" style="--r:${rot[i%rot.length]}deg;--n:${(([w,h])=>(w/h).toFixed(3))(a.split('/'))};--a:${a};--p:${pp||'50% 50%'}">${vid?`<button type="button" class="pinvid" aria-label="Play or pause: ${esc(c)}"><video src="${vid}" poster="img/${s}.jpg" muted loop playsinline preload="none"></video></button>`:`<img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy">`}<figcaption>${esc(c)}</figcaption></figure>${i==2||i==6?'<i class="brk" aria-hidden="true"></i>':''}`).join('');
 
 
 const outlets=[['Hindustan Times','ht'],['Dainik Jagran, Delhi','np-jagran-dl'],['Dainik Jagran, Uttarakhand','np-jagran-uk'],['Dainik Bhaskar, 2026','np-bhaskar26'],['Dainik Bhaskar, 2024','np-bhaskar24'],['Amar Ujala','np-amarujala'],['Punjab Kesari','np-punjabkesari'],['Delhi Darpan','np-delhidarpan'],['Garhwal Samachar','np-garhwal'],['The Hills of Mussoorie','np-hills'],['The Report Card','np-reportcard']];
 const tilt=[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2,-1.5];
-// the lab video plays only while it is on screen; a click pauses or resumes it
-(function(){const v=document.querySelector('.csrvid video');if(!v)return;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let off=still;
+// videos play only while they are on screen; a click pauses or resumes them
+document.querySelectorAll('.csrvid video,.pinvid video').forEach(v=>{let off=reduce;
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!off)v.play().catch(()=>{});else v.pause()},{threshold:.35}).observe(v);
-v.closest('button').addEventListener('click',()=>{off=!v.paused;off?v.pause():v.play()})})();
+v.closest('button').addEventListener('click',()=>{off=!v.paused;off?v.pause():v.play()})});
 // doodles draw themselves when they come into view
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.4});
 document.querySelectorAll('.doodle').forEach(d=>io.observe(d));
