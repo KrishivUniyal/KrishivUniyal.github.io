@@ -848,6 +848,10 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .csrgrid figure{margin:0}
 .csrbus,.csrlab{grid-column:1/-1}
 .csrbus>img,.vidbtn{display:block;width:100%;height:auto;border:6px solid #fff;border-radius:16px;box-shadow:0 24px 50px rgba(3,8,20,.55)}
+.pin:has(.pinvid){grid-column:1/-1}
+.fch{grid-column:1/-1}.fch p{line-height:1.25}.life .fcw .doodle{display:block}@media(max-width:900px){.fch{padding:0 12px;margin-bottom:6px}}.fcw{position:relative;display:inline-block;padding:.12em .42em .2em;margin-left:-.1em}
+.fcw .doodle{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:1}.fcw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease .3s}.fcw .on path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.fcw path{stroke-dashoffset:0;transition:none}}
 .pinvid{display:block;width:100%;padding:0;border:0;background:#111;cursor:pointer;line-height:0}.pinvid video{display:block;width:100%;height:auto;aspect-ratio:var(--a);object-fit:cover}
 .vidbtn{padding:0;background:#111;overflow:hidden;cursor:pointer}
 .vidbtn video{display:block;width:100%;height:100%;object-fit:cover}
@@ -1041,6 +1045,8 @@ html{scroll-padding-top:58px}
 .wone{min-height:0}
 .wts{padding-top:calc(74 * var(--u))!important}
 .csr{min-height:calc(100svh - 89px);display:flex;flex-direction:column;justify-content:center;padding-top:calc(20 * var(--u))}
+.life .fullc{gap:calc(12 * var(--u)) calc(26 * var(--u))}.fch{display:flex;align-items:center;gap:calc(26 * var(--u));margin:0!important}.fch h2{white-space:nowrap}
+.life .fullc .cmp,.life .fullc .cphoto{height:calc(574 * var(--u))}
 }
 </style>
 </head>
@@ -1148,22 +1154,23 @@ html{scroll-padding-top:58px}
     </div>
     <div class="storyin lchaps">
     <article class="chap">
-      <div class="ctext"><span class="cnum">05</span><h3>John Hunt, founder of the Lotus Flower Trust</h3><p>He brought students from Winchester College in England to my old school.</p></div>
-      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.2deg;--a:4/3;--p:50% 100%"><img loading="lazy" src="img/hunt.jpg" alt="Krishiv talking with John Hunt on a terrace in the hills" width="1500" height="1500"></figure></div>
-    </article>
-    <article class="chap">
-      <div class="ctext"><span class="cnum">06</span><h3>The foundation of a new building</h3><p>They helped build the foundation of my old school's new building.</p></div>
-      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:1.2deg;--a:4/3"><img loading="lazy" src="img/hunt-build.jpg" alt="Krishiv in a Walk The Summit T-shirt with John Hunt, on the right, and another guest" width="1500" height="1125"></figure></div>
-    </article>
-    </div>
-    <div class="storyin lchaps">
-    <article class="chap">
-      <div class="ctext"><span class="cnum">07</span><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie, and school moved to a screen.</p></div>
+      <div class="ctext"><span class="cnum">05</span><h3>Lockdown, back in the hills</h3><p>COVID sent me back to Mussoorie, and school moved to a screen.</p></div>
       <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.2deg;--a:4/3"><img loading="lazy" src="img/lockdown2.jpg" alt="Krishiv as a boy in headphones, smiling at the desk where he attended online school" width="1032" height="774"></figure></div>
     </article>
     <article class="chap">
-      <div class="ctext"><span class="cnum">08</span><h3>My classroom in lockdown</h3><p>Many kids I grew up with had no way to join a class at all.</p></div>
+      <div class="ctext"><span class="cnum">06</span><h3>My classroom in lockdown</h3><p>Many kids I grew up with had no way to join a class at all.</p></div>
       <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:1.2deg;--a:4/3;--p:100% 50%"><img loading="lazy" src="img/lockdown3.jpg" alt="Krishiv as a boy in a cap, drawing grids at a desk full of books during the COVID lockdown" width="1500" height="1125"></figure></div>
+    </article>
+    </div>
+    <div class="storyin lchaps fullc">
+    <div class="sh fch"><h2><span class="fcw">Full circle<svg class="doodle" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M206 9C120-3 14 12 8 50c-5 36 92 44 160 41 70-3 128-20 124-49C288 14 190 4 104 13" fill="none" stroke="#f2a531" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h2><p>the man who built my school, and the boy who came back to it</p></div>
+    <article class="chap">
+      <div class="ctext"><span class="cnum">07</span><h3>He built the school I grew up in</h3><p>John Hunt's Lotus Flower Trust, with students from Winchester College in England, built our white school building when I was little.</p></div>
+      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:-1.2deg;--a:4/3;--p:50% 100%"><img loading="lazy" src="img/hunt.jpg" alt="Krishiv talking with John Hunt on a terrace in the hills" width="1500" height="1500"></figure></div>
+    </article>
+    <article class="chap">
+      <div class="ctext"><span class="cnum">08</span><h3>Years later, we met there by chance</h3><p>I was a child of the school he built, now giving back to that same school. He was really proud of me.</p></div>
+      <div class="cmedia"><figure class="pol tape cfig cphoto" style="--r:1.2deg;--a:4/3"><img loading="lazy" src="img/hunt-build.jpg" alt="Krishiv in a Walk The Summit T-shirt with John Hunt, on the right, and another guest" width="1500" height="1125"></figure></div>
     </article>
     </div>
   </div>
@@ -1400,8 +1407,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 const photos=[
  ['handing','Handing them out, one by one','4/3'],
  ['talk','Speaking to a full school hall','848/480',null,'vid/talk.mp4'],
- ['talk-hall','The same talk, from the back row','848/480',null,'vid/talk-hall.mp4'],
- ['library-class','A live class in the library','720/1280'],
+ ['library-class','Library','720/1280'],
  ['mentor-screen','A mentor on screen, a full class on the other side','734/392'],
  ['valley','Class under the Himalaya','1300/975'],
  ['kits','Kit day smiles','1300/975'],
@@ -1409,7 +1415,7 @@ const photos=[
  ['welcome','A welcome I will never forget','4/3'],
  ['event-in','Placards and banners in the classroom','4/3'],
  ['bus','The day the bus arrived','1/1'],
- ['busfront','Ready for the hill roads','960/1280'],
+ ['busfront','The new bus','960/1280'],
  ['placards','Our first school event, placards and all','1300/975'],
  ['smart','WTS smart classroom','1300/975'],
  ['aasraa-g','Life skills workshop, Aasraa Trust','960/974'],
@@ -1422,12 +1428,12 @@ const photos=[
  ['football','Football on the school ground','800/800'],
  ['games','Games day in the hills','855/1300'],
  ['smile','Spoken English, now with confidence','800/600'],
- ['hall','Communication workshop in the hills','1280/960'],
+ ['hall','Workshop in the hills','1280/960'],
  ['aasraa-class','Online class at Aasraa','1300/731'],
  ['hillschool','School on the hillside','1300/731'],
  ['hill-class','A Walk The Summit session in a hill classroom, 2026','900/1200'],
  ['screen-class','Class gathered round the smart screen','1200/903'],
- ['gic','Session at a government inter college, Tehri Garhwal','4/3'],
+ ['gic','Government college, Tehri','4/3'],
  ['mentor-tv','Mentors joining live on the classroom screen','1200/675'],
  ['laptop-call','A live online session, seen from our side','900/1200'],
  ['wave-call','Students waving to their mentors on a live call','1190/505'],
@@ -1437,9 +1443,9 @@ const photos=[
 ];
 const rot=[-3,2,-1.5,2.5,-2,1.5,3,-2.5,1,-1,2,-3,1.5,-2,2.5,-1,2,-2,1,-1.5,2.5,-2,1.5,-1,2,-2.5,1];
 document.getElementById('moreph').addEventListener('click',e=>{const b=document.getElementById('board'),on=b.classList.toggle('all');e.target.textContent=on?'Show fewer':'See all photos';e.target.setAttribute('aria-expanded',on)});
-const best=['handing','busfront','gic','talk','hall','circle-hills','library-class','talk-hall','welcome','aasraa-b','kits','valley','dharamshala','smart','wts-live','virtual','games'];
+const best=['talk','handing','busfront','gic','hall','circle-hills','library-class','welcome','aasraa-b','kits','valley','dharamshala','smart','wts-live','virtual','games'];
 photos.sort((a,b)=>{const i=best.indexOf(a[0]),j=best.indexOf(b[0]);return (i<0?99:i)-(j<0?99:j)});
-document.getElementById('board').innerHTML=photos.map(([s,c,a,pp,vid],i)=>`<figure class="pol pin${i>=7?' extra':''}" style="--r:${rot[i%rot.length]}deg;--n:${(([w,h])=>(w/h).toFixed(3))(a.split('/'))};--a:${a};--p:${pp||'50% 50%'}">${vid?`<button type="button" class="pinvid" aria-label="Play or pause: ${esc(c)}"><video src="${vid}" poster="img/${s}.jpg" muted loop playsinline preload="none"></video></button>`:`<img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy">`}<figcaption>${esc(c)}</figcaption></figure>${i==2||i==6?'<i class="brk" aria-hidden="true"></i>':''}`).join('');
+document.getElementById('board').innerHTML=photos.map(([s,c,a,pp,vid],i)=>`<figure class="pol pin${i>=7?' extra':''}" style="--r:${rot[i%rot.length]}deg;--n:${(([w,h])=>(w/h).toFixed(3))(a.split('/'))};--a:${a};--p:${pp||'50% 50%'}">${vid?`<button type="button" class="pinvid" aria-label="Play or pause: ${esc(c)}"><video src="${vid}" poster="img/${s}.jpg" muted loop playsinline preload="none"></video></button>`:`<img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy">`}<figcaption>${esc(c)}</figcaption></figure>${i==1||i==6?'<i class="brk" aria-hidden="true"></i>':''}`).join('');
 
 
 const outlets=[['Hindustan Times','ht'],['Dainik Jagran, Delhi','np-jagran-dl'],['Dainik Jagran, Uttarakhand','np-jagran-uk'],['Dainik Bhaskar, 2026','np-bhaskar26'],['Dainik Bhaskar, 2024','np-bhaskar24'],['Amar Ujala','np-amarujala'],['Punjab Kesari','np-punjabkesari'],['Delhi Darpan','np-delhidarpan'],['Garhwal Samachar','np-garhwal'],['The Hills of Mussoorie','np-hills'],['The Report Card','np-reportcard']];
