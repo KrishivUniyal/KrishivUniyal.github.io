@@ -1048,6 +1048,11 @@ html{scroll-padding-top:58px}
 .life .fullc{gap:calc(12 * var(--u)) calc(26 * var(--u))}.fch{display:flex;align-items:center;gap:calc(26 * var(--u));margin:0!important}.fch h2{white-space:nowrap}
 .life .fullc .cmp,.life .fullc .cphoto{height:calc(574 * var(--u))}
 }
+/* small round photo in front of the name; three ruled lines tall, so nothing below it moves */
+.nbme{display:flex;align-items:center;gap:calc(var(--r) * .5)}.nbme>div{flex:1;min-width:0}
+.nbface{flex:none;width:calc(var(--r) * 2.9);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--pen),0 4px 10px rgba(0,0,0,.25);rotate:-3deg}
+@media(max-width:900px){.nbme{gap:14px}.nbface{width:88px}}
+@media(max-width:520px){.nbme{gap:10px}.nbface{width:70px}.nbl .nbme h1,.nbl .nbme .sig{height:var(--r)!important}.nbl .nbme .sig{flex:none;width:128%;max-width:none}}
 </style>
 </head>
 <body>
@@ -1072,8 +1077,10 @@ html{scroll-padding-top:58px}
   <svg class="flags" id="flags" viewBox="0 0 1440 44" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
   <div class="nb">
     <div class="nbp nbl">
+      <div class="nbme"><img class="nbface" src="img/krish-avatar.jpg" alt="Krishiv smiling, with green hills behind" width="250" height="250"><div>
       <p class="hi">नमस्ते, I'm</p>
       <h1><svg class="sig" viewBox="0 0 600 112" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Krishiv Uniyal"><text x="2" y="90">Krishiv Uniyal</text></svg></h1>
+      </div></div>
       <p class="tag">A kid from the hills, with dreams a little bigger than the peaks around me.</p>
       <p class="intro">I grew up in the hills of Mussoorie and now study in the plains of Delhi. Living between the two, I saw how different life can be just a few hours apart.</p>
       <p class="intro">I grew up observing what resources I had around me, what I lacked, and how I could bring a change with what I had.</p>
@@ -1086,7 +1093,7 @@ html{scroll-padding-top:58px}
     <div class="nbp nbr">
       <div class="nbphotos">
         <figure class="pol tape nbplum" style="--r:-4deg;--a:590/844"><img src="img/plums.jpg" alt="Krishiv at five behind a roadside stall selling plums and aam panna under a big rainbow umbrella" width="590" height="844" fetchpriority="high"><figcaption>Me at 5, selling plums I plucked from my grandparents' plum tree</figcaption></figure>
-        <figure class="pol tape nbrdc" style="--r:3deg;--a:640/1040"><img src="img/krish-now.jpg" alt="Krishiv smiling and making a peace sign on a rooftop, with green mountains behind" width="640" height="1040"><figcaption>Me now</figcaption></figure>
+        <figure class="pol tape nbrdc" style="--r:3deg;--a:788/1280"><img src="img/hero-rdc.jpg" alt="Krishiv in a Walk The Summit hoodie at the Republic Day Parade on Kartavya Path, New Delhi" width="788" height="1280"><figcaption>Kartavya Path, Republic Day 2026</figcaption></figure>
         <p class="nbscrib s1"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M76 6 C50 4 26 14 12 32 M10 19 L11 33 L25 32"/></svg>building businesses since I was 5</p>
       </div>
       <p class="nbhead">so far…</p>
