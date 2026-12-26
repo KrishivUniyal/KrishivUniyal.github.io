@@ -1443,7 +1443,7 @@ const photos=[
 ];
 const rot=[-3,2,-1.5,2.5,-2,1.5,3,-2.5,1,-1,2,-3,1.5,-2,2.5,-1,2,-2,1,-1.5,2.5,-2,1.5,-1,2,-2.5,1];
 document.getElementById('moreph').addEventListener('click',e=>{const b=document.getElementById('board'),on=b.classList.toggle('all');e.target.textContent=on?'Show fewer':'See all photos';e.target.setAttribute('aria-expanded',on)});
-const best=['talk','handing','busfront','gic','hall','circle-hills','library-class','welcome','aasraa-b','kits','valley','dharamshala','smart','wts-live','virtual','games'];
+const best=['talk','circle-hills','busfront','gic','hall','handing','library-class','welcome','aasraa-b','kits','valley','dharamshala','smart','wts-live','virtual','games'];
 photos.sort((a,b)=>{const i=best.indexOf(a[0]),j=best.indexOf(b[0]);return (i<0?99:i)-(j<0?99:j)});
 document.getElementById('board').innerHTML=photos.map(([s,c,a,pp,vid],i)=>`<figure class="pol pin${i>=7?' extra':''}" style="--r:${rot[i%rot.length]}deg;--n:${(([w,h])=>(w/h).toFixed(3))(a.split('/'))};--a:${a};--p:${pp||'50% 50%'}">${vid?`<button type="button" class="pinvid" aria-label="Play or pause: ${esc(c)}"><video src="${vid}" poster="img/${s}.jpg" muted loop playsinline preload="none"></video></button>`:`<img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy">`}<figcaption>${esc(c)}</figcaption></figure>${i==1||i==6?'<i class="brk" aria-hidden="true"></i>':''}`).join('');
 
