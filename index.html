@@ -604,11 +604,11 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .pjstamp{position:absolute;top:-15px;right:-10px;z-index:1;font:700 15px var(--hand);background:var(--marigold);color:#1d2433;border:1.4px solid #2b2f38;border-radius:999px;padding:1px 10px;rotate:6deg}
 .pjflag path:last-child{transform-box:fill-box;transform-origin:0 50%;transition:transform .5s}
 .pjflag:not(.on) path:last-child{transform:scaleX(.12)}
-#pjkid{transition:opacity .2s;position:absolute;width:44px;height:74px;transform:translate(-50%,-94%);pointer-events:none;z-index:2}
+#pjkid{position:absolute;width:44px;height:74px;transform:translate(-50%,-94%);pointer-events:none;z-index:2}
 #pjkid.back{transform:translate(-50%,-94%) scaleX(-1)}
 #pjkid .lg{transform-box:fill-box;transform-origin:50% 0}
-#pjkid.walking .l1{animation:pjstep .36s infinite alternate ease-in-out}#pjkid.walking .l2{animation:pjstep .36s infinite alternate-reverse ease-in-out}
-@keyframes pjstep{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+#pjkid.walking .l1{animation:pjstep .5s infinite alternate ease-in-out}#pjkid.walking .l2{animation:pjstep .5s infinite alternate-reverse ease-in-out}
+@keyframes pjstep{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
 .pjctl{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:18px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pjctl button,.pjskip{font:700 15px/1 var(--body,"Plus Jakarta Sans"),system-ui,sans-serif;border-radius:999px;padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .pjctl button{background:#fffdf6;color:#2b2f38;border:1.6px solid #2b2f38;box-shadow:2px 3px 0 rgba(43,47,56,.25)}
@@ -1556,7 +1556,7 @@ rail.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',e=>{e.pr
 measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{measure();tick()});addEventListener('load',()=>{measure();tick()});setTimeout(()=>{measure();tick()},1500);
 })();
 </script>
-<script src="js/journey.js?v=2"></script>
+<script src="js/journey.js?v=3"></script>
 <script src="js/doodles.js"></script>
 <script>document.querySelectorAll('.vent').forEach(v=>{const b=v.querySelector('.vbtn');b.addEventListener('click',()=>{const o=v.classList.toggle('open');b.setAttribute('aria-expanded',o)});v.querySelectorAll('.vmenu a').forEach(a=>a.addEventListener('click',()=>{v.classList.remove('open');b.setAttribute('aria-expanded',false);b.blur()}))});</script>
 <script>
