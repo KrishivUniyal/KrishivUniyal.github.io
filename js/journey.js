@@ -20,7 +20,7 @@ const STOPS=[
 ];
 const box=document.getElementById('journey');if(!box)return;
 const stick=box.querySelector('.pjstick'),page=box.querySelector('.pjpage'),world=document.getElementById('pjworld'),svg=document.getElementById('pjscene'),kid=document.getElementById('pjkid'),bar=document.getElementById('pjbar');
-const NS='http://www.w3.org/2000/svg',N=STOPS.length,H=700,GAP=360,X0=420;let W=X0+GAP*(N-1)+560;
+const NS='http://www.w3.org/2000/svg',N=STOPS.length,H=700,GAP=290,X0=420;let W=X0+GAP*(N-1)+560;
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};const j=a=>(rnd()-.5)*2*a;
 const GR='#2b2f38',SOFT='#7b8697',BLUE='#5d7fa8',MARI='#f2a531';
 function wob(pts,amp,step=12){const o=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/step));for(let k=0;k<n;k++){const t=k/n;o.push([a[0]+(b[0]-a[0])*t+j(amp),a[1]+(b[1]-a[1])*t+j(amp)])}}o.push(pts[pts.length-1]);return o}
@@ -43,7 +43,7 @@ const route=[[0,640]],peakIdx=[],valleys=[];
 function climb(a,b,n){// from a to b in n uneven steps: a steep pitch, then a flat ledge
  for(let k=1;k<n;k++){const t=k/n,u=t+(R()-.5)*.08,x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*Math.pow(t,.9)+(R()-.5)*10;
   route.push([x-(b[0]-a[0])*.03,y+(b[1]<a[1]?6:-6)]);route.push([x+(b[0]-a[0])*.03,y])}}
-for(let i=0;i<N;i++){const prevX=i?sx(i-1):0,v=[prevX+(sx(i)-prevX)*(.45+R()*.15),i?Math.min(640,Math.max(pos[i-1][1],pos[i][1])+120+R()*90):620];
+for(let i=0;i<N;i++){const prevX=i?sx(i-1):0,v=[prevX+(sx(i)-prevX)*(.45+R()*.15),i?Math.min(640,Math.max(pos[i-1][1],pos[i][1])+85+R()*60):620];
  const last=route[route.length-1];climb(last,v,3+Math.floor(R()*2));route.push(v);valleys.push(v);
  climb(v,pos[i],4+Math.floor(R()*3));peakIdx.push(route.length);route.push(pos[i])}
 {const last=route[route.length-1],v=[last[0]+GAP*.55,630];climb(last,v,4);route.push(v);route.push([W,640])}
@@ -89,8 +89,8 @@ const cards=STOPS.map((s,i)=>{const c=document.createElement('div');c.className=
  c.querySelector('.cd').textContent=s.d;c.querySelector('h3').textContent=s.t;if(s.x)c.querySelector('.cx').textContent=s.x;if(s.img){const im=c.querySelector('.pjimg');im.src=s.img;im.alt=s.alt}if(s.href){const a=c.querySelector('.pjgo');a.href=s.href;a.textContent='see it →'}
  world.appendChild(c);return c});
 
-// scroll: each peak gets most of a screen of scrolling, so it never rushes
-const PER=.85;let sc=1,off=0,shown=null;
+// scroll: a little under half a screen of scrolling per peak
+const PER=.45;let sc=1,off=0,shown=null;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){const ph=page.clientHeight;sc=Math.min(1.2,Math.max(.5,(ph-70)/H),Math.max(.5,page.clientWidth/600));off=Math.max(70,(ph-H*sc)/2+30);box.style.height=(innerHeight*(1+(N-1)*PER))+'px'}
 function target(){const r=box.getBoundingClientRect(),tot=box.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/Math.max(1,tot)))*(N-1)}
@@ -103,10 +103,11 @@ function draw(v){const i0=Math.min(N-2,Math.floor(v)),t=v-i0;
  const cur=Math.round(v);cards.forEach((c,k)=>c.classList.toggle('here',k===cur));flags.forEach((g,k)=>g.classList.toggle('on',k<=cur));
  btnPrev.disabled=cur<=0;btnNext.disabled=cur>=N-1}
 // the kid eases toward where the scroll says, never faster than a steady walk
-const MAXV=.028;let raf=0;
-function tick(){const tg=target();if(shown===null||reduce){shown=tg}else{let dv=(tg-shown)*.09;dv=Math.max(-MAXV,Math.min(MAXV,dv));shown=Math.abs(tg-shown)<.002?tg:shown+dv}
+// (peaks a second, timed by the clock so he is not faster on a 120 or 144 Hz screen)
+const MAXV=1.1;let raf=0,prev=0;
+function tick(now){const dt=Math.min(.12,prev?(now-prev)/1000:.016),tg=target();prev=now;if(shown===null||reduce){shown=tg}else{let dv=(tg-shown)*(1-Math.exp(-5.6*dt));dv=Math.max(-MAXV*dt,Math.min(MAXV*dt,dv));shown=Math.abs(tg-shown)<.002?tg:shown+dv}
  draw(shown);const moving=Math.abs(tg-shown)>.002;kid.classList.toggle('walking',moving&&!reduce);kid.classList.toggle('back',tg<shown);
- raf=moving?requestAnimationFrame(tick):0}
+ raf=moving?requestAnimationFrame(tick):0;if(!raf)prev=0}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 // buttons
 const btnPrev=box.querySelector('.pjprev'),btnNext=box.querySelector('.pjnext'),btnSkip=box.querySelector('.pjskip');
