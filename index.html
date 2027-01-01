@@ -258,7 +258,7 @@ nav .links a:hover,nav .links a.on{color:var(--chalk);background:rgba(236,230,21
 .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0 0 22px}
 .feat li{background:var(--paper);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--soft);border-top:4px solid #3ec6e0}
 .feat b{display:block;color:var(--ink);font-size:16px}
-.feat3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-10px}
+.feat3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:500px){.feat,.feat3{grid-template-columns:minmax(0,1fr)}}
 .ranks{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
 .ranks span{background:rgba(127,224,240,.1);border:1px solid rgba(127,224,240,.3);color:var(--chalk);border-radius:999px;padding:6px 14px;font-size:15px}
@@ -932,7 +932,7 @@ html{scroll-padding-top:58px}
 .mm .mmgrid{gap:calc(50 * var(--u));align-items:center}
 .mm .stat{padding:calc(12 * var(--u)) calc(18 * var(--u));margin:calc(12 * var(--u)) 0}.mm .stat strong{font-size:calc(50 * var(--u))}.mm .stat p{font-size:max(13px,calc(18 * var(--u)));line-height:1.4}
 .mm .feat{gap:calc(10 * var(--u));margin:calc(12 * var(--u)) 0}.mm .feat li{padding:calc(10 * var(--u)) calc(14 * var(--u));font-size:max(13px,calc(17 * var(--u)))}
-.mm .feat3{margin-top:calc(-2 * var(--u))}.mm .ranks{margin:calc(12 * var(--u)) 0;gap:calc(8 * var(--u))}.mm .small{margin:calc(10 * var(--u)) 0;font-size:max(13px,calc(17 * var(--u)))}
+.mm .ranks{margin:calc(12 * var(--u)) 0;gap:calc(8 * var(--u))}.mm .small{margin:calc(10 * var(--u)) 0;font-size:max(13px,calc(17 * var(--u)))}
 .mm .mmhead{margin-bottom:calc(10 * var(--u))}
 .mm .phones{height:auto;max-height:calc(var(--S) calc(-1 * 90 * var(--u)))}
 .tmtsec .pol figcaption{font-size:max(17.5px,calc(23 * var(--u)))}
@@ -1253,17 +1253,12 @@ html{scroll-padding-top:58px}
       <div class="mmhead"><img loading="lazy" src="img/mm-logo.png" alt="MediMate logo" width="240" height="233"><div class="sh" style="margin:0"><h2>MediMate</h2><p style="color:#7fe0f0">simplifying healthcare, since May 2023</p></div></div>
       <p class="lede">Big hospitals in India have software for patient records. The doctor running a small clinic down the road usually doesn't, because it's too expensive or too complicated. MediMate is an Android app I designed and built for them: patient records, e-prescriptions and appointments in one place on the doctor's phone.</p>
       <div class="stat"><strong>42.5%</strong><p>of illnesses treated in India are treated by a private doctor or clinic, more than by any other kind of provider.<small>NSS 75th round, Health (2017–18), MoSPI</small></p></div>
-      <ul class="feat">
-        <li><b>Patient records</b>History, conditions, tests and notes</li>
-        <li><b>E-prescriptions</b>Typed, and shared on WhatsApp</li>
-        <li><b>Appointments</b>The day slot by slot, with reminders</li>
-        <li><b>Medlines</b>Short medical news reads for doctors</li>
-      </ul>
       <ul class="feat feat3">
         <li><b>39th of 9,000+</b>ATL Tinkerpreneur 2023</li>
         <li><b>Top 100 teams</b>Atal Catalysts at ISB</li>
         <li><b>Top 500 of 300,000+</b>CBSE Youth Ideathon 2025</li>
       </ul>
+      <div class="ranks"><span><b>Patient records:</b> history, conditions, tests, notes</span><span><b>E-prescriptions:</b> typed, shared on WhatsApp</span><span><b>Appointments:</b> slot by slot, with reminders</span><span><b>Medlines:</b> short medical news reads for doctors</span></div>
       <p class="small">I designed and prototyped MediMate myself, learning as I went, then wrote its business plan and pitched it at national competitions. It's a working prototype and not yet launched.</p>
       <a class="hlink" href="https://krishivuniyal.com/medimate/">Visit the MediMate site</a>
     </div>
