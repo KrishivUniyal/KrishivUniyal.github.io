@@ -4,7 +4,7 @@
 (function(){
 const STOPS=[
  {d:"Mussoorie",t:"Where it starts",x:"I grew up in the hills, where talented kids had very little to learn with."},
- {d:"May 2023 – Present",t:"Founder, MediMate",x:"Taught myself to code and built an app for small clinics. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB.",mine:1,href:"#medimate"},
+ {d:"May 2023 – Present",t:"Founder, MediMate",x:"Learned to code independently and built an app that helps small private clinics in India manage patient records. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB.",mine:1,href:"#medimate"},
  {d:"Aug 2023 – Jun 2024",t:"Director, Teach A Man To Fish",x:"Led student-run startups in the School Enterprise Challenge to profit and a Silver Award."},
  {d:"May 2024 – Present",t:"Founder, Walk The Summit",x:"A student-led non-profit bringing quality education to remote Himalayan villages.",mine:1,href:"#wts"},
  {d:"Apr – Oct 2025",t:"ESL Instructor, ENGin",x:"1:1 spoken English for Ukrainian learners, built around their job goals.",img:"img/engin.jpg",alt:"A 1:1 ENGin English session on a video call with a learner in Ukraine"},
