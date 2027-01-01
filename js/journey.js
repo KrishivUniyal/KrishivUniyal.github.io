@@ -1,6 +1,7 @@
 // Journey: a sketchbook page of Himalayan peaks. Each peak is one point of my CV,
-// and a kid climbs them as you scroll. The kid moves at a steady pace both ways,
-// and the buttons step one peak back or forward, or skip the whole thing.
+// and a kid climbs them as you scroll. The page slides straight to the peak you scrolled to,
+// while the kid walks there at his own steady pace. The buttons step one peak back or forward,
+// or skip the whole thing.
 (function(){
 const STOPS=[
  {d:"Mussoorie",t:"Where it starts",x:"I grew up in the hills, where talented kids had very little to learn with."},
@@ -39,12 +40,12 @@ const xs=[X0];for(let i=1;i<N;i++)xs.push(xs[i-1]+GAP*(.82+R()*.4));
 const sx=i=>xs[i];W=xs[N-1]+560;
 const HT=[480,420,455,370,410,350,395,325,375,340,390,320,360,300];
 const pos=STOPS.map((s,i)=>[sx(i),HT[i%HT.length]+(R()-.5)*16]);
-const route=[[0,640]],peakIdx=[],valleys=[];
+const route=[[0,640]],peakIdx=[],valleys=[],valIdx=[];
 function climb(a,b,n){// from a to b in n uneven steps: a steep pitch, then a flat ledge
  for(let k=1;k<n;k++){const t=k/n,u=t+(R()-.5)*.08,x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*Math.pow(t,.9)+(R()-.5)*10;
   route.push([x-(b[0]-a[0])*.03,y+(b[1]<a[1]?6:-6)]);route.push([x+(b[0]-a[0])*.03,y])}}
 for(let i=0;i<N;i++){const prevX=i?sx(i-1):0,v=[prevX+(sx(i)-prevX)*(.45+R()*.15),i?Math.min(640,Math.max(pos[i-1][1],pos[i][1])+120+R()*90):620];
- const last=route[route.length-1];climb(last,v,3+Math.floor(R()*2));route.push(v);valleys.push(v);
+ const last=route[route.length-1];climb(last,v,3+Math.floor(R()*2));valIdx.push(route.length);route.push(v);valleys.push(v);
  climb(v,pos[i],4+Math.floor(R()*3));peakIdx.push(route.length);route.push(pos[i])}
 {const last=route[route.length-1],v=[last[0]+GAP*.55,630];climb(last,v,4);route.push(v);route.push([W,640])}
 const RL=[0];for(let i=1;i<route.length;i++)RL.push(RL[i-1]+Math.hypot(route[i][0]-route[i-1][0],route[i][1]-route[i-1][1]));
@@ -89,32 +90,43 @@ const cards=STOPS.map((s,i)=>{const c=document.createElement('div');c.className=
  c.querySelector('.cd').textContent=s.d;c.querySelector('h3').textContent=s.t;if(s.x)c.querySelector('.cx').textContent=s.x;if(s.img){const im=c.querySelector('.pjimg');im.src=s.img;im.alt=s.alt}if(s.href){const a=c.querySelector('.pjgo');a.href=s.href;a.textContent='see it →'}
  world.appendChild(c);return c});
 
-// scroll: each peak gets most of a screen of scrolling, so it never rushes
-const PER=.85;let sc=1,off=0,shown=null;
+// scroll: a quarter of a screen per peak, about two turns of a mouse wheel
+const PER=.25;let sc=1,off=0,shown=null,goal=0;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){const ph=page.clientHeight;sc=Math.min(1.2,Math.max(.5,(ph-70)/H),Math.max(.5,page.clientWidth/600));off=Math.max(70,(ph-H*sc)/2+30);box.style.height=(innerHeight*(1+(N-1)*PER))+'px'}
 function target(){const r=box.getBoundingClientRect(),tot=box.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/Math.max(1,tot)))*(N-1)}
-function draw(v){const i0=Math.min(N-2,Math.floor(v)),t=v-i0;
- const L=peakLen(i0)+(peakLen(i0+1)-peakLen(i0))*t,[kx,ky]=at(L);
- const cam=Math.max(0,Math.min(W*sc-page.clientWidth,kx*sc-page.clientWidth*.4));
+// the page: slides so that the peak you scrolled to sits just left of the middle
+function draw(v){const i0=Math.min(N-2,Math.floor(v)),x=pos[i0][0]+(pos[i0+1][0]-pos[i0][0])*(v-i0);
+ const cam=Math.max(0,Math.min(W*sc-page.clientWidth,x*sc-page.clientWidth*.44));
  world.style.transform=`translate(${-cam}px,${off}px) scale(${sc})`;
- kid.style.left=kx+'px';kid.style.top=ky+'px';
  bar.style.width=(v/(N-1)*100)+'%';
  const cur=Math.round(v);cards.forEach((c,k)=>c.classList.toggle('here',k===cur));flags.forEach((g,k)=>g.classList.toggle('on',k<=cur));
  btnPrev.disabled=cur<=0;btnNext.disabled=cur>=N-1}
-// the kid eases toward where the scroll says, never faster than a steady walk
-const MAXV=.028;let raf=0;
-function tick(){const tg=target();if(shown===null||reduce){shown=tg}else{let dv=(tg-shown)*.09;dv=Math.max(-MAXV,Math.min(MAXV,dv));shown=Math.abs(tg-shown)<.002?tg:shown+dv}
- draw(shown);const moving=Math.abs(tg-shown)>.002;kid.classList.toggle('walking',moving&&!reduce);kid.classList.toggle('back',tg<shown);
- raf=moving?requestAnimationFrame(tick):0}
+// the kid: always the same walking speed, in drawing units a second. Left far behind, he fades out
+// and joins again in the valley next to the peak you stopped at, then walks up the last stretch.
+const WALK=200;let klen=null,hop=0,goalAt=0;
+function place(){const[x,y]=at(klen);kid.style.left=x+'px';kid.style.top=y+'px'}
+function walk(now,dt){const to=peakLen(goal),d=to-klen;
+ if(hop){if(now>=hop){const k=d>0?valIdx[goal]:valIdx[goal+1];klen=k===undefined?to:RL[k];hop=0;kid.style.opacity=1;place()}return true}
+ if(Math.abs(d)<.5){kid.classList.remove('walking');return false}
+ const near=goal+(d>0?-1:1),gap=Math.abs(to-peakLen(Math.max(0,Math.min(N-1,near))));
+ if(Math.abs(d)>gap*1.3&&now-goalAt>250){hop=now+220;kid.style.opacity=0;return true}
+ klen+=Math.sign(d)*Math.min(Math.abs(d),WALK*dt);kid.classList.add('walking');kid.classList.toggle('back',d<0);place();return true}
+let raf=0,prev=0;
+function tick(now){const dt=Math.min(.05,prev?(now-prev)/1000:.016),tg=target();prev=now;
+ if(shown===null||reduce)shown=tg;else{shown+=(tg-shown)*(1-Math.exp(-dt/.14));if(Math.abs(tg-shown)<.002)shown=tg}
+ draw(shown);
+ const g=Math.round(tg);if(g!==goal){goal=g;goalAt=now}
+ let on=false;if(klen===null||reduce){klen=peakLen(goal);place()}else on=walk(now,dt);
+ if(on||shown!==tg)raf=requestAnimationFrame(tick);else{raf=0;prev=0}}
 const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 // buttons
 const btnPrev=box.querySelector('.pjprev'),btnNext=box.querySelector('.pjnext'),btnSkip=box.querySelector('.pjskip');
 function goStop(k){k=Math.max(0,Math.min(N-1,k));const tot=box.offsetHeight-innerHeight,top=box.getBoundingClientRect().top+scrollY;scrollTo({top:top+tot*k/(N-1)+1,behavior:'smooth'})}
-btnPrev.addEventListener('click',()=>goStop(Math.round(shown)-1));
-btnNext.addEventListener('click',()=>goStop(Math.round(shown)+1));
+btnPrev.addEventListener('click',()=>goStop(goal-1));
+btnNext.addEventListener('click',()=>goStop(goal+1));
 btnSkip.addEventListener('click',e=>{e.preventDefault();const n=box.nextElementSibling;scrollTo({top:n.getBoundingClientRect().top+scrollY-58,behavior:'auto'})});
-addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();shown=null;kick()});
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();shown=null;klen=null;kick()});
 size();kick();
-const QP=new URLSearchParams(location.search).get('jp');if(QP!==null){shown=+QP;draw(shown)}
+const QP=new URLSearchParams(location.search).get('jp');if(QP!==null){shown=+QP;draw(shown);klen=peakLen(Math.round(shown));place()}
 })();
