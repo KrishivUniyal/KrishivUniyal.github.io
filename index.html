@@ -581,7 +581,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 
 /* journey: a sketchbook page of peaks, one peak per CV point (js/journey.js) */
 .pj{position:relative;background:#08384a}
-.pjstick{position:sticky;top:58px;height:calc(100vh - 88px);padding:22px max(2vw,10px) 14px}
+.pjstick{position:relative;height:calc(100vh - 88px);height:calc(100svh - 88px);padding:22px max(2vw,10px) 14px}
 .pjpage{position:relative;height:100%;overflow:hidden;border-radius:6px 10px 8px 6px;background:#f6efdd;box-shadow:0 0 0 1px rgba(0,0,0,.25),6px 10px 0 rgba(0,0,0,.25),inset 0 0 60px rgba(150,120,60,.18);color:#2b2f38}
 .pjpage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .pjstick::before{content:"";position:absolute;left:max(2vw,10px);right:max(2vw,10px);top:10px;height:26px;z-index:6;pointer-events:none;background:radial-gradient(circle at 50% 70%,#08384a 0 5px,transparent 5.5px) 0 0/34px 26px repeat-x,repeating-linear-gradient(90deg,transparent 0 13px,#b9bec7 13px 15px,#7d838e 15px 18px,transparent 18px 34px);-webkit-mask:linear-gradient(#000 0 0);opacity:.95}
@@ -609,16 +609,21 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 #pjkid .lg{transform-box:fill-box;transform-origin:50% 0}
 #pjkid.walking .l1{animation:pjstep .5s infinite alternate ease-in-out}#pjkid.walking .l2{animation:pjstep .5s infinite alternate-reverse ease-in-out}
 @keyframes pjstep{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
-.pjctl{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:18px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pjctl{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:22px;z-index:5;display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:14px;align-items:center}
+.pjctl button.pjprev,.pjctl button.pjnext{font-size:24px;padding:18px 34px;border-width:2.2px;box-shadow:4px 5px 0 rgba(43,47,56,.3);transition:transform .15s,box-shadow .15s}
+.pjctl button.pjnext{background:var(--marigold);color:#1d2433}
+.pjctl button.pjprev:active,.pjctl button.pjnext:active{transform:translate(3px,4px);box-shadow:1px 1px 0 rgba(43,47,56,.3)}
+.pjplay{min-width:104px;justify-content:center}.pjplay svg{width:15px;height:15px}
+.pjcount{font:700 26px/1 var(--hand);color:#2b2f38}
 .pjctl button,.pjskip{font:700 15px/1 var(--body,"Plus Jakarta Sans"),system-ui,sans-serif;border-radius:999px;padding:11px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 .pjctl button{background:#fffdf6;color:#2b2f38;border:1.6px solid #2b2f38;box-shadow:2px 3px 0 rgba(43,47,56,.25)}
 .pjctl button:disabled{opacity:.35;cursor:default;box-shadow:none}
-.pjskip{margin-left:auto;background:var(--marigold);color:#1d2433;border:1.6px solid #2b2f38;box-shadow:2px 3px 0 rgba(43,47,56,.25)}
+.pjskip{justify-self:end;background:#fffdf6;color:#1d2433;border:1.6px solid #2b2f38;box-shadow:2px 3px 0 rgba(43,47,56,.25)}
 .pjskip svg{width:16px;height:16px}
 .pjctl button:not(:disabled):hover,.pjskip:hover,.pjctl :focus-visible{outline:2px solid #1f4fa3;outline-offset:2px}
 .pjbar{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:5;background:rgba(43,47,56,.1)}
 .pjbar i{display:block;height:100%;width:0;background:var(--marigold)}
-@media(max-width:760px){.pjstick{padding:18px 6px 8px}.pjstick::before{left:6px;right:6px;top:7px}.pjhead p{font-size:17px}.pjctl{bottom:12px;gap:6px}.pjctl button,.pjskip{padding:9px 12px;font-size:14px}.pjcard{width:210px;font-size:14px}}
+@media(max-width:760px){.pjstick{padding:18px 6px 8px}.pjstick::before{left:6px;right:6px;top:7px}.pjhead p{font-size:17px}.pjctl{bottom:14px;gap:10px 8px;grid-template-columns:1fr auto 1fr}.pjctl button,.pjskip{padding:11px 12px;font-size:14px}.pjctl button.pjprev,.pjctl button.pjnext{font-size:19px;padding:16px 8px;justify-content:center}.pjplay{min-width:88px}.pjcount{grid-row:2;grid-column:1/3}.pjskip{grid-row:2;grid-column:3}.pjcard{width:210px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#pjworld,.pjcard{transition:none}}
 
 /* My life: each then/now photo gets its own card with its story beside it, two cards a row, no empty gaps */
@@ -1241,7 +1246,7 @@ html{scroll-padding-top:58px}
 <path d="M16 28 L8 40 L10 52"/><path d="M10 52 L4 30" stroke-width="1.6"/>
 <circle cx="21" cy="13" r="8.5" fill="#fffdf7"/><path d="M12.5 12 q2 -9 10 -8.5 q8 .5 7 8 q-4 -4 -9 -3.5 q-5 0 -8 4z" fill="#2b2f38"/>
 <circle cx="25" cy="14" r=".9" fill="#2b2f38"/><path d="M23 18 q2 1.4 4 0" stroke-width="1.4"/></g></svg></div>
-    <div class="pjctl"><button type="button" class="pjprev" aria-label="Previous peak">&larr; Back</button><button type="button" class="pjnext" aria-label="Next peak">Next &rarr;</button><a class="pjskip" href="#medimate">Skip the journey<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <div class="pjctl"><span class="pjcount" aria-live="off">1 of 14</span><button type="button" class="pjprev" aria-label="Previous mountain">&larr; Back</button><button type="button" class="pjplay">Pause</button><button type="button" class="pjnext" aria-label="Next mountain">Next &rarr;</button><a class="pjskip" href="#medimate">Skip the journey<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <span class="pjbar"><i id="pjbar"></i></span>
   </div></div>
 </section>
@@ -1556,7 +1561,7 @@ rail.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',e=>{e.pr
 measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{measure();tick()});addEventListener('load',()=>{measure();tick()});setTimeout(()=>{measure();tick()},1500);
 })();
 </script>
-<script src="js/journey.js?v=5"></script>
+<script src="js/journey.js?v=6"></script>
 <script src="js/doodles.js"></script>
 <script>document.querySelectorAll('.vent').forEach(v=>{const b=v.querySelector('.vbtn');b.addEventListener('click',()=>{const o=v.classList.toggle('open');b.setAttribute('aria-expanded',o)});v.querySelectorAll('.vmenu a').forEach(a=>a.addEventListener('click',()=>{v.classList.remove('open');b.setAttribute('aria-expanded',false);b.blur()}))});</script>
 <script>

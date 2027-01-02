@@ -1,6 +1,6 @@
 // Journey: a sketchbook page of Himalayan peaks. Each peak is one point of my CV,
-// and a kid climbs them as you scroll. The kid moves at a steady pace both ways,
-// and the buttons step one peak back or forward, or skip the whole thing.
+// and a kid climbs them. It fits one screen and plays itself slowly; Back and Next
+// go one peak at a time, and the page scrolls past it like any other section.
 (function(){
 const STOPS=[
  {d:"Mussoorie",t:"Where it starts",x:"I grew up in the hills, where talented kids had very little to learn with."},
@@ -89,33 +89,58 @@ const cards=STOPS.map((s,i)=>{const c=document.createElement('div');c.className=
  c.querySelector('.cd').textContent=s.d;c.querySelector('h3').textContent=s.t;if(s.x)c.querySelector('.cx').textContent=s.x;if(s.img){const im=c.querySelector('.pjimg');im.src=s.img;im.alt=s.alt}if(s.href){const a=c.querySelector('.pjgo');a.href=s.href;a.textContent='see it →'}
  world.appendChild(c);return c});
 
-// scroll: a little under half a screen of scrolling per peak
-const PER=.45;let sc=1,off=0,shown=null;
+// The journey is one screen. `goal` is the peak he is heading for, `shown` where he is now.
+// Back and Next move the goal by one peak; left alone, it plays itself slowly.
+let sc=1,off=0,shown=0,vel=0,goal=0,hurry=false;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function size(){const ph=page.clientHeight;sc=Math.min(1.2,Math.max(.5,(ph-70)/H),Math.max(.5,page.clientWidth/600));off=Math.max(70,(ph-H*sc)/2+30);box.style.height=(innerHeight*(1+(N-1)*PER))+'px'}
-function target(){const r=box.getBoundingClientRect(),tot=box.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/Math.max(1,tot)))*(N-1)}
+const btnPrev=box.querySelector('.pjprev'),btnNext=box.querySelector('.pjnext'),btnPlay=box.querySelector('.pjplay'),btnSkip=box.querySelector('.pjskip'),count=box.querySelector('.pjcount');
+function size(){const ph=page.clientHeight;sc=Math.min(1.2,Math.max(.5,(ph-70)/H),Math.max(.5,page.clientWidth/600));off=Math.max(70,(ph-H*sc)/2+30)}
 function draw(v){const i0=Math.min(N-2,Math.floor(v)),t=v-i0;
  const L=peakLen(i0)+(peakLen(i0+1)-peakLen(i0))*t,[kx,ky]=at(L);
- const cam=Math.max(0,Math.min(W*sc-page.clientWidth,kx*sc-page.clientWidth*.4));
+ const cam=Math.max(0,Math.min(W*sc-page.clientWidth,kx*sc-page.clientWidth*(page.clientWidth<700?.5:.42)));
  world.style.transform=`translate(${-cam}px,${off}px) scale(${sc})`;
  kid.style.left=kx+'px';kid.style.top=ky+'px';
  bar.style.width=(v/(N-1)*100)+'%';
- const cur=Math.round(v);cards.forEach((c,k)=>c.classList.toggle('here',k===cur));flags.forEach((g,k)=>g.classList.toggle('on',k<=cur));
- btnPrev.disabled=cur<=0;btnNext.disabled=cur>=N-1}
-// the kid eases toward where the scroll says, never faster than a steady walk
-// (peaks a second, timed by the clock so he is not faster on a 120 or 144 Hz screen)
-const MAXV=1.1;let raf=0,prev=0;
-function tick(now){const dt=Math.min(.12,prev?(now-prev)/1000:.016),tg=target();prev=now;if(shown===null||reduce){shown=tg}else{let dv=(tg-shown)*(1-Math.exp(-5.6*dt));dv=Math.max(-MAXV*dt,Math.min(MAXV*dt,dv));shown=Math.abs(tg-shown)<.002?tg:shown+dv}
- draw(shown);const moving=Math.abs(tg-shown)>.002;kid.classList.toggle('walking',moving&&!reduce);kid.classList.toggle('back',tg<shown);
- raf=moving?requestAnimationFrame(tick):0;if(!raf)prev=0}
-const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
-// buttons
-const btnPrev=box.querySelector('.pjprev'),btnNext=box.querySelector('.pjnext'),btnSkip=box.querySelector('.pjskip');
-function goStop(k){k=Math.max(0,Math.min(N-1,k));const tot=box.offsetHeight-innerHeight,top=box.getBoundingClientRect().top+scrollY;scrollTo({top:top+tot*k/(N-1)+1,behavior:'smooth'})}
-btnPrev.addEventListener('click',()=>goStop(Math.round(shown)-1));
-btnNext.addEventListener('click',()=>goStop(Math.round(shown)+1));
+ const cur=Math.round(v);cards.forEach((c,k)=>c.classList.toggle('here',k===cur));flags.forEach((g,k)=>g.classList.toggle('on',k<=cur))}
+function label(){btnPrev.disabled=goal<=0;btnNext.disabled=goal>=N-1;count.textContent=(goal+1)+' of '+N}
+// a smooth start and a smooth stop, and no jolt when a button is pressed mid-walk
+let raf=0,prev=0;
+function tick(now){const dt=Math.min(.05,prev?(now-prev)/1000:.016);prev=now;
+ const st=hurry?.3:.6,top=hurry?Math.max(1.5,Math.abs(goal-shown)*.9):.5,w=2/st,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x);
+ const d=Math.max(-top*st,Math.min(top*st,shown-goal)),to=shown-d,tmp=(vel+w*d)*dt;
+ vel=(vel-w*tmp)*e;shown=Math.max(0,Math.min(N-1,to+(d+tmp)*e));
+ const moving=Math.abs(goal-shown)>.002;if(!moving){shown=goal;vel=0}
+ draw(shown);kid.classList.toggle('walking',moving);if(moving)kid.classList.toggle('back',goal<shown);
+ raf=moving?requestAnimationFrame(tick):0;if(!raf){prev=0;rest()}}
+function go(k,fast){goal=Math.max(0,Math.min(N-1,k));hurry=fast;clearTimeout(timer);label();
+ if(reduce){shown=goal;draw(shown);return}
+ if(!raf)raf=requestAnimationFrame(tick)}
+// auto-play: stop at each peak long enough to read its note, then walk to the next one
+let playing=!reduce,seen=false,timer=0;
+const PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" fill="currentColor"/></svg>';
+function setPlay(on){playing=on;btnPlay.innerHTML=(on?PAUSE:PLAY)+(on?'Pause':'Play');clearTimeout(timer);if(on)rest()}
+function rest(){clearTimeout(timer);if(!playing||raf)return;if(goal>=N-1){setPlay(false);return}
+ if(!seen||document.hidden)return;
+ timer=setTimeout(()=>{const lb=document.getElementById('lb');if(lb&&lb.open)return rest();go(goal+1,false)},Math.min(6000,1800+cards[goal].textContent.length*28))}
+new IntersectionObserver(es=>{seen=es[es.length-1].intersectionRatio>=.55;if(seen)rest();else clearTimeout(timer)},{threshold:[0,.55]}).observe(page);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else rest()});
+// any move by hand takes over from auto-play until Play is pressed
+function step(k){setPlay(false);go(k,true)}
+btnPrev.addEventListener('click',()=>step(goal-1));
+btnNext.addEventListener('click',()=>step(goal+1));
+btnPlay.addEventListener('click',()=>{if(playing)return setPlay(false);setPlay(true);if(goal>=N-1){playing=true;btnPlay.innerHTML=PAUSE+'Pause';go(0,true)}else if(!raf)go(goal+1,false)});
+// a click on another mountain's note goes to that mountain
+cards.forEach((c,k)=>c.addEventListener('click',e=>{if(k!==goal){e.preventDefault();e.stopPropagation();step(k)}},true));
 btnSkip.addEventListener('click',e=>{e.preventDefault();const n=box.nextElementSibling;scrollTo({top:n.getBoundingClientRect().top+scrollY-58,behavior:'auto'})});
-addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();shown=null;kick()});
-size();kick();
-const QP=new URLSearchParams(location.search).get('jp');if(QP!==null){shown=+QP;draw(shown)}
+addEventListener('keydown',e=>{if(!seen||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;
+ if(e.key==='ArrowRight'){e.preventDefault();step(goal+1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(goal-1)}});
+// swipe on a phone, or a sideways push on a trackpad: one mountain each
+let tx=0,ty=0;
+page.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+page.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)step(goal+(dx<0?1:-1))},{passive:true});
+let quiet=0;
+page.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now(),fresh=t-quiet>160;if(fresh&&Math.abs(e.deltaX)<4)return;quiet=t;if(fresh)step(goal+(e.deltaX>0?1:-1))},{passive:false});
+addEventListener('resize',()=>{size();draw(shown)});
+const QP=new URLSearchParams(location.search).get('jp');if(QP!==null){goal=shown=Math.max(0,Math.min(N-1,+QP||0));playing=false}
+size();draw(shown);label();setPlay(playing);
 })();

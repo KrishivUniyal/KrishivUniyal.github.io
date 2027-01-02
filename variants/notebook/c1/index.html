@@ -1317,7 +1317,7 @@ rail.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',e=>{e.pr
 measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{measure();tick()});addEventListener('load',()=>{measure();tick()});setTimeout(()=>{measure();tick()},1500);
 })();
 </script>
-<script src="js/journey.js"></script>
+<script src="js/journey-scroll.js"></script>
 <script src="js/doodles.js"></script>
 <script>document.querySelectorAll('.vent').forEach(v=>{const b=v.querySelector('.vbtn');b.addEventListener('click',()=>{const o=v.classList.toggle('open');b.setAttribute('aria-expanded',o)});v.querySelectorAll('.vmenu a').forEach(a=>a.addEventListener('click',()=>{v.classList.remove('open');b.setAttribute('aria-expanded',false);b.blur()}))});</script>
 <script>
