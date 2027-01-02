@@ -181,7 +181,8 @@ export function main(k: number) { const { route, pos, valleys, W } = GEO, w = W,
   gouache(c as any, [...M, [w + 20, H], [-20, H]], "#93a557", { seed: 82, tex: { cols: ["#b8bd6a", "#74934f", "#c9c47a", "#668a50"], n: 9000, len: 34, w: 4, ang: .12, jit: .6, a: .4 }, mottle: { cols: ["#6c8c4c", "#b9be70"], n: 1500, r: 9, a: .22, freq: .01 } });
   ln(c, M.filter((_, i) => i % 5 === 0), 83, 1.2, .5);
   { const g = c.createLinearGradient(0, 640, 0, 880); g.addColorStop(0, "rgba(38,82,68,0)"); g.addColorStop(1, "rgba(28,70,64,.72)"); c.fillStyle = g; c.fillRect(0, 640, w, 260); }
-  shelf.forEach(([x, y], i) => LM[i](c, x, y));
+  const lm = LM.filter((_, i) => i !== 2); // no stop uses the tarn any more
+  shelf.forEach(([x, y], i) => lm[i](c, x, y));
   wood(620, 46, 120, 34, 62, 84, "#3f6a52"); wood(520, 120, 250, 60, 96, 85, "#2f5a4b");
   for (let i = 0; i < 1500; i++) { const x = r() * w, y = mAt(x) + 10 + r() * r() * 190; if (shelf.some(([sx, sy]) => Math.abs(x - sx) < 96 && y > sy - 60 && y < sy + 22)) continue; tuft(c, x, y, 5 + (y - 560) * .03, r, "#7d9a50"); if (i % 9 === 0) { c.fillStyle = ["#fff6e0", "#f2b53a", "#d9694a"][i % 3]; c.beginPath(); c.arc(x + 3, y - 7, 1.9, 0, 7); c.fill(); } }
   return e; }

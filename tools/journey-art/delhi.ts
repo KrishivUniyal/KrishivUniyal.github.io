@@ -33,36 +33,36 @@ function redFort(c: C, x: number, y: number) { const A = "#b9543a"; shadow(c, x 
 
 // ---------------------------------------------------------------- the near ground, hills to Delhi and back
 export function dmain(k: number) {
-  const { route, pos, xs, valleys, W, bus, train, home } = GEO, [e, c] = canvas(W, k), r = rng(77), L = xs[3] + 150, Rr = xs[10] - 330;
+  const { route, pos, xs, valleys, W, bus, train, home } = GEO, [e, c] = canvas(W, k), r = rng(77), L = xs[2] + 150, Rr = xs[9] - 330;
   const yAt = (x: number) => { let i = 1; while (i < route.length - 1 && route[i][0] < x) i++; const a = route[i - 1], b = route[i]; return a[1] + (b[1] - a[1]) * clamp((x - a[0]) / ((b[0] - a[0]) || 1)); };
   const hw = (x: number) => x < (L + Rr) / 2 ? ss(L + 60, L - 40, x) : ss(Rr - 20, Rr + 120, x); // 1 in the mountains
-  const citi = (x: number) => x < xs[7] ? ss(xs[5] - 620, xs[5] - 380, x) : ss(xs[9] + 640, xs[9] + 400, x);
+  const citi = (x: number) => x < xs[6] ? ss(xs[4] - 620, xs[4] - 380, x) : ss(xs[8] + 640, xs[8] + 400, x);
   // mountains, with wooded foothills that step down to nothing
-  const fl: P[] = [[L + 130, 425], [L + 330, 462], [L + 540, 448], [L + 730, 492], [xs[4] + 90, 486], [xs[4] + 330, 528]], fr: P[] = [[Rr - 560, 528], [Rr - 360, 500], [Rr - 170, 462]];
+  const fl: P[] = [[L + 130, 425], [L + 330, 462], [L + 540, 448], [L + 730, 492], [xs[3] + 90, 486], [xs[3] + 330, 528]], fr: P[] = [[Rr - 560, 528], [Rr - 360, 500], [Rr - 170, 462]];
   const fd = (a: P[], s: number) => a.slice(1).map((q, i) => [(a[i][0] + q[0]) / 2 + s, Math.max(a[i][1], q[1]) + 42] as P);
-  const ridge: P[] = [...route.filter(p => p[0] <= L - 2), ...[...fl, ...fd(fl, 8)].sort((a, b) => a[0] - b[0]), [xs[4] + 470, 640], [Rr - 700, 640], ...[...fr, ...fd(fr, -8)].sort((a, b) => a[0] - b[0]), [Rr - 40, 545], ...route.filter(p => p[0] >= Rr)] as P[];
-  const hp = pos.filter((_, i) => i < 4 || i > 9), tops = [...hp, ...fl, ...fr].sort((a, b) => a[0] - b[0]), dips = [...valleys, ...fd(fl, 8), ...fd(fr, -8), [L - 10, 500] as P, [Rr - 20, 560] as P, [pos[13][0] + 190, 630] as P];
+  const ridge: P[] = [...route.filter(p => p[0] <= L - 2), ...[...fl, ...fd(fl, 8)].sort((a, b) => a[0] - b[0]), [xs[3] + 470, 640], [Rr - 700, 640], ...[...fr, ...fd(fr, -8)].sort((a, b) => a[0] - b[0]), [Rr - 40, 545], ...route.filter(p => p[0] >= Rr)] as P[];
+  const hp = pos.filter((_, i) => i < 3 || i > 8), tops = [...hp, ...fl, ...fr].sort((a, b) => a[0] - b[0]), dips = [...valleys, ...fd(fl, 8), ...fd(fr, -8), [L - 10, 500] as P, [Rr - 20, 560] as P, [pos[12][0] + 190, 630] as P];
   const topAt = range(e, c, k, { ridge, tops, dips, seed: 60, snow: 92, low: 560, lowF: (x) => 330 + 230 * hw(x), rib: 34, cap: (i) => hp.includes(tops[i]) ? .7 + (560 - tops[i][1]) / 240 : 0, pal: { snowL: "#fffaf0", snowS: "#a3bcd6", rockL: "#c0ab8e", rockM: "#8f8b8a", rockS: "#5d6c80", lowL: "#a3ab62", lowS: "#527a5a" } });
   for (let i = 0; i < ridge.length - 1; i += 3) ln(c, ridge.slice(i, i + 4), 500 + i, hw(ridge[i][0]) > .5 ? 1.9 : 1.2, hw(ridge[i][0]) > .5 ? .95 : .55);
   hp.forEach((p, i) => { for (let q = 0; q < 7; q++) { const s = q % 2 ? -1 : 1, x = p[0] + s * (14 + q * 9) + 8, y = Math.max(topAt(x) + 6, p[1] + 20 + q * 12), l = 26 + r() * 34; ln(c, [[x, y], [x + s * l * .18 + 3, y + l * .5], [x + s * l * .5, y + l]], 900 + i * 10 + q, .9, .5); } });
   for (let i = 0; i < route.length - 1; i++) { const a = route[i], b = route[i + 1]; if (hw((a[0] + b[0]) / 2) < .3) continue; S(c, [[a[0], a[1] + 2.5], [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 3.5], [b[0], b[1] + 2.5]], 3.4, 3.4, "#ecd5a2", .8); }
   // foothill woods
-  { const R = rng(301), q: [number, number, number][] = []; for (let i = 0; i < 1500; i++) { const x = i % 3 ? L - 20 + R() * (xs[4] + 430 - L) : Rr - 680 + R() * 690, t = topAt(x), y = t + 4 + R() * Math.max(6, yAt(x) - t); if (vn(x * .011, y * .014, 9) > .42) q.push([x, y, 13 + R() * 15]); } q.sort((a, b) => a[1] - b[1]).forEach(([x, y, h], i) => deodar(c, x, y, h, 30100 + i, mix("#4b7460", "#6f9a5b", R()))); }
+  { const R = rng(301), q: [number, number, number][] = []; for (let i = 0; i < 1500; i++) { const x = i % 3 ? L - 20 + R() * (xs[3] + 430 - L) : Rr - 680 + R() * 690, t = topAt(x), y = t + 4 + R() * Math.max(6, yAt(x) - t); if (vn(x * .011, y * .014, 9) > .42) q.push([x, y, 13 + R() * 15]); } q.sort((a, b) => a[1] - b[1]).forEach(([x, y, h], i) => deodar(c, x, y, h, 30100 + i, mix("#4b7460", "#6f9a5b", R()))); }
   // the ground itself
-  const base = (x: number) => 622 + (fb(x * .006, 1, 70, 3) - .5) * 56, shelf = valleys.map((v, i) => [i ? v[0] : 205, Math.min(628, Math.max(v[1] + 50, 604)), i < 4 ? i : i + 7] as [number, number, number]), M: P[] = [];
-  for (let x = -20; x <= W + 20; x += 6) { const q = hw(x); let y = base(x); shelf.forEach(([sx, sy]) => { y += (sy - 24 - y) * ss(190, 60, Math.abs(x - sx)); }); if (x > 330 && x < pos[13][0] + 150) y = Math.max(y, topAt(x) + 14); M.push([x, q > .99 ? y : y * q + (yAt(x) + 1) * (1 - q)]); }
+  const base = (x: number) => 622 + (fb(x * .006, 1, 70, 3) - .5) * 56, shelf = valleys.map((v, i) => [i ? v[0] : 205, Math.min(628, Math.max(v[1] + 50, 604)), i < 3 ? [0, 1, 3][i] : i + 8] as [number, number, number]), M: P[] = [];
+  for (let x = -20; x <= W + 20; x += 6) { const q = hw(x); let y = base(x); shelf.forEach(([sx, sy]) => { y += (sy - 24 - y) * ss(190, 60, Math.abs(x - sx)); }); if (x > 330 && x < pos[12][0] + 150) y = Math.max(y, topAt(x) + 14); M.push([x, q > .99 ? y : y * q + (yAt(x) + 1) * (1 - q)]); }
   const mAt = (x: number) => M[clamp(Math.round((x + 20) / 6), 0, M.length - 1)][1];
-  const wood = (n: number, lo: number, hi: number, h0: number, h1: number, s: number, col: string) => { const R = rng(s), q: [number, number, number, number][] = []; for (let i = 0; i < n; i++) { const x = R() * W, y = mAt(x) + lo + R() * (hi - lo), far = x < W / 2 ? ss(xs[4] + 500, xs[4] - 100, x) : ss(Rr - 300, Rr + 60, x); if (R() > far || (lo < 0 && hw(x) < .9) || (hw(x) < .9 && y < mAt(x) + 44)) continue; if (shelf.some(([sx, sy]) => Math.abs(x - sx) < 104 && y > sy - 70 && y < sy + 34) || vn(x * .011, y * .012, s) < .44 || y - h1 < topAt(x) - 4 && lo < 0) continue; q.push([x, y, h0 + (h1 - h0) * clamp((y - mAt(x) - lo) / (hi - lo)) * (.8 + R() * .4), i]); } q.sort((a, b) => a[1] - b[1]).forEach(([x, y, h, i]) => deodar(c, x, y, h, s * 100 + i, mix(col, i % 3 ? "#5f8a55" : "#2f5548", vn(i * 3.1, 1, s) * .45))); };
+  const wood = (n: number, lo: number, hi: number, h0: number, h1: number, s: number, col: string) => { const R = rng(s), q: [number, number, number, number][] = []; for (let i = 0; i < n; i++) { const x = R() * W, y = mAt(x) + lo + R() * (hi - lo), far = x < W / 2 ? ss(xs[3] + 500, xs[3] - 100, x) : ss(Rr - 300, Rr + 60, x); if (R() > far || (lo < 0 && hw(x) < .9) || (hw(x) < .9 && y < mAt(x) + 44)) continue; if (shelf.some(([sx, sy]) => Math.abs(x - sx) < 104 && y > sy - 70 && y < sy + 34) || vn(x * .011, y * .012, s) < .44 || y - h1 < topAt(x) - 4 && lo < 0) continue; q.push([x, y, h0 + (h1 - h0) * clamp((y - mAt(x) - lo) / (hi - lo)) * (.8 + R() * .4), i]); } q.sort((a, b) => a[1] - b[1]).forEach(([x, y, h, i]) => deodar(c, x, y, h, s * 100 + i, mix(col, i % 3 ? "#5f8a55" : "#2f5548", vn(i * 3.1, 1, s) * .45))); };
   wood(1700, -75, 6, 15, 27, 81, "#4b7460");
   G(c, [...M, [W + 20, H], [-20, H]], "#93a557", { seed: 82, tex: { cols: ["#b8bd6a", "#74934f", "#c9c47a", "#668a50"], n: 15000, len: 34, w: 4, ang: .12, jit: .6, a: .4 }, mottle: { cols: ["#6c8c4c", "#b9be70"], n: 2500, r: 9, a: .22, freq: .01 } });
   // the plains: strips of wheat, mustard and young green, with tree-lined edges
   const fields = (x0: number, x1: number, s: number) => { const R = rng(s), rows = [592, 618, 650, 690, 745, 830, 905]; for (let j = 0; j < rows.length - 1; j++) { let x = x0 - 40 + R() * 60; while (x < x1) { const w = (90 + R() * 130) * (1 + j * .22), a = rows[j], b = rows[j + 1] + 2, sh = (b - a) * .5, col = ["#d9bd5e", "#e3c93f", "#8fae55", "#b9b65c", "#7a9c4b", "#cfa955"][Math.floor(R() * 6)], ed = Math.min(ss(x0 - 60, x0 + 200, x), ss(x1, x1 - 220, x)); if (R() < ed * 2) { G(c, [[x, a], [x + w, a], [x + w - sh, b], [x - sh, b]], col, { seed: s + j * 40 + Math.floor(x), wob: 2.5, a: .96, tex: { cols: [lighten(col, .22), darken(col, .18)], n: Math.round(w * .9), len: 14 + j * 5, w: 2.4, ang: col === "#8fae55" ? 1.9 : .05, jit: .3, a: .5 } }); ln(c, [[x - sh, b], [x + w - sh, b]], s + j * 9 + Math.floor(x), 1.1, .35); } x += w; } } };
-  fields(xs[4] + 700, xs[5] - 780, 400); fields(xs[9] + 800, Rr - 420, 900);
+  fields(xs[3] + 700, xs[4] - 780, 400); fields(xs[8] + 800, Rr - 420, 900);
   // the river, and the girder bridge the train crosses
   const river = (x: number, s: number) => { G(c, [[x - 92, 566], [x + 92, 566], [x + 128, 640], [x + 90, 720], [x + 170, 905], [x - 190, 905], [x - 110, 720], [x - 70, 640]], "#6ba7b5", { seed: s, wob: 6, rim: "#3b7280", rimW: 1.5, tex: { cols: ["#d8ece9", "#4b8fa1"], n: 380, len: 30, w: 2.4, ang: 0, jit: .12, a: .55 } }); for (const q of [-84, 0, 84]) shape(c, [[x + q - 9, 566], [x + q + 9, 566], [x + q + 12, 622], [x + q - 12, 622]], "#b7a88c", s + 5 + q); };
   const girder = (x: number, s: number) => { for (let i = -2; i < 2; i++) { const a = x + i * 58; ln(c, [[a, 560], [a + 29, 508], [a + 58, 560]], s + i, 3.2, .85); ln(c, [[a, 560], [a, 508]], s + 9 + i, 2, .7); } ln(c, [[x - 116, 508], [x + 116, 508]], s + 20, 3.4, .9); ln(c, [[x + 116, 560], [x + 116, 508]], s + 21, 2, .7); };
   // Delhi: a wide road, kerbs, then lawns
-  const cx0 = xs[5] - 760, cx1 = xs[9] + 740;
+  const cx0 = xs[4] - 760, cx1 = xs[8] + 740;
   G(c, [[cx0 - 60, 558], [cx1 + 60, 558], [cx1 + 130, 905], [cx0 - 130, 905]], "#8fa85c", { seed: 1001, wob: 5, tex: { cols: ["#b3bf70", "#708f4c"], n: 5000, len: 22, w: 3, ang: .1, jit: .5, a: .4 } });
   G(c, [[cx0 - 50, 554], [cx1 + 50, 554], [cx1 + 54, 592], [cx0 - 54, 592]], "#dccba8", { seed: 1002, wob: 1.5, rim: "#8a7a5e", rimW: 1, tex: { cols: ["#efe2c4", "#c1ae88"], n: 1600, len: 16, w: 2, ang: 0, jit: .1, a: .4 } });
   for (let x = cx0 - 40; x < cx1 + 40; x += 42) ln(c, [[x, 556], [x - 5, 590]], 1100 + x, .8, .3);
@@ -70,34 +70,34 @@ export function dmain(k: number) {
   for (let x = cx0 - 50, i = 0; x < cx1 + 50; x += 22, i++) { c.fillStyle = i % 2 ? "#2b2f38" : "#f2c12e"; c.fillRect(x, 592, 22, 5); } for (let x = cx0 - 20; x < cx1 + 30; x += 74) S(c, [[x, 632], [x + 34, 632]], 3.4, 3.4, "#f4eedd", .9);
   { const g = c.createLinearGradient(0, 660, 0, 890); g.addColorStop(0, "rgba(38,82,68,0)"); g.addColorStop(1, "rgba(28,70,64,.72)"); c.fillStyle = g; c.fillRect(0, 660, W, 240); }
   // the hill road, with white parapet stones on the valley side
-  const rd: P[] = route.filter(p => p[0] >= bus[0] - 45 && p[0] <= bus[1] + 2); rd.push([xs[4] - 60, 522]); const off = (d: number): P[] => rd.map(([x, y]) => [x, y + d]);
+  const rd: P[] = route.filter(p => p[0] >= bus[0] - 45 && p[0] <= bus[1] + 2); rd.push([xs[3] - 60, 522]); const off = (d: number): P[] => rd.map(([x, y]) => [x, y + d]);
   G(c, [...off(-3), ...off(15).reverse()], "#7f7d7a", { seed: 1200, wob: .8, rim: "#4b4740", rimW: 1.1 }); for (let i = 0; i < rd.length - 1; i += 2) S(c, [[rd[i][0], rd[i][1] + 6], [rd[i + 1][0], rd[i + 1][1] + 6]], 1.6, 1.6, "#f4eedd", .9); for (let i = 0; i < rd.length; i++) { const [x, y] = rd[i]; shape(c, rect(x - 4, y + 13, 9, 8), i % 2 ? "#fbf7ec" : "#2f3440", 1210 + i, false); }
   // the railway: ballast, sleepers, two rails
-  river(xs[4] + 950, 1300); river(xs[10] - 1205, 1340);
-  const rail = (a: number, b: number, s: number) => { for (let x = a; x < b; x += 200) { const w = Math.min(200, b - x); if ([xs[4] + 950, xs[10] - 1205].some(q => x + w > q - 110 && x < q + 110)) { shape(c, rect(x, 558, w, 9), "#8b5a43", s + x, false); continue; } G(c, [[x, 557], [x + w, 557], [x + w + 6, 572], [x - 6, 572]], "#a2978a", { seed: s + x, wob: 1.6, mottle: { cols: ["#7d7468", "#c7bdae"], n: 130, r: 2, a: .7, freq: .1 } }); } for (let x = a; x < b; x += 15) S(c, [[x, 557], [x - 3, 566]], 3.4, 3.4, "#5b4636", .9); S(c, [[a, 556], [(a + b) / 2, 556], [b, 556]], 2.4, 2.4, "#4f5560"); S(c, [[a, 563], [(a + b) / 2, 563], [b, 563]], 2.6, 2.6, "#3f444e"); };
-  rail(xs[4] + 60, xs[5] - 30, 2000); rail(xs[9] + 50, xs[10] - 270, 5000); girder(xs[4] + 950, 2900); girder(xs[10] - 1205, 2940);
+  river(xs[3] + 950, 1300); river(xs[9] - 1205, 1340);
+  const rail = (a: number, b: number, s: number) => { for (let x = a; x < b; x += 200) { const w = Math.min(200, b - x); if ([xs[3] + 950, xs[9] - 1205].some(q => x + w > q - 110 && x < q + 110)) { shape(c, rect(x, 558, w, 9), "#8b5a43", s + x, false); continue; } G(c, [[x, 557], [x + w, 557], [x + w + 6, 572], [x - 6, 572]], "#a2978a", { seed: s + x, wob: 1.6, mottle: { cols: ["#7d7468", "#c7bdae"], n: 130, r: 2, a: .7, freq: .1 } }); } for (let x = a; x < b; x += 15) S(c, [[x, 557], [x - 3, 566]], 3.4, 3.4, "#5b4636", .9); S(c, [[a, 556], [(a + b) / 2, 556], [b, 556]], 2.4, 2.4, "#4f5560"); S(c, [[a, 563], [(a + b) / 2, 563], [b, 563]], 2.6, 2.6, "#3f444e"); };
+  rail(xs[3] + 60, xs[4] - 30, 2000); rail(xs[8] + 50, xs[9] - 270, 5000); girder(xs[3] + 950, 2900); girder(xs[9] - 1205, 2940);
   // overhead line
   const mast = (a: number, b: number, s: number) => { for (let x = a; x < b; x += 190) { S(c, [[x, 556], [x, 418]], 3.4, 2.6, "#6d747d"); S(c, [[x, 430], [x + 30, 424]], 2, 2, "#6d747d"); ln(c, [[x + 30, 426], [x + 125, 434], [x + 220, 426]], s + x, .9, .6); } };
   mast(train[0] + 520, train[1] - 30, 3000); mast(home[0] + 520, home[1] - 30, 3500);
   station(c, train[0] + 245, 555, "DEHRADUN", "देहरादून", 4000); station(c, train[1] + 245, 555, "NEW DELHI", "नई दिल्ली", 4200); station(c, home[0] + 245, 555, "NEW DELHI", "नई दिल्ली", 4400); station(c, home[1] + 245, 555, "DEHRADUN", "देहरादून", 4600);
   // things along the line
   const hut = (x: number, y: number, s: number) => { house(c, x, y, 52, 24, "#dcb98a", "#9a6b3e", s, 2); neem(c, x - 26, y + 6, 62, s + 50); };
-  hut(xs[4] + 1150, 604, 4800); hut(xs[10] - 1010, 604, 4850); person(c, xs[4] + 1250, 622, 30, "#c9452f", "#f3ead2", 4870, 1); person(c, xs[4] + 1290, 626, 29, "#e0a02e", "#7a4a35", 4875); person(c, xs[10] - 1040, 622, 30, "#3f7c9a", "#f3ead2", 4880);
-  for (const [x, y, h] of [[xs[4] + 640, 600, 70], [xs[4] + 700, 660, 96], [xs[4] + 1130, 690, 110], [xs[4] + 1330, 668, 96], [xs[10] - 1400, 680, 104], [xs[10] - 1000, 680, 98], [xs[10] - 820, 612, 70]] as [number, number, number][]) neem(c, x, y, h, Math.round(x), "#5b8a4c");
+  hut(xs[3] + 1150, 604, 4800); hut(xs[9] - 1010, 604, 4850); person(c, xs[3] + 1250, 622, 30, "#c9452f", "#f3ead2", 4870, 1); person(c, xs[3] + 1290, 626, 29, "#e0a02e", "#7a4a35", 4875); person(c, xs[9] - 1040, 622, 30, "#3f7c9a", "#f3ead2", 4880);
+  for (const [x, y, h] of [[xs[3] + 640, 600, 70], [xs[3] + 700, 660, 96], [xs[3] + 1130, 690, 110], [xs[3] + 1330, 668, 96], [xs[9] - 1400, 680, 104], [xs[9] - 1000, 680, 98], [xs[9] - 820, 612, 70]] as [number, number, number][]) neem(c, x, y, h, Math.round(x), "#5b8a4c");
   // Delhi's landmarks stand between the notes, drawn larger than the hill ones
   const mid = (i: number) => (xs[i - 1] + xs[i]) / 2;
-  flats(c, xs[5] - 800, 560, 66, 120, "#e2c9a0", 5100); flats(c, xs[9] + 740, 560, 70, 132, "#e6d3b0", 5140);
-  at(c, xs[5] + 2, 556, 1.9, LM[5]); redFort(c, mid(6) + 32, 556);
-  at(c, mid(7), 556, 1.7, LM[7]); at(c, mid(8), 556, 1.55, LM[8]); at(c, mid(9), 556, 2.25, LM[9]);
+  flats(c, xs[4] - 800, 560, 66, 120, "#e2c9a0", 5100); flats(c, xs[8] + 740, 560, 70, 132, "#e6d3b0", 5140);
+  at(c, xs[4] + 2, 556, 1.9, LM[5]); redFort(c, mid(5) + 32, 556);
+  at(c, mid(6), 556, 1.7, LM[7]); at(c, mid(7), 556, 1.55, LM[8]); at(c, mid(8), 556, 2.25, LM[9]);
   // street life
-  for (const x of [xs[5] - 520, xs[5] - 190, xs[5] + 130, xs[6] - 30, xs[6] + 90, xs[7] - 60, xs[7] + 50, xs[8] - 80, xs[8] + 60, xs[9] + 210]) { S(c, [[x, 592], [x, 470]], 3.6, 2.6, "#3b4a52"); S(c, [[x, 472], [x + 9, 462], [x + 26, 462]], 2.4, 2, "#3b4a52"); S(c, [[x + 18, 464], [x + 32, 464]], 5, 5, "#f4cf72"); }
-  const cars: [number, number][] = [[xs[5] - 40, 660], [xs[5] + 300, 622], [xs[6] + 30, 658], [xs[6] + 300, 624], [xs[7] + 130, 660], [xs[8] - 60, 622], [xs[8] + 190, 660], [xs[9] - 10, 624], [xs[9] + 250, 658]]; cars.sort((a, b) => a[1] - b[1]).forEach(([x, y], i) => at(c, x, y, 1.25, (q, a, b) => auto(q, a, b, 5300 + i * 9)));
+  for (const x of [xs[4] - 520, xs[4] - 190, xs[4] + 130, xs[5] - 30, xs[5] + 90, xs[6] - 60, xs[6] + 50, xs[7] - 80, xs[7] + 60, xs[8] + 210]) { S(c, [[x, 592], [x, 470]], 3.6, 2.6, "#3b4a52"); S(c, [[x, 472], [x + 9, 462], [x + 26, 462]], 2.4, 2, "#3b4a52"); S(c, [[x + 18, 464], [x + 32, 464]], 5, 5, "#f4cf72"); }
+  const cars: [number, number][] = [[xs[4] - 40, 660], [xs[4] + 300, 622], [xs[5] + 30, 658], [xs[5] + 300, 624], [xs[6] + 130, 660], [xs[7] - 60, 622], [xs[7] + 190, 660], [xs[8] - 10, 624], [xs[8] + 250, 658]]; cars.sort((a, b) => a[1] - b[1]).forEach(([x, y], i) => at(c, x, y, 1.25, (q, a, b) => auto(q, a, b, 5300 + i * 9)));
   for (let x = cx0 - 60, i = 0; x < cx1 + 60; x += 105 + r() * 60, i++) neem(c, x, 730 + r() * 40, 88 + r() * 26, 5600 + i * 20, ["#4f7f4a", "#5d8a4e", "#47754a"][i % 3]);
   // the hills again: landmarks on their meadows, trees and grass in front
-  shelf.forEach(([x, y, i]) => LM[i](c, x, y)); at(c, xs[4] + 20, 592, 1.25, LM[4]);
-  at(c, xs[10] - 240, 590, 1.25, LM[10]);
+  shelf.forEach(([x, y, i]) => LM[i](c, x, y)); at(c, xs[3] + 20, 592, 1.25, LM[4]);
+  at(c, xs[9] - 240, 590, 1.25, LM[10]);
   wood(1300, 46, 120, 34, 62, 84, "#3f6a52"); wood(1100, 120, 250, 60, 96, 85, "#2f5a4b");
-  for (let i = 0; i < 3200; i++) { const x = r() * W, y = mAt(x) + 10 + r() * r() * 190; if (x > cx0 - 130 && x < cx1 + 130 || x > xs[4] + 480 && x < Rr - 300 && y < 600 || hw(x) < .5 && y < mAt(x) + 32) continue; if (shelf.some(([sx, sy]) => Math.abs(x - sx) < 96 && y > sy - 60 && y < sy + 22)) continue; tuft(c, x, y, 5 + (y - 560) * .03, r, "#7d9a50"); if (i % 9 === 0) { c.fillStyle = ["#fff6e0", "#f2b53a", "#d9694a"][i % 3]; c.beginPath(); c.arc(x + 3, y - 7, 1.9, 0, 7); c.fill(); } }
+  for (let i = 0; i < 3200; i++) { const x = r() * W, y = mAt(x) + 10 + r() * r() * 190; if (x > cx0 - 130 && x < cx1 + 130 || x > xs[3] + 480 && x < Rr - 300 && y < 600 || hw(x) < .5 && y < mAt(x) + 32) continue; if (shelf.some(([sx, sy]) => Math.abs(x - sx) < 96 && y > sy - 60 && y < sy + 22)) continue; tuft(c, x, y, 5 + (y - 560) * .03, r, "#7d9a50"); if (i % 9 === 0) { c.fillStyle = ["#fff6e0", "#f2b53a", "#d9694a"][i % 3]; c.beginPath(); c.arc(x + 3, y - 7, 1.9, 0, 7); c.fill(); } }
   return e;
 }
 // the flat horizon of the plains: hazy tree lines

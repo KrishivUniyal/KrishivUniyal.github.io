@@ -5,7 +5,6 @@
 const STOPS=[
  {d:"Mussoorie",t:"Where it starts",x:"I grew up in the hills, where talented kids had very little to learn with."},
  {d:"May 2023 – Present",t:"Founder, MediMate",x:"Learned to code independently and built an app that helps small private clinics in India manage patient records. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB.",mine:1,href:"#medimate"},
- {d:"Aug 2023 – Jun 2024",t:"Director, Teach A Man To Fish",x:"Led student-run startups in the School Enterprise Challenge to profit and a Silver Award."},
  {d:"May 2024 – Present",t:"Founder, Walk The Summit",x:"A student-led non-profit bringing quality education to remote Himalayan villages.",mine:1,href:"#wts"},
  {d:"Apr – Oct 2025",t:"ESL Instructor, ENGin",x:"1:1 spoken English for Ukrainian learners, built around their job goals.",img:"img/engin.jpg",alt:"A 1:1 ENGin English session on a video call with a learner in Ukraine"},
  {d:"Jul – Aug 2025",t:"Finance Research Fellowship, SRCC",x:"Top 6% of applicants; trained by investment banking, VC and consulting professionals."},
@@ -53,7 +52,7 @@ const peakLen=i=>RL[peakIdx[i]];
 // It loads after the rest of the page, or sooner if the reader is close.
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
 const layers=['sky','far','mid'].map((n,i)=>{const d=document.createElement('div');d.className='pjlay pj-'+n;d.innerHTML='<img alt="" decoding="async" data-src="img/journey/'+n+'.webp?v=1" width="'+[2600,2900,3700][i]+'" height="900">';page.insertBefore(d,world);return[d,[2600,2900,3700][i]]});
-for(let x=0,i=0;x<W;x+=1200,i++){const im=document.createElement('img');im.alt='';im.decoding='async';im.className='pjart';im.dataset.src='img/journey/main'+i+'.webp?v=2';im.style.left=x+'px';im.width=Math.min(1200,W-x);im.height=900;world.insertBefore(im,svg)}
+for(let x=0,i=0;x<W;x+=1200,i++){const im=document.createElement('img');im.alt='';im.decoding='async';im.className='pjart';im.dataset.src='img/journey/main'+i+'.webp?v=3';im.style.left=x+'px';im.width=Math.min(1200,W-x);im.height=900;world.insertBefore(im,svg)}
 const load=()=>{page.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
 const lazy=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lazy.disconnect();load()}},{rootMargin:'250% 0px'});lazy.observe(page);
 // otherwise fetch it once the rest of the page is in, so it is ready before anyone gets here

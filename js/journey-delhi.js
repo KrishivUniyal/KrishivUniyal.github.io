@@ -7,7 +7,6 @@
 const STOPS=[
  {d:"Mussoorie",t:"Where it starts",x:"I grew up in the hills, where talented kids had very little to learn with."},
  {d:"May 2023 – Present",t:"Founder, MediMate",x:"Learned to code independently and built an app that helps small private clinics in India manage patient records. 39th of 9,000+ in ATL Tinkerpreneur 2023; Atal Catalysts at ISB.",mine:1,href:"#medimate"},
- {d:"Aug 2023 – Jun 2024",t:"Director, Teach A Man To Fish",x:"Led student-run startups in the School Enterprise Challenge to profit and a Silver Award."},
  {d:"May 2024 – Present",t:"Founder, Walk The Summit",x:"A student-led non-profit bringing quality education to remote Himalayan villages.",mine:1,href:"#wts"},
  {d:"Apr – Oct 2025",t:"ESL Instructor, ENGin",x:"1:1 spoken English for Ukrainian learners, built around their job goals.",img:"img/engin.jpg",alt:"A 1:1 ENGin English session on a video call with a learner in Ukraine"},
  {d:"Jul – Aug 2025",t:"Finance Research Fellowship, SRCC",x:"Top 6% of applicants; trained by investment banking, VC and consulting professionals."},
@@ -37,10 +36,10 @@ const groundAt=x=>{let i=1;while(i<route.length-1&&route[i][0]<x)i++;const a=rou
 // route index of peak i is 2i+2; walking from peak to peak covers that stretch of the path
 const peakLen=i=>RL[peakIdx[i]];
 // long rides take longer: U is each stop's place on the clock, in ordinary walks
-const U=[0];for(let i=1;i<N;i++)U.push(U[i-1]+(i===4?2:i===5||i===10?3.2:xs[i]-xs[i-1]>400?1.3:1));
+const U=[0];for(let i=1;i<N;i++)U.push(U[i-1]+(i===3?2:i===4||i===9?3.2:xs[i]-xs[i-1]>400?1.3:1));
 const ease=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
-const hilly=x=>x<(xs[7])?1-ease(xs[3]+250,xs[4]+800,x):ease(xs[10]-1150,xs[10]-250,x);
-const urban=x=>x<(xs[7])?ease(xs[5]-1200,xs[5]-600,x):1-ease(xs[9]+450,xs[9]+1000,x);
+const hilly=x=>x<(xs[6])?1-ease(xs[2]+250,xs[3]+800,x):ease(xs[9]-1150,xs[9]-250,x);
+const urban=x=>x<(xs[6])?ease(xs[4]-1200,xs[4]-600,x):1-ease(xs[8]+450,xs[8]+1000,x);
 
 // the painted scenery (tools/journey-art): far layers drift slower than near ones.
 // It loads after the rest of the page, or sooner if the reader is close.
@@ -48,7 +47,7 @@ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setA
 const LAY=[['sky',2600,.03,'?v=1'],['far',2900,.1,'?v=1'],['d-plain',2900,.16,''],['d-far',2900,.14,''],['mid',3700,.24,'?v=1'],['d-mid',3700,.26,'']];
 const layers=LAY.map(([n,w,p,v])=>{const d=document.createElement('div');d.className='pjlay pj-'+n;d.innerHTML='<img alt="" decoding="async" data-src="img/journey/'+n+'.webp'+v+'" width="'+w+'" height="900">';page.insertBefore(d,world);return[d,w,p]});
 const dust=document.createElement('div');dust.className='pjdust';page.insertBefore(dust,layers[1][0]);
-for(let x=0,i=0;x<W;x+=1200,i++){const im=document.createElement('img');im.alt='';im.decoding='async';im.className='pjart';im.dataset.src='img/journey/d-main'+i+'.webp';im.style.left=x+'px';im.width=Math.min(1200,W-x);im.height=900;world.insertBefore(im,svg)}
+for(let x=0,i=0;x<W;x+=1200,i++){const im=document.createElement('img');im.alt='';im.decoding='async';im.className='pjart';im.dataset.src='img/journey/d-main'+i+'.webp?v=2';im.style.left=x+'px';im.width=Math.min(1200,W-x);im.height=900;world.insertBefore(im,svg)}
 const load=()=>{page.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
 const lazy=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lazy.disconnect();load()}},{rootMargin:'250% 0px'});lazy.observe(page);
 // otherwise fetch it once the rest of the page is in, so it is ready before anyone gets here
@@ -71,7 +70,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const btnPrev=box.querySelector('.pjprev'),btnNext=box.querySelector('.pjnext'),btnPlay=box.querySelector('.pjplay'),btnSkip=box.querySelector('.pjskip'),count=box.querySelector('.pjcount');
 function size(){const ph=page.clientHeight;sc=Math.min(1.2,Math.max(.5,(ph-70)/H),Math.max(.5,page.clientWidth/600));off=Math.max(70,(ph-H*sc)/2+30);
  // the note he is standing at grows until it reads easily, as far as the space above it allows
- cards.forEach((c,i)=>c.style.setProperty('--cz',Math.max(1.05,Math.min(1.5,Math.max(i>3&&i<10?1.36:1.07,.96/sc),(off+(pos[i][1]-104)*sc-(page.clientWidth<700?112:90))/(c.offsetHeight*sc))).toFixed(3)))}
+ cards.forEach((c,i)=>c.style.setProperty('--cz',Math.max(1.05,Math.min(1.5,Math.max(i>2&&i<9?1.36:1.07,.96/sc),(off+(pos[i][1]-104)*sc-(page.clientWidth<700?112:90))/(c.offsetHeight*sc))).toFixed(3)))}
 function draw(v){let i0=0;while(i0<N-2&&v>=U[i0+1])i0++;const t=(v-U[i0])/(U[i0+1]-U[i0]);
  const L=peakLen(i0)+(peakLen(i0+1)-peakLen(i0))*t,[kx,ky]=at(L);
  const cam=Math.max(0,Math.min(W*sc-page.clientWidth,kx*sc-page.clientWidth*(page.clientWidth<700?.5:.42)));
