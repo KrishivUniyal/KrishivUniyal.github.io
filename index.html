@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=Playfair+Display:wght@800;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#0b2140;--chalk:#ece6d8;--dim:#b8c0cc;--paper:#fbf7ee;--ink:#1d2433;--soft:#555e6e;--pen:#2441a0;--sand:#d0603f;--marigold:#f2a531;--rule:#cfdbec;--hand:"Caveat","Kalam",cursive;--display:"Fraunces",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -1120,6 +1121,87 @@ html{scroll-padding-top:58px}
 .snb .vcrdeck{gap:max(6px,calc(12 * var(--u)));padding:calc(13 * var(--u)) 2px 0}.snb .vcrdeck .vbar{flex-basis:50px;min-width:44px}.snb .vcrdeck time{flex:none;padding:10px 8px;font-size:max(12px,calc(17 * var(--u)))}
 .snb .vcrdeck button{font-size:max(12.5px,calc(16 * var(--u)));padding:0 max(7px,calc(13 * var(--u)))}.snb .vcrdeck .vplay{min-width:max(80px,calc(122 * var(--u)));font-size:max(15px,calc(19 * var(--u)))}
 }
+/* in the papers: an old broadsheet that spins in, unfolds and turns its pages */
+.papers{--n:calc(100cqw / 470);container-type:inline-size;margin:64px 0 0}
+.npstage{perspective:calc(2600 * var(--n))}
+.npg{position:relative;box-sizing:border-box;display:flex;flex-direction:column;padding:calc(20 * var(--n)) calc(24 * var(--n));color:#1f1a13;font-family:"Old Standard TT",Georgia,serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .13 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)' opacity='.42'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 50%,#efe5cc 55%,#dfcfa9)}
+.npg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 49.3%,rgba(70,50,20,.2) 49.9%,rgba(255,250,235,.5) 50.1%,transparent 51%)}
+.papers h2{margin:0;font:400 calc(84 * var(--n))/1 "UnifrakturMaguntia","Old Standard TT",serif;text-align:center;color:#17120b;white-space:nowrap}
+.npdate,.nprun{display:flex;justify-content:space-between;border:solid #1f1a13;border-width:1px 0 3px;border-bottom-style:double;margin:calc(8 * var(--n)) 0 calc(12 * var(--n));padding:calc(5 * var(--n)) 2px;font-weight:700;font-size:max(12px,calc(17 * var(--n)));line-height:1.2}
+.nprun{margin-top:0}
+.npa{display:flex;flex-direction:column;min-width:0}
+.npa h4{margin:0;font:900 calc(25 * var(--n))/1.08 "Playfair Display",Georgia,serif;color:#17120b;text-wrap:balance}
+.npo{margin:calc(5 * var(--n)) 0 calc(8 * var(--n));font-size:max(12px,calc(16 * var(--n)));line-height:1.15;color:#54452c}
+.npa button{all:unset;display:block;cursor:zoom-in;position:relative;background:#fff;border:1px solid rgba(31,26,19,.65);line-height:0;transition:transform .25s,box-shadow .25s}
+.npa img{width:100%;height:auto;aspect-ratio:var(--a);object-fit:contain;filter:grayscale(1) sepia(.34) contrast(1.06);transition:filter .35s}
+.npa button:hover{transform:scale(1.035) rotate(-.6deg);box-shadow:0 10px 22px rgba(40,25,5,.4);z-index:3}.npa button:hover img{filter:none}
+.papers button:focus-visible{outline:3px solid #2441a0;outline-offset:3px}
+.nprow{flex:1;display:flex;gap:calc(20 * var(--n));align-items:stretch}.nprow .npa{flex:var(--a) 1 0;justify-content:space-between}.nprow .npa h4{flex:1}
+.nprow .npa+.npa{position:relative}.nprow .npa+.npa::before{content:"";position:absolute;left:calc(-10 * var(--n));top:0;bottom:0;border-left:1px solid rgba(31,26,19,.5)}
+.npl{margin:0 0 calc(12 * var(--n));font-size:max(14px,calc(19 * var(--n)));line-height:1.28}
+.npidx{border:1px solid #1f1a13;outline:1px solid #1f1a13;outline-offset:3px;margin:4px;padding:calc(9 * var(--n)) calc(12 * var(--n))}.npidx b{display:block;text-align:center;font:900 calc(24 * var(--n))/1 "Playfair Display",serif;margin-bottom:calc(5 * var(--n))}
+.npidx button{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;gap:10px;cursor:pointer;font-size:max(13px,calc(16.5 * var(--n)));line-height:1.2;padding:calc(3.5 * var(--n)) 0;border-top:1px dotted rgba(31,26,19,.5)}.npidx button:hover{background:rgba(242,165,49,.4)}.npidx i{font-style:normal;font-weight:700}
+.npnum{display:flex;justify-content:space-around;border-top:3px double #1f1a13;margin-top:calc(14 * var(--n));padding-top:calc(10 * var(--n));text-align:center;font-size:max(13px,calc(18 * var(--n)));line-height:1.15}.npnum b{display:block;font:900 calc(44 * var(--n))/1 "Playfair Display",serif;font-feature-settings:"lnum"}
+.npctl{display:flex;justify-content:center;align-items:center;gap:calc(22 * var(--n));margin:16px 0 0}
+.npctl button{font:700 17px/1 "Playfair Display",Georgia,serif;background:#efe5cc;color:#17120b;border:2px solid #17120b;box-shadow:0 0 0 2px #efe5cc;padding:13px 18px;cursor:pointer}.npctl button:hover:not(:disabled){background:var(--marigold);box-shadow:0 0 0 2px var(--marigold)}.npctl button:disabled{opacity:.4;cursor:default}
+.npcount{font:400 17px/1.2 "Old Standard TT",serif;color:var(--chalk);text-align:center}
+@media(max-width:900px){
+/* phones and tablets: one sheet at a time, pushed sideways */
+.npstage{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:none}.npstage::-webkit-scrollbar{display:none}
+.npspread{display:flex;width:max-content;gap:12px}.npstack,.npleft,.npright,.npleaf{display:contents}
+.npg{width:calc(470 * var(--n));min-height:calc(690 * var(--n));scroll-snap-align:center}
+.npf{order:1}.npleaf[style*="2"] .npg{order:2}.npleaf[style*="2"] .npback{order:3}.npleaf[style*="1"] .npg{order:4}.npleaf[style*="1"] .npback{order:5}.npright .npg{order:6}
+.npfront{display:grid;grid-template-columns:1fr;gap:14px}.npfront .lead{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;grid-template-rows:auto 1fr}.npfront .lead button{grid-column:1;grid-row:1/3;align-self:start}.npfront .lead h4{grid-column:2;font-size:calc(31 * var(--n))}.npfront .lead .npo{grid-column:2}
+.npa h4{font-size:calc(23 * var(--n))}.nprow .npa{justify-content:flex-start}.nprow .npa h4{flex:none;min-height:calc(104 * var(--n))}.nprow.one .npa h4{min-height:0;font-size:calc(36 * var(--n))}.nprow:has(.npa:nth-child(3)){display:grid;grid-template-columns:1fr 1fr}.nprow:has(.npa:nth-child(3)) .npa:nth-child(3){display:grid;grid-template-columns:1fr 1fr;grid-column:1/3;column-gap:12px;align-items:start}.npa:nth-child(3) button{grid-row:1/3;grid-column:1}.npa:nth-child(3) h4,.npa:nth-child(3) .npo{grid-column:2;min-height:0!important}.npa:nth-child(3)::before{display:none}
+.papers h2{font-size:calc(70 * var(--n))}.npctl{gap:10px;justify-content:space-between}.npctl button{font-size:15px;padding:13px 9px;white-space:nowrap}.npcount{font-size:16px;white-space:nowrap}.npa:nth-child(3){grid-template-rows:auto 1fr}}
+@media(min-width:901px){
+.papers{--n:min(calc(100vw / 1740),calc((100svh - 190px) / 752));margin-top:66px;padding-top:14px}
+.npspread{position:relative;width:calc(1540 * var(--n));height:calc(752 * var(--n));margin:0 auto;transform-style:preserve-3d;filter:none}
+.npleft,.npstack{position:absolute;top:0;left:0;width:50%;height:100%;transform-style:preserve-3d}.npstack{left:50%;transform-origin:0 50%}
+.npright,.npleaf{position:absolute;inset:0}.npleft .npg,.npright .npg,.npleaf .npg{position:absolute;inset:0;backface-visibility:hidden}
+.npleaf{transform-style:preserve-3d;transform-origin:0 50%;transform:translateZ(calc(var(--i) * 1px));transition:transform 1.05s cubic-bezier(.45,.05,.3,1)}
+.npleaf.turned{transform:translateZ(calc((3 - var(--i)) * 1px)) rotateY(-180deg)}
+.npback{transform:rotateY(180deg)}
+.npleft .npg,.npback{box-shadow:inset calc(-46 * var(--n)) 0 calc(44 * var(--n)) calc(-34 * var(--n)) rgba(60,42,15,.5),-3px 4px 0 #cdbb90,-6px 8px 0 #bba97e,0 24px 50px rgba(0,0,0,.35)}
+.npright .npg,.npleaf .npg:not(.npback){box-shadow:inset calc(46 * var(--n)) 0 calc(44 * var(--n)) calc(-34 * var(--n)) rgba(60,42,15,.5),3px 4px 0 #cdbb90,6px 8px 0 #bba97e,0 24px 50px rgba(0,0,0,.35)}
+.npfront{flex:1;display:grid;grid-template-columns:calc(326 * var(--n)) 1fr;gap:calc(30 * var(--n));min-height:0}.npfront .lead h4{font-size:calc(26 * var(--n))}.npl{font-size:max(14px,calc(21 * var(--n)))}.npidx button{padding:calc(2.6 * var(--n)) 0}.npfront .npside{display:flex;flex-direction:column;justify-content:space-between}
+.lead button{width:calc(326 * var(--n))}
+.nprow.one .npa{flex:none;width:calc(520 * var(--n));margin:0 auto;text-align:center}.nprow.one{align-items:flex-start}.nprow.one h4{font-size:calc(34 * var(--n))}
+.npa h4{font-size:calc(35 * var(--n))}.nprow:has(.npa:nth-child(3)) h4{font-size:calc(29 * var(--n))}.npright+.npleaf .npg:not(.npback) h4{font-size:calc(26 * var(--n))}
+.npwait .npspread{visibility:hidden}.npleaf,.npstack,.npleft,.npright{pointer-events:none}.npg{pointer-events:auto}.awph .pol img{height:calc(258 * var(--u))!important}
+.npgo .npspread{animation:npspin 1.25s cubic-bezier(.2,.7,.25,1) both,npslide .8s 1.35s cubic-bezier(.45,.05,.3,1) backwards}.npgo .npstack{animation:npopen .9s 1.35s cubic-bezier(.45,.05,.3,1) backwards}
+@keyframes npspin{0%{scale:.02;rotate:-1080deg}85%{scale:1.05}100%{scale:1;rotate:0deg}}
+@keyframes npslide{from{translate:25% 0}}
+@keyframes npopen{from{transform:translateZ(-4px) rotateY(180deg)}to{transform:none}}
+}
+/* let's talk: a postcard from the hills */
+.night{background:#0b1f42}.night::before{content:"";position:absolute;inset:0;background:linear-gradient(#055b4e,rgba(8,56,74,.75) 22%,rgba(11,31,66,0) 55%),url(img/post/night.webp) 50% 100%/cover no-repeat}.night .wrap{position:relative;z-index:2}
+.postcard{position:relative;box-sizing:border-box;display:grid;color:#1d2433;padding:28px 20px;border:12px solid;border-image:repeating-linear-gradient(-45deg,#d0453a 0 14px,#fbf4e3 14px 28px,#2441a0 28px 42px,#fbf4e3 42px 56px) 12;background:radial-gradient(ellipse at 50% 40%,#fdf7e8 50%,#f1e4c6);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.postcard h2{margin:0;color:#b5321f;font:700 60px/1 "Kalam",cursive}
+.pcl p{margin:14px 0 0;font:400 20px/1.5 "Kalam",cursive;color:#22366e}.pcl .pcsign{font:700 52px/1 var(--hand);color:#2441a0;rotate:-4deg;margin-top:22px;width:max-content}
+.pcr{position:relative;border-top:2px solid rgba(29,36,51,.35);margin-top:26px;padding-top:26px}
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stamp{display:block;min-width:0;color:#1d2433;text-decoration:none;transform:rotate(var(--r));transition:transform .28s cubic-bezier(.3,1.6,.5,1),filter .28s;filter:drop-shadow(0 3px 3px rgba(40,25,5,.35))}
+.stamp>span{display:block;padding:10px;background:#fff;-webkit-mask:linear-gradient(#000 0 0) 50%/calc(100% - 14px) calc(100% - 14px) no-repeat,radial-gradient(circle 4.200px,#0000 97%,#000) -7px -7px/14px 14px;mask:linear-gradient(#000 0 0) 50%/calc(100% - 14px) calc(100% - 14px) no-repeat,radial-gradient(circle 4.200px,#0000 97%,#000) -7px -7px/14px 14px}
+.stamp:hover{transform:rotate(0) translateY(-8px) scale(1.05);filter:drop-shadow(0 14px 12px rgba(40,25,5,.4))}
+.stamp img{display:block;width:100%;height:auto}.stamp small{display:block;margin-top:8px;font:500 14px/1.15 "Plus Jakarta Sans",sans-serif;color:#555e6e}.stamp b{display:block;font:700 17px/1.2 "Plus Jakarta Sans",sans-serif;overflow-wrap:anywhere}
+.postmark{position:absolute;z-index:2;width:210px;right:-4px;top:-8px;color:#1d2433;opacity:.5;rotate:-9deg;pointer-events:none;mix-blend-mode:multiply}
+.pcto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:22px;padding-bottom:8px;border-bottom:2px solid rgba(29,36,51,.5)}.pcto span{font:400 20px/1 "Kalam",cursive;color:#555e6e}.pcto a{font:700 24px/1.2 "Kalam",cursive;color:#2441a0;text-decoration:none}.pcto a:hover{text-decoration:underline}.pcto button{margin-left:auto;font:700 16px/1 "Plus Jakarta Sans",sans-serif;border:0;border-radius:6px;background:var(--marigold);color:#1d2433;padding:13px 18px;cursor:pointer}
+.pcplane{position:absolute;width:60px;left:100%;top:100%;opacity:0;pointer-events:none;z-index:4}
+@media(max-width:600px){.postcard{padding:22px 14px}.postcard h2{font-size:50px}.stamps{gap:12px 10px}.stamp>span{padding:8px}.stamp b{font-size:14px}.stamp small{font-size:12.5px}.pcto a{font-size:21px}.postmark{width:150px;top:0}}
+@media(min-width:901px){
+.night .wrap{--w:min(calc(100vw / 1740),calc((100svh - 200px) / 690))}
+.postcard{grid-template-columns:1fr 1.06fr;gap:calc(40 * var(--w));width:calc(1540 * var(--w));min-height:calc(680 * var(--w));margin:10px auto 34px;padding:calc(40 * var(--w)) calc(46 * var(--w));border-width:calc(16 * var(--w))}
+.postcard h2{font-size:calc(104 * var(--w))}.pcl{display:flex;flex-direction:column}.pcl p{font-size:calc(31 * var(--w));line-height:1.5;margin-top:calc(22 * var(--w))}.pcl .pcsign{font-size:calc(92 * var(--w));margin:auto 0 0 calc(20 * var(--w))}
+.pcr{border-top:0;border-left:2px solid rgba(29,36,51,.35);margin:0;padding:0 0 0 calc(40 * var(--w));display:flex;flex-direction:column;justify-content:space-between}
+.stamps{gap:calc(20 * var(--w)) calc(26 * var(--w))}.stamp>span{padding:calc(12 * var(--w))}.stamp img{aspect-ratio:1.95;object-fit:cover}.stamp small{font-size:max(12px,calc(17 * var(--w)));margin-top:calc(7 * var(--w))}.stamp b{font-size:max(13px,calc(22 * var(--w)))}
+.postmark{width:calc(300 * var(--w));top:calc(14 * var(--w));right:calc(165 * var(--w))}
+.pcto{margin-top:calc(20 * var(--w));flex-wrap:nowrap}.pcto span{font-size:calc(26 * var(--w))}.pcto a{font-size:calc(36 * var(--w));white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){.pcwait{opacity:0}.pcin{animation:pcdrop .9s cubic-bezier(.2,.9,.3,1.15) both}.pcfly{animation:pcfly 2.6s ease-in-out}
+@keyframes pcdrop{from{opacity:0;transform:translateY(-140px) rotate(-7deg)}}
+@keyframes pcfly{0%{left:30%;top:78%;opacity:0;rotate:0deg}12%{opacity:1}45%{left:52%;top:52%;rotate:14deg}65%{left:66%;top:60%;rotate:-6deg}90%{opacity:1}100%{left:101%;top:-16%;opacity:0;rotate:-16deg}}}
+@media(prefers-reduced-motion:reduce){.npleaf{transition:none}.npgo .npspread,.npgo .npstack{animation:none}}
 </style>
 </head>
 <body>
@@ -1399,14 +1481,14 @@ html{scroll-padding-top:58px}
         </div>
       </div>
     </div>
-    <div class="press">
-      <div class="txt">
-        <div class="sh" style="margin-bottom:8px"><h2 style="font-size:clamp(32px,4.4vw,48px)">In the papers</h2></div>
-        <p class="lede">Walk The Summit and my Republic Day invitation were covered by national and regional newspapers, in English and Hindi. Tap a paper to read its clipping.</p>
-        <ul class="chips" id="chips"></ul>
-      </div>
-      <figure class="pol tape" style="--r:2deg;--a:1080/1080"><img loading="lazy" src="img/press.jpg" alt="Hindi newspaper clippings about Walk The Summit" width="1080" height="1080"><figcaption>Dainik Bhaskar and Garhwal Samachar</figcaption></figure>
-      <figure class="pol tape" style="--r:-2deg;--a:549/846"><img loading="lazy" src="img/ht.jpg" alt="Hindustan Times page with a report on the Republic Day programme" width="549" height="846"><figcaption>Hindustan Times</figcaption></figure>
+    <div class="papers" id="papers" aria-label="In the papers">
+      <div class="npstage"><div class="npspread">
+        <div class="npleft"><div class="npg npf"><h2>In the Papers</h2><div class="npdate"><span>Mussoorie</span><span>11 clippings, 2024 to 2026</span><span>Delhi</span></div><div class="npfront"><article class="npa lead" style="--a:0.705"><h4>Krishiv Uniyal to be a special guest at the Republic Day celebrations</h4><p class="npo">Dainik Jagran, Uttarakhand</p><button type="button" data-full="img/np-jagran-uk.jpg" data-cap="Dainik Jagran, Uttarakhand"><img loading="lazy" src="img/np/jagran-uk.webp" alt="Newspaper clipping, Dainik Jagran, Uttarakhand: Krishiv Uniyal to be a special guest at the Republic Day celebrations" width="705" height="1000"></button></article><div class="npside"><p class="npl">Walk The Summit and my Republic Day invitation were covered by national and regional newspapers, in English and Hindi. Tap a paper to read its clipping.</p><div class="npidx"><b>Inside</b><button type="button" data-np="1"><span>Dainik Jagran, Uttarakhand</span><i>1</i></button><button type="button" data-np="2"><span>Amar Ujala</span><i>2</i></button><button type="button" data-np="2"><span>Punjab Kesari</span><i>2</i></button><button type="button" data-np="3"><span>Dainik Bhaskar, 2026</span><i>3</i></button><button type="button" data-np="3"><span>Delhi Darpan</span><i>3</i></button><button type="button" data-np="3"><span>The Report Card</span><i>3</i></button><button type="button" data-np="4"><span>Hindustan Times</span><i>4</i></button><button type="button" data-np="4"><span>Dainik Jagran, Delhi</span><i>4</i></button><button type="button" data-np="5"><span>Dainik Bhaskar, 2024</span><i>5</i></button><button type="button" data-np="5"><span>Garhwal Samachar</span><i>5</i></button><button type="button" data-np="6"><span>The Hills of Mussoorie</span><i>6</i></button></div></div></div></div></div>
+        <div class="npstack"><div class="npright"><div class="npg "><div class="nprun"><span>Walk The Summit</span><span>Page 6</span></div><div class="nprow one"><article class="npa " style="--a:0.954"><h4>School gifted a smart TV, tutorial devices and sports gear</h4><p class="npo">The Hills of Mussoorie, 6 August 2024</p><button type="button" data-full="img/np-hills.jpg" data-cap="The Hills of Mussoorie, 6 August 2024"><img loading="lazy" src="img/np/hills.webp" alt="Newspaper clipping, The Hills of Mussoorie, 6 August 2024: School gifted a smart TV, tutorial devices and sports gear" width="817" height="856"></button></article></div></div></div>
+          <div class="npleaf" style="--i:1"><div class="npg "><div class="nprun"><span>Republic Day 2026</span><span>Page 4</span></div><div class="nprow"><article class="npa " style="--a:0.649"><h4>BBPS Rohini ATL Students Attend Republic Day Programme</h4><p class="npo">Hindustan Times, PACE News</p><button type="button" data-full="img/ht.jpg" data-cap="Hindustan Times, PACE News"><img loading="lazy" src="img/np/ht.webp" alt="Newspaper clipping, Hindustan Times, PACE News: BBPS Rohini ATL Students Attend Republic Day Programme" width="549" height="846"></button></article><article class="npa " style="--a:0.707"><h4>Two students invited to the Republic Day celebrations</h4><p class="npo">Dainik Jagran, Delhi</p><button type="button" data-full="img/np-jagran-dl.jpg" data-cap="Dainik Jagran, Delhi"><img loading="lazy" src="img/np/jagran-dl.webp" alt="Newspaper clipping, Dainik Jagran, Delhi: Two students invited to the Republic Day celebrations" width="707" height="1000"></button></article></div></div><div class="npg npback "><div class="nprun"><span>Walk The Summit</span><span>Page 5</span></div><div class="nprow"><article class="npa " style="--a:0.720"><h4>Walk The Summit gifts supplies to a school</h4><p class="npo">Dainik Bhaskar, 7 August 2024</p><button type="button" data-full="img/np-bhaskar24.jpg" data-cap="Dainik Bhaskar, 7 August 2024"><img loading="lazy" src="img/np/bhaskar24.webp" alt="Newspaper clipping, Dainik Bhaskar, 7 August 2024: Walk The Summit gifts supplies to a school" width="720" height="1000"></button></article><article class="npa " style="--a:1.020"><h4>Former student starts a new push for computer education in Kempty</h4><p class="npo">Garhwal Samachar</p><button type="button" data-full="img/np-garhwal.jpg" data-cap="Garhwal Samachar"><img loading="lazy" src="img/np/garhwal.webp" alt="Newspaper clipping, Garhwal Samachar: Former student starts a new push for computer education in Kempty" width="1020" height="1000"></button></article></div><div class="npnum"><span><b>2,500+</b>students</span><span><b>75+</b>rural classrooms</span><span><b>800+</b>hours</span></div></div></div>
+          <div class="npleaf" style="--i:2"><div class="npg "><div class="nprun"><span>Republic Day 2026</span><span>Page 2</span></div><div class="nprow"><article class="npa " style="--a:0.704"><h4>Krishiv to attend the Delhi parade as a special guest</h4><p class="npo">Amar Ujala, 26 January 2026</p><button type="button" data-full="img/np-amarujala.jpg" data-cap="Amar Ujala, 26 January 2026"><img loading="lazy" src="img/np/amarujala.webp" alt="Newspaper clipping, Amar Ujala, 26 January 2026: Krishiv to attend the Delhi parade as a special guest" width="704" height="1000"></button></article><article class="npa " style="--a:0.771"><h4>Krishiv Uniyal invited to Republic Day as a special guest</h4><p class="npo">Punjab Kesari</p><button type="button" data-full="img/np-punjabkesari.jpg" data-cap="Punjab Kesari"><img loading="lazy" src="img/np/punjabkesari.webp" alt="Newspaper clipping, Punjab Kesari: Krishiv Uniyal invited to Republic Day as a special guest" width="771" height="1000"></button></article></div></div><div class="npg npback "><div class="nprun"><span>Republic Day 2026</span><span>Page 3</span></div><div class="nprow"><article class="npa " style="--a:0.642"><h4>Student Krishiv Uniyal gets a Republic Day invitation</h4><p class="npo">Dainik Bhaskar, 2026</p><button type="button" data-full="img/np-bhaskar26.jpg" data-cap="Dainik Bhaskar, 2026"><img loading="lazy" src="img/np/bhaskar26.webp" alt="Newspaper clipping, Dainik Bhaskar, 2026: Student Krishiv Uniyal gets a Republic Day invitation" width="642" height="1000"></button></article><article class="npa " style="--a:0.523"><h4>Two Rohini students to witness Republic Day at Kartavya Path</h4><p class="npo">Delhi Darpan, 22 January 2026</p><button type="button" data-full="img/np-delhidarpan.jpg" data-cap="Delhi Darpan, 22 January 2026"><img loading="lazy" src="img/np/delhidarpan.webp" alt="Newspaper clipping, Delhi Darpan, 22 January 2026: Two Rohini students to witness Republic Day at Kartavya Path" width="523" height="1000"></button></article><article class="npa " style="--a:0.424"><h4>Special guest at Republic Day</h4><p class="npo">The Report Card</p><button type="button" data-full="img/np-reportcard.jpg" data-cap="The Report Card"><img loading="lazy" src="img/np/reportcard.webp" alt="Newspaper clipping, The Report Card: Special guest at Republic Day" width="424" height="1000"></button></article></div></div></div>
+        </div></div></div>
+      <div class="npctl"><button type="button" class="npprev">&larr; Turn back</button><span class="npcount" aria-live="polite">Pages 1 and 2 of 6</span><button type="button" class="npnext">Turn the page &rarr;</button></div>
     </div>
   </div>
 </section>
@@ -1443,14 +1525,13 @@ html{scroll-padding-top:58px}
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <svg id="stars" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:70%;z-index:1"></svg>
   <div class="wrap">
-    <h2>Let's talk</h2>
-    <p class="lede">I'm looking for a place to study business and finance properly, so I can learn how money can widen opportunity instead of narrowing it, and take that back to the hills. To talk about Walk The Summit, MediMate or anything here, reach me on any of these.</p>
-    <div class="contact">
-      <a href="mailto:krishiv.uniyal@gmail.com"><small>Email</small><b>krishiv.uniyal@gmail.com</b></a>
-      <a href="https://www.linkedin.com/in/krishiv-uniyal"><small>LinkedIn</small><b>linkedin.com/in/krishiv-uniyal</b></a>
-      <a href="https://www.instagram.com/walkthesummit/"><small>Walk The Summit on Instagram</small><b>@walkthesummit</b></a>
-      <a href="https://walkthesummit.org/"><small>Website</small><b>walkthesummit.org</b></a>
-      <a href="files/Krishiv_Uniyal_CV.pdf" download><small>CV</small><b>Download my CV (PDF)</b></a>
+    <div class="postcard">
+      <div class="pcl"><h2>Let's talk</h2><p>I'm looking for a place to study business and finance properly, so I can learn how money can widen opportunity instead of narrowing it, and take that back to the hills. To talk about Walk The Summit, MediMate or anything here, reach me on any of these.</p><p class="pcsign">Krishiv</p></div>
+      <div class="pcr"><svg class="postmark" viewBox="0 0 260 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="34"/><path d="M118 32q18-10 36 0t36 0 36 0 30-2M120 52q18-10 36 0t36 0 36 0 30-2M120 72q18-10 36 0t36 0 36 0 30-2M116 92q18-10 36 0t36 0 36 0 30-2"/><path d="M38 72l13-20 8 10 6-8 16 18z" stroke-linejoin="round"/></g><path id="pmt" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0" fill="none"/><text font-family="Georgia,serif" font-weight="700" font-size="12.500" letter-spacing="3.400" fill="currentColor"><textPath href="#pmt">MUSSOORIE · DELHI ·</textPath></text></svg>
+        <div class="stamps"><a class="stamp" style="--r:-2deg" href="https://www.linkedin.com/in/krishiv-uniyal"><span><img loading="lazy" src="img/post/delhi.webp" alt="" width="640" height="427"><small>LinkedIn</small><b>krishiv-uniyal</b></span></a><a class="stamp" style="--r:1.5deg" href="https://www.instagram.com/walkthesummit/"><span><img loading="lazy" src="img/post/wts.webp" alt="" width="640" height="427"><small>Walk The Summit on Instagram</small><b>@walkthesummit</b></span></a><a class="stamp" style="--r:1deg" href="https://walkthesummit.org/"><span><img loading="lazy" src="img/post/peaks.webp?v=2" alt="" width="640" height="427"><small>Website</small><b>walkthesummit.org</b></span></a><a class="stamp" style="--r:-1.5deg" href="files/Krishiv_Uniyal_CV.pdf" download><span><img loading="lazy" src="img/post/home.webp?v=2" alt="" width="640" height="427"><small>CV</small><b>Download my CV (PDF)</b></span></a></div>
+        <div class="pcto"><span>Email</span><a href="mailto:krishiv.uniyal@gmail.com">krishiv.uniyal@gmail.com</a><button type="button" id="pccopy">Copy</button></div>
+      </div>
+      <svg class="pcplane" viewBox="0 0 60 50" aria-hidden="true"><path d="M3 26 57 4 42 45 27 33z" fill="#fff" stroke="#1d2433" stroke-width="2.500" stroke-linejoin="round"/><path d="M57 4 27 33l-3 13-4-16z" fill="#dfe7f2" stroke="#1d2433" stroke-width="2.500" stroke-linejoin="round"/></svg>
     </div>
   </div>
 </section>
@@ -1540,8 +1621,6 @@ photos.sort((a,b)=>{const i=best.indexOf(a[0]),j=best.indexOf(b[0]);return (i<0?
 document.getElementById('board').innerHTML=photos.map(([s,c,a,pp,vid],i)=>`<figure class="pol pin${i>=7?' extra':''}" style="--r:${rot[i%rot.length]}deg;--n:${(([w,h])=>(w/h).toFixed(3))(a.split('/'))};--a:${a};--p:${pp||'50% 50%'}">${vid?`<button type="button" class="pinvid" aria-label="Play or pause: ${esc(c)}"><video src="${vid}" poster="img/${s}.jpg" muted loop playsinline preload="none"></video></button>`:`<img src="img/${s}.jpg" alt="${esc(c)}" loading="lazy">`}<figcaption>${esc(c)}</figcaption></figure>${i==1||i==6?'<i class="brk" aria-hidden="true"></i>':''}`).join('');
 
 
-const outlets=[['Hindustan Times','ht'],['Dainik Jagran, Delhi','np-jagran-dl'],['Dainik Jagran, Uttarakhand','np-jagran-uk'],['Dainik Bhaskar, 2026','np-bhaskar26'],['Dainik Bhaskar, 2024','np-bhaskar24'],['Amar Ujala','np-amarujala'],['Punjab Kesari','np-punjabkesari'],['Delhi Darpan','np-delhidarpan'],['Garhwal Samachar','np-garhwal'],['The Hills of Mussoorie','np-hills'],['The Report Card','np-reportcard']];
-const tilt=[-2,1.5,-1,2,-1.5,1,-2.5,1.5,-1,2,-1.5];
 // videos play only while they are on screen; a click pauses or resumes them
 document.querySelectorAll('.csrvid video,.pinvid video').forEach(v=>{let off=reduce;
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!off)v.play().catch(()=>{});else v.pause()},{threshold:.35}).observe(v);
@@ -1565,7 +1644,6 @@ place();tick();addEventListener('scroll',tick,{passive:true});addEventListener('
 const navl=[...document.querySelectorAll('nav .links a[href^="#"]')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 navl.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)so.observe(t)});
-document.getElementById('chips').innerHTML=outlets.map(([o,f],i)=>`<li style="--r:${tilt[i]}deg"><button type="button" data-full="img/${f}.jpg" data-cap="${esc(o)}">${esc(o)}</button></li>`).join('');
 // lightbox: click any photo or newspaper to see it big
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbc=lb.querySelector('p');
 function openLB(src,cap){lbi.src=src;lbi.alt=cap;lbc.textContent=cap;lb.showModal()}
@@ -1639,7 +1717,7 @@ measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener
 })();
 </script>
 <script src="js/journey.js?v=14"></script>
-<script src="js/recorder.js?v=2"></script>
+<script src="js/papers.js?v=1"></script><script src="js/recorder.js?v=2"></script>
 <script src="js/doodles.js"></script>
 <script>document.querySelectorAll('.vent').forEach(v=>{const b=v.querySelector('.vbtn');b.addEventListener('click',()=>{const o=v.classList.toggle('open');b.setAttribute('aria-expanded',o)});v.querySelectorAll('.vmenu a').forEach(a=>a.addEventListener('click',()=>{v.classList.remove('open');b.setAttribute('aria-expanded',false);b.blur()}))});</script>
 <script>
