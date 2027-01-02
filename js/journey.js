@@ -108,7 +108,7 @@ const PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5
 function setPlay(on){playing=on;btnPlay.innerHTML=(on?PAUSE:PLAY)+(on?'Pause':'Play');clearTimeout(timer);if(on)rest()}
 function rest(){clearTimeout(timer);if(!playing||raf)return;if(goal>=N-1){setPlay(false);return}
  if(!seen||document.hidden)return;
- timer=setTimeout(()=>{const lb=document.getElementById('lb');if(lb&&lb.open)return rest();go(goal+1,false)},Math.min(3800,1200+cards[goal].textContent.length*17))}
+ timer=setTimeout(()=>{const lb=document.getElementById('lb');if(lb&&lb.open)return rest();go(goal+1,false)},Math.min(2600,900+cards[goal].textContent.length*11))}
 new IntersectionObserver(es=>{seen=es[es.length-1].intersectionRatio>=.55;if(seen)rest();else clearTimeout(timer)},{threshold:[0,.55]}).observe(page);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else rest()});
 // any move by hand takes over from auto-play until Play is pressed
