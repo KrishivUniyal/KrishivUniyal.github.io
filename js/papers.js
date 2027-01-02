@@ -21,4 +21,6 @@ const card=document.querySelector('.postcard'),plane=card.querySelector('.pcplan
 const holder=card.parentElement,io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();card.classList.remove('pcwait');card.classList.add('pcin');setTimeout(fly,1000)}},{threshold:.3});card.classList.add('pcwait');io.observe(holder);
 const mail=card.querySelector('.pcto a'),copy=document.getElementById('pccopy');mail.addEventListener('click',fly);
 copy.addEventListener('click',()=>{const ok=()=>{copy.textContent='Copied';fly();setTimeout(()=>copy.textContent='Copy',2200)};navigator.clipboard?navigator.clipboard.writeText(mail.textContent).then(ok,()=>getSelection().selectAllChildren(mail)):getSelection().selectAllChildren(mail)});
+// whole perforations on every side of a stamp, whatever its size
+const ro=new ResizeObserver(es=>es.forEach(({target:t})=>{const w=t.offsetWidth,h=t.offsetHeight;if(!w||!h)return;t.style.setProperty('--tw',w/Math.round(w/14)+'px');t.style.setProperty('--th',h/Math.round(h/14)+'px')}));document.querySelectorAll('.stamp>span').forEach(t=>ro.observe(t));
 })();
