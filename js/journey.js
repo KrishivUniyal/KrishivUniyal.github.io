@@ -50,11 +50,14 @@ function at(len){len=Math.max(0,Math.min(RL[RL.length-1],len));let i=1;while(i<R
 const peakLen=i=>RL[peakIdx[i]];
 
 // the painted scenery (tools/journey-art): far layers drift slower than near ones.
-// It loads when the page gets near, so the top of the site stays light.
+// It loads after the rest of the page, or sooner if the reader is close.
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
 const layers=['sky','far','mid'].map((n,i)=>{const d=document.createElement('div');d.className='pjlay pj-'+n;d.innerHTML='<img alt="" decoding="async" data-src="img/journey/'+n+'.webp?v=1" width="'+[2600,2900,3700][i]+'" height="900">';page.insertBefore(d,world);return[d,[2600,2900,3700][i]]});
 for(let x=0,i=0;x<W;x+=1200,i++){const im=document.createElement('img');im.alt='';im.decoding='async';im.className='pjart';im.dataset.src='img/journey/main'+i+'.webp?v=1';im.style.left=x+'px';im.width=Math.min(1200,W-x);im.height=900;world.insertBefore(im,svg)}
-const lazy=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;lazy.disconnect();page.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src})},{rootMargin:'250% 0px'});lazy.observe(page);
+const load=()=>{page.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
+const lazy=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lazy.disconnect();load()}},{rootMargin:'250% 0px'});lazy.observe(page);
+// otherwise fetch it once the rest of the page is in, so it is ready before anyone gets here
+addEventListener('load',()=>setTimeout(load,1200));
 const flags=pos.map((p,i)=>{const g=el('g',{class:'pjflag'},svg);line(g,[[p[0],p[1]+4],[p[0],p[1]-46]],1.8);
  el('path',{d:`M${p[0]} ${p[1]-46} Q${p[0]+10} ${p[1]-51} ${p[0]+18} ${p[1]-45} T${p[0]+36} ${p[1]-45} L${p[0]+30} ${p[1]-36} L${p[0]+35} ${p[1]-26} Q${p[0]+27} ${p[1]-22} ${p[0]+18} ${p[1]-27} T${p[0]} ${p[1]-27} Z`,fill:STOPS[i].mine?MARI:'#d9583b',stroke:GR,'stroke-width':1.3,'stroke-linejoin':'round'},g);return g});
 
