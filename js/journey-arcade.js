@@ -15,7 +15,7 @@ const STOPS=[
  {d:"Jan – Mar 2026",t:"Co-Founder, The Money Thesis",x:"A finance and trading programme for teens: 52 students in 2 countries and a 10-day live-market simulation.",mine:1,href:"#tmt"},
  {d:"Jan 2026",t:"Republic Day Parade, AIM, NITI Aayog",x:"Invited by the Government of India as 1 of 100 students nationwide."},
  {d:"Apr – May 2026",t:"The Himalayan Adventure Institute",x:"Business Development Intern at Kempty Falls, Mussoorie, working directly with the director."},
- {d:"Oct 2026 – Present",t:"Independent Researcher",x:"Authored a paper on how microfinance, self-help groups and skill development can build rural enterprise for women and youth in the Himalayas and the Northeast."},
+ {d:"Oct 2026 – Present",t:"Independent Researcher",x:"Authored a paper on how microfinance, self-help groups and skill development can build rural enterprise for women and youth in the Himalayas and the Northeast.",href:"#research"},
  {d:"Today",t:"Walk The Summit so far",x:"2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh ($16K) in CSR and ₹1.6 lakh+ ($1.7K+) crowdfunded."},
  {d:"2027",t:"The next summit?",x:""}
 ];
@@ -58,7 +58,7 @@ const flags=pos.map((p,i)=>{const g=el('g',{class:'pjflag','shape-rendering':'cr
 // the rides wait where he boards and stay where he gets off; `seat` is the window he looks out of
 const rides=[['d-bus',236,135,bus],['d-train',820,165,train],['d-train',820,165,home]].map(([n,w,seat,[a,b]])=>{const im=document.createElement('div');im.className='pjride';im.innerHTML=['0',''].map(k=>'<img alt="" data-src="img/journey/px/'+n+k+'.webp" width="'+w+'" height="130">').join('');im.style.transformOrigin=seat+'px 120px';world.appendChild(im);return{im,seat,a,b,rail:n==='d-train'}});
 // cards: notes taped into the sketchbook
-const cards=STOPS.map((s,i)=>{const c=document.createElement('div');c.className='pjcard'+(s.mine?' mine':'');c.style.left=pos[i][0]+'px';c.style.top=(pos[i][1]-104)+'px';c.style.setProperty('--r',((i%2?1:-1)*(.8+rnd()*1.4)).toFixed(1)+'deg');
+const cards=STOPS.map((s,i)=>{const c=document.createElement('div');c.className='pjcard'+(s.mine?' mine':'')+(s.img?' pic':'')+(s.x.length>115?' long':'');c.style.left=pos[i][0]+'px';c.style.top=(pos[i][1]-104)+'px';c.style.setProperty('--r',((i%2?1:-1)*(.8+rnd()*1.4)).toFixed(1)+'deg');
  c.innerHTML=(s.mine?'<span class="pjstamp">I started this</span>':'')+'<p class="cd"></p><h3></h3>'+(s.x?'<p class="cx"></p>':'')+(s.img?'<img class="pjimg" loading="lazy" width="1200" height="610">':'')+(s.href?'<a class="pjgo"></a>':'');
  c.querySelector('.cd').textContent=s.d;c.querySelector('h3').textContent=s.t;if(s.x)c.querySelector('.cx').textContent=s.x;if(s.img){const im=c.querySelector('.pjimg');im.src=s.img;im.alt=s.alt}if(s.href){const a=c.querySelector('.pjgo');a.href=s.href;a.textContent='see it →'}
  world.appendChild(c);return c});
@@ -70,37 +70,44 @@ const ZONE=i=>i<3?'The hills':i<4?'On the way':i<9?'Delhi':i<12?'Back in the hil
 const RIDE=['Bus down the hills','Train to New Delhi','Train back home'];
 let snd=false,ac=null,lastCur=-1,far=0;
 // notes of stages already reached stay open; they step aside so none covers the note he is on
-function spread(){if(lastCur<0)return;const hw=k=>cards[k].offsetWidth/2*(k===lastCur?+cards[k].style.getPropertyValue('--cz'):oz[k]);[-1,1].forEach(d=>{let sh=0;for(let k=lastCur+d;k>=0&&k<N;k+=d){sh=Math.max(0,sh+hw(k)+hw(k-d)+12-Math.abs(pos[k][0]-pos[k-d][0]));cards[k].style.setProperty('--sx',(d*sh).toFixed(1)+'px')}});cards.forEach((c,k)=>c.classList.toggle('open',k<=far&&k!==lastCur))}
+function spread(){if(lastCur<0)return;const hx=k=>parseFloat(cards[k].style.getPropertyValue('--hx'))||0,hw=k=>cards[k].offsetWidth/2*(k===lastCur?+cards[k].style.getPropertyValue('--cz'):oz[k]);[-1,1].forEach(d=>{let sh=d*hx(lastCur);for(let k=lastCur+d;k>=0&&k<N;k+=d){sh=Math.max(0,sh+hw(k)+hw(k-d)+12-Math.abs(pos[k][0]-pos[k-d][0]));cards[k].style.setProperty('--sx',(d*sh).toFixed(1)+'px')}});cards.forEach((c,k)=>c.classList.toggle('open',k<=far&&k!==lastCur))}
 let oz=[];
 function beep(notes,len=.07,vol=.05){if(!snd)return;const t=ac.currentTime;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t+i*len);g.gain.exponentialRampToValueAtTime(.0008,t+(i+1)*len+.05);o.connect(g).connect(ac.destination);o.start(t+i*len);o.stop(t+(i+1)*len+.06)})}
 btnSnd.addEventListener('click',()=>{snd=!snd;if(snd){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}btnSnd.setAttribute('aria-pressed',snd);btnSnd.querySelector('b').textContent='Sound '+(snd?'on':'off');beep([523,659,784])});
 // The journey is one screen. `goal` is the peak he is heading for, `shown` where he is now.
 // Back and Next move the goal by one peak; left alone, it plays itself slowly.
-const X1=pos[0][0];let sc=1,off=0,shown=0,vel=0,goal=0,hurry=false;
+const X1=pos[0][0];let dock=false,sc=1,off=0,shown=0,vel=0,goal=0,hurry=false;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const btnPrev=box.querySelector('.pjprev'),btnNext=box.querySelector('.pjnext'),btnPlay=box.querySelector('.pjplay'),btnSkip=box.querySelector('.pjskip'),count=box.querySelector('.pjcount');
-function size(){const ph=page.clientHeight;sc=Math.min(1.35,Math.max(.5,(ph-30)/650),Math.max(.5,page.clientWidth/600));off=ph-650*sc;
+const camAt=kx=>Math.max(0,Math.min(W*sc-page.clientWidth,kx*sc-page.clientWidth*(dock?.76:page.clientWidth<700?.5:.42)));
+function size(){const ph=page.clientHeight;sc=Math.min(1.35,Math.max(.5,(ph-30)/650),Math.max(.5,page.clientWidth/600));dock=ph<300;box.classList.toggle('dock',dock);box.classList.toggle('low',!dock&&ph<470);if(dock)sc=Math.max(.4,ph/600);else if(ph<560)sc=Math.max(.36,(ph-(page.clientWidth<600?150:100))/650);off=Math.round(ph-650*sc);
  // the note he is standing at grows until it reads easily, as far as the space above it allows
- cards.forEach((c,i)=>c.style.setProperty('--cz',(c.style.top=pos[i][1]-90-26/sc+'px',Math.min(1.24/sc,(off+(pos[i][1]-90)*sc-26-(page.clientWidth<700?66:72))/(c.offsetHeight*sc),(page.clientWidth-28)/(c.offsetWidth*sc))).toFixed(3)))
+ if(!dock)cards.forEach((c,i)=>c.style.left=pos[i][0]+'px');
+ cards.forEach((c,i)=>c.style.setProperty('--cz',(c.style.top=pos[i][1]-90-26/sc+'px',dock?Math.min(1.1/sc,(ph-50)/(c.offsetHeight*sc),(Math.max(pos[i][0]*sc-camAt(pos[i][0]),page.clientWidth-pos[i][0]*sc+camAt(pos[i][0]))-44)/(c.offsetWidth*sc)):Math.min(1.3/sc,(off+(pos[i][1]-90)*sc-26-(page.clientWidth<700?50:56))/(c.offsetHeight*sc),(page.clientWidth-28)/(c.offsetWidth*sc))).toFixed(3)))
+ cards.forEach((c,i)=>{const pw=page.clientWidth,cam=camAt(pos[i][0]),cx=pos[i][0]*sc-cam,h=c.offsetWidth*c.style.getPropertyValue('--cz')*sc/2+12;c.style.setProperty('--hx',(cx<h?h-cx:cx>pw-h?pw-h-cx:0)/sc+'px')});
  oz=cards.map((c,i)=>Math.min(+c.style.getPropertyValue('--cz'),(Math.min(...[i-1,i+1].filter(q=>q>=0&&q<N).map(q=>Math.abs(pos[q][0]-pos[i][0])))-12)/c.offsetWidth));cards.forEach((c,i)=>c.style.setProperty('--oz',oz[i].toFixed(3)));spread()}
 function draw(v){let i0=0;while(i0<N-2&&v>=U[i0+1])i0++;const t=(v-U[i0])/(U[i0+1]-U[i0]);
  const L=peakLen(i0)+(peakLen(i0+1)-peakLen(i0))*t,[kx,ky]=at(L);
- const cam=Math.max(0,Math.min(W*sc-page.clientWidth,kx*sc-page.clientWidth*(page.clientWidth<700?.5:.42)));
+ let cam=camAt(kx);if(!vel)cam=Math.round(cam);
  world.style.transform=`translate3d(${-cam}px,${off}px,0) scale(${sc})`;
  const pw=page.clientWidth,hl=hilly(kx),ur=urban(kx),dy=[0,(1-hl)*190,0,(1-ur)*46,(1-hl)*130,(1-ur)*70],op=[1,Math.min(1,hl*1.5),Math.min(1,(1-hl)*2),ur,Math.min(1,hl*1.7),Math.min(1,ur*1.3)];
  layers.forEach(([d,w,p],i)=>{const s=Math.max(sc,pw/w),room=w*s-pw;d.style.opacity=op[i].toFixed(3);d.style.visibility=op[i]>0?'':'hidden';d.style.transform=`translate3d(${-room*Math.min(1,cam/Math.max(1,W*sc-pw))}px,${i?off+dy[i]*sc:Math.min(0,page.clientHeight-900*s)}px,0) scale(${s})`});
  dust.style.opacity=(ur*.55).toFixed(3);
  let riding=false;rides.forEach(q=>{const x=Math.max(q.a,Math.min(q.b,kx)),on=kx>q.a&&kx<q.b,e2=18,y=groundAt(x),sl=q.rail?0:Math.atan2(groundAt(x+40)-groundAt(x-40),80)*57.3,near=Math.abs(x-kx)<2600;if(on)riding=true;q.im.classList.toggle('on',on);
-  q.im.style.visibility=near?'':'hidden';q.im.style.transform=`translate(${(x-q.seat).toFixed(1)}px,${(y-(q.rail?119:116)+(on&&Math.abs(vel)>.05?Math.sin(x/(q.rail?37:15))*(q.rail?.5:1.1):0)).toFixed(1)}px) rotate(${sl.toFixed(1)}deg)`});
+  q.im.style.visibility=near?'':'hidden';q.im.style.transform=`translate(${(x-q.seat).toFixed(1)}px,${(y-(q.rail?119:116)+(on?-jy*.3:0)+(on&&Math.abs(vel)>.05?Math.sin(x/(q.rail?37:15))*(q.rail?.5:1.1):0)).toFixed(1)}px) rotate(${sl.toFixed(1)}deg)`});
  kid.style.opacity=riding?0:1;
- kid.style.left=kx+'px';kid.style.top=(ky+3)+'px';pose(L);
-  const cur=i0+(t>.5?1:0);cards.forEach((c,k)=>c.classList.toggle('here',k===cur));flags.forEach((g,k)=>g.classList.toggle('on',k<=cur));
+ kid.style.left=kx+'px';kid.style.top=(ky+3-jy)+'px';pose(L);if(jy&&!riding)kid.style.backgroundPosition=-3*82.5+'px 0';
+  const cur=i0+(t>.5?1:0);roof=1e3;cards.forEach((c,k)=>{c.classList.toggle('here',k===cur);const gap=26/sc-6,under=jr&&k===cur&&!dock&&!riding&&Math.abs(kx-pos[k][0])<c.offsetWidth*c.style.getPropertyValue('--cz')/2,up=under?Math.max(0,Math.min(jy-gap,14/sc)):0;if(under)roof=gap+14/sc;c.style.translate=up?'0 '+-up+'px':''});
+ if(dock){const c=cards[cur],half=c.offsetWidth*c.style.getPropertyValue('--cz')*sc/2+14;c.style.left=(cam+(kx*sc-cam<pw/2?pw-half:half))/sc+'px';c.style.top=(page.clientHeight-10-off)/sc+'px'}flags.forEach((g,k)=>g.classList.toggle('on',k<=cur));
  const on=rides.findIndex(q=>kx>q.a&&kx<q.b);zone.textContent=on<0?ZONE(cur):RIDE[on];
  stickEl.style.setProperty('--tilt',(Math.abs(vel)<.05?0:Math.sign(vel)*Math.min(20,8+Math.abs(vel)*12)).toFixed(1)+'deg');
  if(cur!==lastCur){lastCur=cur;far=Math.max(far,cur);spread();blocks.forEach((b,k)=>b.classList.toggle('off',k<=far));segs.forEach((g,k)=>g.classList.toggle('on',k<=cur));stars.textContent=STOPS.slice(0,cur+1).filter(q=>q.mine).length}}
 function label(){btnPrev.disabled=goal<=0;btnNext.disabled=goal>=N-1;count.textContent=String(goal+1).padStart(2,'0')+'/'+N}
 // the walk: the frame comes from the distance covered, so his feet match the ground speed
 function pose(L){const f=Math.abs(vel)<.05?0:1+((Math.round(L/17/(2*Math.PI)*8)%8)+8)%8;kid.style.backgroundPosition=-f*82.5+'px 0'}
+let jy=0,jv=0,jr=0,jp0=0,roof=1e3;
+function jump(){if(jr)return;jv=560;jy=.01;jp0=0;beep([392,523,698],.045);jr=requestAnimationFrame(hop)}
+function hop(now){const dt=Math.min(.034,jp0?(now-jp0)/1000:.016);jp0=now;jy+=jv*dt-950*dt*dt;jv-=1900*dt;if(jy>roof){jy=roof;jv=Math.min(jv,-40)}if(jy<=0)jy=jv=0;jr=jy?requestAnimationFrame(hop):0;if(!raf)draw(shown)}
 // a smooth start and a smooth stop, and no jolt when a button is pressed mid-walk
 let raf=0,prev=0;
 function tick(now){const dt=Math.min(.05,prev?(now-prev)/1000:.016);prev=now;
@@ -109,7 +116,7 @@ function tick(now){const dt=Math.min(.05,prev?(now-prev)/1000:.016);prev=now;
  vel=(vel-w*tmp)*e;shown=Math.max(0,Math.min(U[N-1],to+(d+tmp)*e));
  const moving=Math.abs(aim-shown)>.002;if(!moving){shown=aim;vel=0}
  draw(shown);kid.classList.toggle('walking',moving);if(moving)kid.classList.toggle('back',aim<shown);
- raf=moving?requestAnimationFrame(tick):0;if(!raf){prev=0;draw(shown);beep(STOPS[goal].mine?[523,659,784,1047]:[659,880]);rest()}}
+ raf=moving?requestAnimationFrame(tick):0;if(!raf){prev=0;draw(shown);beep(STOPS[goal].mine?[523,659,784,1047]:[659,880]);if(STOPS[goal].mine)jump();rest()}}
 function go(k,fast){goal=Math.max(0,Math.min(N-1,k));hurry=fast;clearTimeout(timer);label();
  if(reduce){shown=U[goal];draw(shown);return}
  if(!raf)raf=requestAnimationFrame(tick)}
@@ -127,17 +134,18 @@ function step(k){beep([330],.05);setPlay(false);go(k,true)}
 btnPrev.addEventListener('click',()=>step(goal-1));
 btnNext.addEventListener('click',()=>step(goal+1));
 btnPlay.addEventListener('click',()=>{if(playing)return setPlay(false);setPlay(true);if(goal>=N-1){playing=true;btnPlay.innerHTML=PAUSE+'Pause</b>';go(0,true)}else if(!raf)go(goal+1,false)});
+$('.pjjump').addEventListener('click',jump);page.addEventListener('click',e=>{if(!e.target.closest('.pjcard,.pjblock')&&!swiped)jump()});
 // a click on another mountain's note goes to that mountain
 cards.forEach((c,k)=>c.addEventListener('click',e=>{if(k!==goal){e.preventDefault();e.stopPropagation();step(k)}},true));
 addEventListener('keydown',e=>{if(!seen||e.altKey||e.ctrlKey||e.metaKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;
- if(e.key==='ArrowRight'){e.preventDefault();step(goal+1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(goal-1)}});
+ if(e.key==='ArrowRight'){e.preventDefault();step(goal+1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(goal-1)}else if(e.key===' '&&!/^(BUTTON|A)$/.test(e.target.tagName)){e.preventDefault();if(!e.repeat)jump()}});
 // swipe on a phone, or a sideways push on a trackpad: one mountain each
-let tx=0,ty=0;
-page.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-page.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)step(goal+(dx<0?1:-1))},{passive:true});
+let tx=0,ty=0,swiped=false;
+page.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;swiped=false},{passive:true});
+page.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;swiped=Math.abs(dx)>12||Math.abs(dy)>12;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)step(goal+(dx<0?1:-1))},{passive:true});
 let quiet=0;
 page.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now(),fresh=t-quiet>160;if(fresh&&Math.abs(e.deltaX)<4)return;quiet=t;if(fresh)step(goal+(e.deltaX>0?1:-1))},{passive:false});
 addEventListener('resize',()=>{size();draw(shown)});
 const QP=new URLSearchParams(location.search).get('jp');if(QP!==null){goal=Math.max(0,Math.min(N-1,Math.round(+QP)||0));shown=+QP%1?U[Math.floor(+QP)]+(U[Math.ceil(+QP)]-U[Math.floor(+QP)])*(+QP%1):U[goal];playing=false}
-size();draw(shown);label();setPlay(playing);if(document.fonts)document.fonts.ready.then(size);addEventListener('load',size);
+size();draw(shown);label();setPlay(playing);if(document.fonts)document.fonts.ready.then(()=>{size();draw(shown)});addEventListener('load',()=>{size();draw(shown)});
 })();
