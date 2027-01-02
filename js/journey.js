@@ -93,7 +93,7 @@ function pose(L){const on=Math.min(1,Math.abs(vel)*6),ph=L/17;
 // a smooth start and a smooth stop, and no jolt when a button is pressed mid-walk
 let raf=0,prev=0;
 function tick(now){const dt=Math.min(.05,prev?(now-prev)/1000:.016);prev=now;
- const st=hurry?.3:.6,top=hurry?Math.max(1.5,Math.abs(goal-shown)*.9):.5,w=2/st,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x);
+ const st=hurry?.3:.42,top=hurry?Math.max(1.5,Math.abs(goal-shown)*.9):.9,w=2/st,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x);
  const d=Math.max(-top*st,Math.min(top*st,shown-goal)),to=shown-d,tmp=(vel+w*d)*dt;
  vel=(vel-w*tmp)*e;shown=Math.max(0,Math.min(N-1,to+(d+tmp)*e));
  const moving=Math.abs(goal-shown)>.002;if(!moving){shown=goal;vel=0}
@@ -108,7 +108,7 @@ const PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5
 function setPlay(on){playing=on;btnPlay.innerHTML=(on?PAUSE:PLAY)+(on?'Pause':'Play');clearTimeout(timer);if(on)rest()}
 function rest(){clearTimeout(timer);if(!playing||raf)return;if(goal>=N-1){setPlay(false);return}
  if(!seen||document.hidden)return;
- timer=setTimeout(()=>{const lb=document.getElementById('lb');if(lb&&lb.open)return rest();go(goal+1,false)},Math.min(6000,1800+cards[goal].textContent.length*28))}
+ timer=setTimeout(()=>{const lb=document.getElementById('lb');if(lb&&lb.open)return rest();go(goal+1,false)},Math.min(3800,1200+cards[goal].textContent.length*17))}
 new IntersectionObserver(es=>{seen=es[es.length-1].intersectionRatio>=.55;if(seen)rest();else clearTimeout(timer)},{threshold:[0,.55]}).observe(page);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else rest()});
 // any move by hand takes over from auto-play until Play is pressed
