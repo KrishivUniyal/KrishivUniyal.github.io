@@ -1,12 +1,12 @@
 // Research: leaf through the paper. Two pages at a time on a desktop, one on a phone; tap a page to enlarge it.
 (function(){
 const box=document.getElementById('paper');if(!box)return;
-const N=26,$=q=>box.querySelector(q),wide=matchMedia('(min-width:901px)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),L=$('.ppl'),R=$('.ppr'),flip=$('.pflip'),[front,back]=flip.children,prev=$('.pprev'),next=$('.pnext'),tabs=[...box.querySelectorAll('.ptabs button')];
+const PG=[1,5,20,24],NAME=["Abstract","The question","Comparison","Conclusion"],N=PG.length,$=q=>box.querySelector(q),wide=matchMedia('(min-width:901px)'),calm=matchMedia('(prefers-reduced-motion:reduce)'),L=$('.ppl'),R=$('.ppr'),flip=$('.pflip'),[front,back]=flip.children,prev=$('.pprev'),next=$('.pnext'),tabs=[...box.querySelectorAll('.ptabs button')];
 let at=1,busy=null;
-const src=n=>`img/paper/${String(n).padStart(2,'0')}.webp`,load=n=>{if(n<1||n>N)return Promise.resolve();const i=new Image();i.src=src(n);return i.decode().catch(()=>{})};
-const put=(b,n)=>{const i=b.firstElementChild;i.src=src(n);i.alt=`Page ${n} of the paper`;b.dataset.full=src(n);b.dataset.cap=`From Credit to Enterprise, page ${n}`;b.setAttribute('aria-label',`Enlarge page ${n}`)};
+const src=n=>`img/paper/${String(PG[n-1]).padStart(2,'0')}.webp`,load=n=>{if(n<1||n>N)return Promise.resolve();const i=new Image();i.src=src(n);return i.decode().catch(()=>{})};
+const put=(b,n)=>{const i=b.firstElementChild;i.src=src(n);i.alt=`${NAME[n-1]}, a page of the paper`;b.dataset.full=src(n);b.dataset.cap=`From Credit to Enterprise: ${NAME[n-1]}`;b.setAttribute('aria-label',`Enlarge: ${NAME[n-1]}`)};
 function label(){const w=wide.matches;$('.pcount').textContent=w?`Pages ${at} and ${at+1} of ${N}`:`Page ${at} of ${N}`;prev.disabled=at<=1;next.disabled=at>=(w?N-1:N);
- let on=null;tabs.forEach(t=>{if(+t.dataset.p<=at+(w?1:0))on=t});tabs.forEach(t=>t.classList.toggle('on',t===on))}
+ tabs.forEach(t=>t.classList.toggle('on',+t.dataset.p===at||w&&+t.dataset.p===at+1))}
 async function go(n){const w=wide.matches;n=Math.max(1,Math.min(w?N-1:N,n));if(w)n-=(n+1)%2;if(n===at)return;
  if(busy)busy.finish();const old=at,fwd=n>old;at=n;label();
  await Promise.all(w?[load(n),load(n+1)]:[load(n)]);if(at!==n)return;
