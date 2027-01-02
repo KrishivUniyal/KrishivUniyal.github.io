@@ -14,7 +14,7 @@ const STOPS=[
  {d:"Jan – Mar 2026",t:"Co-Founder, The Money Thesis",x:"A finance and trading programme for teens: 52 students in 2 countries and a 10-day live-market simulation.",mine:1,href:"#tmt"},
  {d:"Jan 2026",t:"Republic Day Parade, AIM, NITI Aayog",x:"Invited by the Government of India as 1 of 100 students nationwide."},
  {d:"Apr – May 2026",t:"The Himalayan Adventure Institute",x:"Business Development Intern at Kempty Falls, Mussoorie, working directly with the director."},
- {d:"Oct 2026 – Present",t:"Independent Researcher",x:"Studying whether microcredit-funded skill centers can create jobs and slow migration from the Himalayas."},
+ {d:"Oct 2026 – Present",t:"Independent Researcher",x:"Authored a paper on how microfinance, self-help groups and skill development can build rural enterprise for women and youth in the Himalayas and the Northeast."},
  {d:"Today",t:"Walk The Summit so far",x:"2,500+ students, 75+ rural classrooms, 800+ hours, ₹15 lakh ($16K) in CSR and ₹1.6 lakh+ ($1.7K+) crowdfunded."},
  {d:"2027",t:"The next summit?",x:""}
 ];
