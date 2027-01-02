@@ -53,7 +53,7 @@ const peakLen=i=>RL[peakIdx[i]];
 // It loads after the rest of the page, or sooner if the reader is close.
 svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
 const layers=['sky','far','mid'].map((n,i)=>{const d=document.createElement('div');d.className='pjlay pj-'+n;d.innerHTML='<img alt="" decoding="async" data-src="img/journey/'+n+'.webp?v=1" width="'+[2600,2900,3700][i]+'" height="900">';page.insertBefore(d,world);return[d,[2600,2900,3700][i]]});
-for(let x=0,i=0;x<W;x+=1200,i++){const im=document.createElement('img');im.alt='';im.decoding='async';im.className='pjart';im.dataset.src='img/journey/main'+i+'.webp?v=1';im.style.left=x+'px';im.width=Math.min(1200,W-x);im.height=900;world.insertBefore(im,svg)}
+for(let x=0,i=0;x<W;x+=1200,i++){const im=document.createElement('img');im.alt='';im.decoding='async';im.className='pjart';im.dataset.src='img/journey/main'+i+'.webp?v=2';im.style.left=x+'px';im.width=Math.min(1200,W-x);im.height=900;world.insertBefore(im,svg)}
 const load=()=>{page.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
 const lazy=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lazy.disconnect();load()}},{rootMargin:'250% 0px'});lazy.observe(page);
 // otherwise fetch it once the rest of the page is in, so it is ready before anyone gets here
