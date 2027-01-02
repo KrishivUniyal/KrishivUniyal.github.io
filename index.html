@@ -491,7 +491,7 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .vcrtop .lens{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 36% 32%,#cfe7f2 0 7%,transparent 9%),radial-gradient(circle,#14283c 0 30%,#27506b 31% 45%,#0d131d 47% 66%,#8d95a6 68%);border:2px solid #10151f}
 .vcrtop .lamp{margin-left:auto;width:13px;height:13px;border-radius:50%;background:#6b2b28;border:2px solid #10151f}
 .vcr.on .lamp{background:#ff4d3d;box-shadow:0 0 12px #ff4d3d}
-.vcrscreen{position:relative;aspect-ratio:1888/848;border-radius:12px;overflow:hidden;background:#0b0f17;border:3px solid #0b0f17;box-shadow:0 0 0 3px #59627a}
+.vcrscreen{position:relative;aspect-ratio:1888/924;border-radius:12px;overflow:hidden;background:#0b0f17;border:3px solid #0b0f17;box-shadow:0 0 0 3px #59627a}
 .vcrscreen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0f17;cursor:pointer}
 .vcrhud{position:absolute;inset:0;pointer-events:none;font:700 clamp(12px,1.05vw,17px)/1 ui-monospace,Consolas,monospace;color:#fff;text-shadow:0 1px 3px #000;transition:opacity .35s}
 .vcrhud i{position:absolute;width:30px;height:30px;border:3px solid rgba(255,255,255,.9);filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
@@ -1313,9 +1313,9 @@ html{scroll-padding-top:58px}
       <figure class="pol tape tmtpic" style="--r:-2deg;--a:1600/686"><img loading="lazy" src="img/tmt.jpg" alt="An online Money Thesis session with participants on a video call, other students' names blurred" width="1600" height="686"><figcaption>A Money Thesis session, 2026</figcaption></figure>
     </div>
     <figure class="vcr" id="vcr">
-      <div class="vcrtop"><span class="lens" aria-hidden="true"></span>Online session: how market indices work<span class="lamp" aria-hidden="true"></span></div>
-      <div class="vcrscreen"><video src="vid/tmt-session.mp4" poster="img/tmt-session.jpg" preload="none" playsinline aria-label="Recording of a Money Thesis session on market indices"></video>
-        <div class="vcrhud" aria-hidden="true"><i></i><i></i><i></i><i></i><span>PRESS PLAY</span></div>
+      <div class="vcrtop"><span class="lens" aria-hidden="true"></span>How market indices work, with my co-founder Shreyansh<span class="lamp" aria-hidden="true"></span></div>
+      <div class="vcrscreen"><video src="vid/tmt-session.mp4?v=2" poster="img/tmt-session.jpg?v=2" preload="none" playsinline aria-label="Recording of a Money Thesis session on market indices, presented by co-founder Shreyansh Garg"></video>
+        <div class="vcrhud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <button type="button" class="vcrbig" aria-label="Play the recording"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z" fill="currentColor"/></svg></button></div>
       <div class="vcrdeck"><button type="button" class="vplay">Play</button><button type="button" data-skip="-10" aria-label="Back 10 seconds">&minus;10s</button><button type="button" data-skip="10" aria-label="Forward 10 seconds">+10s</button><input class="vbar" type="range" min="0" max="1000" value="0" aria-label="Position in the recording"><time>0:00</time><button type="button" class="vmute" aria-pressed="false">Mute</button><button type="button" class="vfull" aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="2.200"/></svg></button></div>
     </figure>
