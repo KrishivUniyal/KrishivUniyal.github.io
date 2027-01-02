@@ -481,9 +481,33 @@ footer span{font-family:var(--hand);font-size:22px;color:#ffd9a8;display:block}
 .homes .fsub{font-family:var(--hand);color:var(--marigold);font-size:22px;margin:2px 0 14px}
 /* The Money Thesis */
 .tmtsec{background:linear-gradient(180deg,#0b2140 0%,#08384a 50%,#055b4e 100%)}
-.tmtgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.tmtgrid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,70px);align-items:center}
 @media(max-width:860px){.tmtgrid{grid-template-columns:minmax(0,1fr)}}
 .tmtsec .pol{max-width:640px;width:100%;justify-self:center}
+/* the recorder: a handheld video recorder playing a Money Thesis session */
+.vcr{--ink:#1a2233;position:relative;width:100%;max-width:980px;justify-self:center;margin:0;padding:clamp(10px,1.3vw,20px);border-radius:26px 26px 34px 34px;background:linear-gradient(170deg,#4a5268 0,#2c3346 22%,#232a3b 70%,#1a2030 100%);border:2.5px solid #10151f;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -8px 0 rgba(0,0,0,.28),10px 14px 0 rgba(0,0,0,.28);color:#fff6df}
+.vcr::before{content:"";position:absolute;left:14%;right:36%;top:-17px;height:17px;border-radius:12px 12px 0 0;background:#2c3346;border:2.5px solid #10151f;border-bottom:0}
+.vcrtop{display:flex;align-items:center;gap:12px;padding:0 6px 10px;font-family:var(--hand);font-weight:700;font-size:clamp(20px,1.6vw,27px);line-height:1}
+.vcrtop .lens{width:30px;height:30px;border-radius:50%;flex:none;background:radial-gradient(circle at 36% 32%,#cfe7f2 0 7%,transparent 9%),radial-gradient(circle,#14283c 0 30%,#27506b 31% 45%,#0d131d 47% 66%,#8d95a6 68%);border:2px solid #10151f}
+.vcrtop .lamp{margin-left:auto;width:13px;height:13px;border-radius:50%;background:#6b2b28;border:2px solid #10151f}
+.vcr.on .lamp{background:#ff4d3d;box-shadow:0 0 12px #ff4d3d}
+.vcrscreen{position:relative;aspect-ratio:1888/848;border-radius:12px;overflow:hidden;background:#0b0f17;border:3px solid #0b0f17;box-shadow:0 0 0 3px #59627a}
+.vcrscreen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0f17;cursor:pointer}
+.vcrhud{position:absolute;inset:0;pointer-events:none;font:700 clamp(12px,1.05vw,17px)/1 ui-monospace,Consolas,monospace;color:#fff;text-shadow:0 1px 3px #000;transition:opacity .35s}
+.vcrhud i{position:absolute;width:30px;height:30px;border:3px solid rgba(255,255,255,.9);filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.vcrhud i:nth-of-type(1){left:3%;top:5%;border-right:0;border-bottom:0}.vcrhud i:nth-of-type(2){right:3%;top:5%;border-left:0;border-bottom:0}.vcrhud i:nth-of-type(3){left:3%;bottom:5%;border-right:0;border-top:0}.vcrhud i:nth-of-type(4){right:3%;bottom:5%;border-left:0;border-top:0}
+.vcrhud span{position:absolute;left:6%;top:9%}.vcr.on .vcrhud{opacity:0}
+.tmtpic{margin-top:30px}
+.vcrbig{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(68px,6vw,104px);aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:var(--marigold);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:4px 5px 0 rgba(0,0,0,.45);transition:opacity .25s,scale .2s}
+.vcrbig svg{width:46%;margin-left:6%}.vcrbig:hover{scale:1.06}.vcr.on .vcrbig{opacity:0;pointer-events:none}
+.vcrdeck{display:flex;align-items:center;gap:clamp(7px,.8vw,13px);padding:14px 4px 4px;flex-wrap:wrap}
+.vcrdeck button{flex:none;min-width:48px;height:48px;padding:0 13px;border-radius:12px;border:2px solid #10151f;background:linear-gradient(#f8efd9,#dccfae);color:var(--ink);font:800 15px/1 var(--body,"Plus Jakarta Sans"),system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 4px 0 #10151f}
+.vcrdeck button:active{transform:translateY(3px);box-shadow:0 1px 0 #10151f}
+.vcrdeck .vplay{min-width:118px;height:54px;font-size:18px;background:linear-gradient(#ffc25c,#ec9a22)}
+.vcrdeck svg{width:19px;height:19px}.vcr :focus-visible{outline:3px solid #8fd0ff;outline-offset:2px}
+.vcrdeck .vbar{flex:1 1 140px;min-width:90px;height:28px;margin:0;background:transparent;accent-color:var(--marigold);cursor:pointer}
+.vcrdeck time{font:700 clamp(14px,1.05vw,17px)/1 ui-monospace,Consolas,monospace;color:#ffd58a;background:#0d131d;border-radius:8px;padding:10px 11px;white-space:nowrap}
+@media(max-width:620px){.vcrdeck .vbar{order:-1;flex-basis:55%}.vcrdeck time{order:-1}.vcrdeck .vplay{flex:1 0 100%}.vcrdeck button{flex:1}.vcr{padding-bottom:16px}}
 .tmtfacts{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:16px}
 .tmtfacts li{background:#fffaf0;color:#1e2a42;border:2px solid #1e2a42;border-radius:10px;padding:10px 16px 12px;font-size:15px;line-height:1.3;box-shadow:4px 5px 0 rgba(0,0,0,.25)}
 .tmtfacts b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1}
@@ -938,7 +962,7 @@ html{scroll-padding-top:58px}
 .mm .ranks{margin:calc(12 * var(--u)) 0;gap:calc(8 * var(--u))}.mm .small{margin:calc(10 * var(--u)) 0;font-size:max(13px,calc(17 * var(--u)))}
 .mm .mmhead{margin-bottom:calc(10 * var(--u))}
 .mm .phones{height:auto;max-height:calc(var(--S) calc(-1 * 90 * var(--u)))}
-.tmtsec .pol figcaption{font-size:max(17.5px,calc(23 * var(--u)))}
+.tmtsec .pol figcaption{font-size:max(16px,calc(21 * var(--u)))}.tmtsec .tmtpic{width:min(100%,calc(560 * var(--u)));margin-top:calc(30 * var(--u))}.tmtsec .tmtfacts{margin-top:calc(16 * var(--u));gap:calc(16 * var(--u));flex-wrap:nowrap}.tmtsec .tmtfacts li{font-size:max(12.5px,calc(17 * var(--u)));padding:calc(10 * var(--u)) calc(16 * var(--u))}.tmtsec .tmtfacts b{font-size:max(18px,calc(31 * var(--u)))}.vcr{max-width:calc(1040 * var(--u))}.vcrdeck{flex-wrap:nowrap}.vcrdeck button{min-width:0;height:max(40px,calc(50 * var(--u)));padding:0 max(9px,calc(13 * var(--u)))}.vcrdeck .vplay{min-width:max(96px,calc(122 * var(--u)));height:max(44px,calc(56 * var(--u)))}
 /* honours */
 .rdc{grid-template-columns:auto minmax(0,1fr);gap:calc(20 * var(--u)) calc(60 * var(--u));margin:0 0 calc(20 * var(--u))}
 .rdcbig{width:auto;max-width:none;padding:calc(10 * var(--u)) calc(10 * var(--u)) calc(7 * var(--u))}.rdcbig img{height:calc(470 * var(--u));width:auto!important}
@@ -1285,8 +1309,15 @@ html{scroll-padding-top:58px}
       <p class="lede">A student-led platform teaching teens finance, investing and stock trading. I co-founded it and was Head of Operations and Business.</p>
       <p class="lede">Our first cohort had 52 students in 2 countries, with expert-led workshops and a 10-day live-market trading simulation.</p>
       <ul class="tmtfacts"><li><b>52</b>students</li><li><b>2</b>countries</li><li><b>10-day</b>live-market simulation</li></ul>
+      <figure class="pol tape tmtpic" style="--r:-2deg;--a:1600/686"><img loading="lazy" src="img/tmt.jpg" alt="An online Money Thesis session with participants on a video call, other students' names blurred" width="1600" height="686"><figcaption>A Money Thesis session, 2026</figcaption></figure>
     </div>
-    <figure class="pol tape" style="--r:2deg;--a:1600/686"><img loading="lazy" src="img/tmt.jpg" alt="An online Money Thesis session with participants on a video call, other students' names blurred" width="1600" height="686"><figcaption>A Money Thesis session, 2026</figcaption></figure>
+    <figure class="vcr" id="vcr">
+      <div class="vcrtop"><span class="lens" aria-hidden="true"></span>Online session: how market indices work<span class="lamp" aria-hidden="true"></span></div>
+      <div class="vcrscreen"><video src="vid/tmt-session.mp4" poster="img/tmt-session.jpg" preload="none" playsinline aria-label="Recording of a Money Thesis session on market indices"></video>
+        <div class="vcrhud" aria-hidden="true"><i></i><i></i><i></i><i></i><span>PRESS PLAY</span></div>
+        <button type="button" class="vcrbig" aria-label="Play the recording"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z" fill="currentColor"/></svg></button></div>
+      <div class="vcrdeck"><button type="button" class="vplay">Play</button><button type="button" data-skip="-10" aria-label="Back 10 seconds">&minus;10s</button><button type="button" data-skip="10" aria-label="Forward 10 seconds">+10s</button><input class="vbar" type="range" min="0" max="1000" value="0" aria-label="Position in the recording"><time>0:00</time><button type="button" class="vmute" aria-pressed="false">Mute</button><button type="button" class="vfull" aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="2.200"/></svg></button></div>
+    </figure>
   </div>
 </section>
 
@@ -1312,7 +1343,7 @@ html{scroll-padding-top:58px}
       </div>
     </div>
     <div class="scpcr">
-      <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/><path d="M60 30 l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="currentColor"/><text x="60" y="96" text-anchor="middle" font-size="11" font-family="Georgia,serif" fill="currentColor">2025</text></svg></div>
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="47" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/><g fill="currentColor"><circle cx="60" cy="52" r="31.5" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="60" cy="52" r="6"/><path d="M60.0 46.0L59.2 35.0L60.0 23.5L60.8 35.0ZM61.6 46.2L63.7 35.4L67.4 24.5L65.1 35.8ZM63.0 46.8L67.8 36.9L74.2 27.3L69.2 37.7ZM64.2 47.8L71.5 39.4L80.2 31.8L72.6 40.5ZM65.2 49.0L74.3 42.8L84.7 37.8L75.1 44.2ZM65.8 50.4L76.2 46.9L87.5 44.6L76.6 48.3ZM66.0 52.0L77.0 51.2L88.5 52.0L77.0 52.8ZM65.8 53.6L76.6 55.7L87.5 59.4L76.2 57.1ZM65.2 55.0L75.1 59.8L84.7 66.2L74.3 61.2ZM64.2 56.2L72.6 63.5L80.2 72.2L71.5 64.6ZM63.0 57.2L69.2 66.3L74.2 76.7L67.8 67.1ZM61.6 57.8L65.1 68.2L67.4 79.5L63.7 68.6ZM60.0 58.0L60.8 69.0L60.0 80.5L59.2 69.0ZM58.4 57.8L56.3 68.6L52.6 79.5L54.9 68.2ZM57.0 57.2L52.2 67.1L45.8 76.7L50.8 66.3ZM55.8 56.2L48.5 64.6L39.8 72.2L47.4 63.5ZM54.8 55.0L45.7 61.2L35.3 66.2L44.9 59.8ZM54.2 53.6L43.8 57.1L32.5 59.4L43.4 55.7ZM54.0 52.0L43.0 52.8L31.5 52.0L43.0 51.2ZM54.2 50.4L43.4 48.3L32.5 44.6L43.8 46.9ZM54.8 49.0L44.9 44.2L35.3 37.8L45.7 42.8ZM55.8 47.8L47.4 40.5L39.8 31.8L48.5 39.4ZM57.0 46.8L50.8 37.7L45.7 27.3L52.2 36.9ZM58.4 46.2L54.9 35.8L52.6 24.5L56.3 35.4Z"/><circle cx="63.7" cy="23.6" r="1.5"/><circle cx="70.9" cy="25.6" r="1.5"/><circle cx="77.4" cy="29.3" r="1.5"/><circle cx="82.7" cy="34.6" r="1.5"/><circle cx="86.4" cy="41.1" r="1.5"/><circle cx="88.4" cy="48.3" r="1.5"/><circle cx="88.4" cy="55.7" r="1.5"/><circle cx="86.4" cy="62.9" r="1.5"/><circle cx="82.7" cy="69.4" r="1.5"/><circle cx="77.4" cy="74.7" r="1.5"/><circle cx="70.9" cy="78.4" r="1.5"/><circle cx="63.7" cy="80.4" r="1.5"/><circle cx="56.3" cy="80.4" r="1.5"/><circle cx="49.1" cy="78.4" r="1.5"/><circle cx="42.6" cy="74.7" r="1.5"/><circle cx="37.3" cy="69.4" r="1.5"/><circle cx="33.6" cy="62.9" r="1.5"/><circle cx="31.6" cy="55.7" r="1.5"/><circle cx="31.6" cy="48.3" r="1.5"/><circle cx="33.6" cy="41.1" r="1.5"/><circle cx="37.3" cy="34.6" r="1.5"/><circle cx="42.6" cy="29.3" r="1.5"/><circle cx="49.1" cy="25.6" r="1.5"/><circle cx="56.3" cy="23.6" r="1.5"/></g><text x="60" y="99" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="currentColor">2025</text></svg></div>
       <div>
         <p class="kick">Recognised by the State</p>
         <h3>Uttarakhand State Commission for Protection of Child Rights</h3>
@@ -1564,6 +1595,7 @@ measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener
 })();
 </script>
 <script src="js/journey.js?v=11"></script>
+<script src="js/recorder.js?v=1"></script>
 <script src="js/doodles.js"></script>
 <script>document.querySelectorAll('.vent').forEach(v=>{const b=v.querySelector('.vbtn');b.addEventListener('click',()=>{const o=v.classList.toggle('open');b.setAttribute('aria-expanded',o)});v.querySelectorAll('.vmenu a').forEach(a=>a.addEventListener('click',()=>{v.classList.remove('open');b.setAttribute('aria-expanded',false);b.blur()}))});</script>
 <script>
