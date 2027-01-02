@@ -18,7 +18,7 @@ const canvas = (w: number, k: number) => { const e = document.createElement("can
 
 // ---------------------------------------------------------------- mountains
 type Pal = { snowL: string; snowS: string; rockL: string; rockM: string; rockS: string; lowL: string; lowS: string };
-type Range = { ridge: P[]; tops: P[]; dips: P[]; pal: Pal; seed: number; snow: number; low: number; rib: number; haze?: [string, number, number]; cap?: (i: number) => number };
+type Range = { ridge: P[]; tops: P[]; dips: P[]; pal: Pal; seed: number; snow: number; low: number; lowF?: (x: number) => number; rib: number; haze?: [string, number, number]; cap?: (i: number) => number };
 // Each summit sends an arete down toward us and each dip a gully. Between them lie a sunlit face
 // (left) and a shaded one (right), broken by smaller ribs. Tones are laid flat, as gouache is.
 function range(e: HTMLCanvasElement, c: C, k: number, R: Range) {
@@ -51,7 +51,7 @@ function range(e: HTMLCanvasElement, c: C, k: number, R: Range) {
       let col: number[];
       if (sn) col = t > .52 ? pal.snowL : t > .3 ? pal.snowL.map((v, i) => (v * .45 + pal.snowS[i] * .55)) : pal.snowS;
       else {
-        const lw = ss(-45, 45, Y - R.low + (fb(xx * .015, Y * .03, R.seed + 31, 3) - .5) * 190 - (rib - .5) * 30);
+        const lw = ss(-45, 45, Y - (R.lowF ? R.lowF(xx) : R.low) + (fb(xx * .015, Y * .03, R.seed + 31, 3) - .5) * 190 - (rib - .5) * 30);
         const L = t > .78 ? pal.rockL.map(v => v + (255 - v) * .22) : t > .55 ? pal.rockL : t > .34 ? pal.rockM : pal.rockS;
         const G = t > .74 ? pal.lowL.map(v => v + (255 - v) * .16) : t > .5 ? pal.lowL : t > .32 ? pal.lowL.map((v, i) => (v + pal.lowS[i]) / 2) : pal.lowS;
         const g = lw > .5 + (fine - .5) * .5 ? 1 : 0; col = g ? G : L;
@@ -186,3 +186,5 @@ export function main(k: number) { const { route, pos, valleys, W } = GEO, w = W,
   for (let i = 0; i < 1500; i++) { const x = r() * w, y = mAt(x) + 10 + r() * r() * 190; if (shelf.some(([sx, sy]) => Math.abs(x - sx) < 96 && y > sy - 60 && y < sy + 22)) continue; tuft(c, x, y, 5 + (y - 560) * .03, r, "#7d9a50"); if (i % 9 === 0) { c.fillStyle = ["#fff6e0", "#f2b53a", "#d9694a"][i % 3]; c.beginPath(); c.arc(x + 3, y - 7, 1.9, 0, 7); c.fill(); } }
   return e; }
 (window as any).ART = { sky, far, mid, main };
+// shared with delhi.ts
+export { range, rough, deodar, tuft, poly, ln, shape, rect, house, shadow, person, tricolour, LM, ss, rng, vn, fb, hex, canvas, clamp, H };
