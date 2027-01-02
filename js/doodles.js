@@ -31,6 +31,7 @@ const SETS={
  wts:['bus','laptop','wifi','book','peak','pencil','cap','heart','star','pine','sparkle'],
  medimate:['phone','heart','bulb','sparkle','plane','squig','star'],
  tmt:['chart','rupee','bulb','squig','star','sparkle','plane'],
+ research:['rupee','book','pencil','squig','bulb','star','chart'],
  honours:['star','flag','sparkle','cap','sun','heart','squig'],
  school:['cap','book','pencil','bulb','star','spiral','plane'],
  connect:['plane','heart','squig','sparkle','star','cloud']

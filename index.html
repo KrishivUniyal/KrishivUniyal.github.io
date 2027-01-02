@@ -1209,6 +1209,26 @@ html{scroll-padding-top:58px}
 :is(.nbl,.nbl .nbme) .tag,.nbl .intro,.nbl .where,.nbv span,.nbstats li,.nbscrib,.pol figcaption,.pin figcaption,.sh p,.wpart b,.wpart small,.proofs a,.proofs button,.hlink,.more,.snb .nbl p:not(.h),.snb .nbl li,.scpcr .kick,footer span{font-family:var(--write)!important;font-weight:400!important}
 .nbstats li{font-weight:400}.nbstats b{font-weight:700!important}
 .snb .sp{margin-top:var(--r)}.snb .marks{display:flex;flex-wrap:wrap;gap:0 1.3em}.snb .marks b{font-family:var(--write);font-weight:700;color:var(--pen)}
+/* Research: a paper you can leaf through (js/research.js) */
+.resh{--k:min(.92px,calc((100vw - 32px) / 560));background:linear-gradient(180deg,#055b4e 0%,#0a3a4c 50%,#055b4e 100%)}
+.reshgrid{display:grid;gap:34px}.resh h3{font:700 clamp(25px,calc(38 * var(--k)),38px)/1.15 var(--display);color:#fffaf0;margin:14px 0 0}
+.reshfind{background:#fffaf0;color:#1e2a42;border-left:8px solid var(--marigold);border-radius:4px 10px 10px 4px;padding:14px 20px 16px;margin:22px 0 0;font:400 20px/1.4 var(--write);box-shadow:4px 5px 0 rgba(0,0,0,.25)}.reshfind b{display:block;font:700 27px/1.1 var(--hand);color:#2441a0;margin-bottom:4px}
+.reshgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:24px 0 0}.reshgo span{font:400 19px/1 var(--write);color:#ece6d8}.reshpdf{font:700 17px/1 "Plus Jakarta Sans",sans-serif;background:var(--marigold);color:#1d2433;text-decoration:none;border-radius:8px;padding:16px 22px;box-shadow:3px 4px 0 rgba(0,0,0,.3)}.reshpdf:hover{background:#ffbf55}
+.paper{--ph:calc((100vw - 2 * max(5vw,16px)) * 1.294);min-width:0}.pbook{position:relative;height:var(--ph);perspective:2600px}
+.ppg{position:absolute;top:0;height:100%;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;box-shadow:0 18px 34px rgba(0,0,0,.38)}.ppg img,.pflip img{display:block;width:100%;height:100%;object-fit:cover}
+.ppr,.pflip{display:none}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ptabs button{font:400 18px/1 var(--write);border:0;border-radius:8px;background:#d9cfb6;color:#1e2a42;padding:13px 12px;cursor:pointer}.ptabs button.on{background:var(--marigold)}
+.pnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}.pnav span{font:400 19px/1.2 var(--write);color:#fffaf0;min-width:6.5em;text-align:center}.pnav button{white-space:nowrap;font:700 16px/1 "Plus Jakarta Sans",sans-serif;border:0;border-radius:8px;background:#fffaf0;color:#1d2433;padding:14px 18px;cursor:pointer;box-shadow:3px 4px 0 rgba(0,0,0,.3)}.pnav button:disabled{opacity:.4;cursor:default}
+@media(min-width:901px){
+.reshgrid{grid-template-columns:minmax(0,1fr) auto;gap:calc(66 * var(--u));align-items:center}
+.resh h3{font-size:calc(40 * var(--u));margin-top:calc(16 * var(--u))}.reshfind{font-size:max(15px,calc(25 * var(--u)));padding:calc(14 * var(--u)) calc(22 * var(--u)) calc(17 * var(--u));margin-top:calc(22 * var(--u))}.reshfind b{font-size:max(19px,calc(34 * var(--u)))}
+.resh .lede{font-size:max(14.5px,calc(25 * var(--u)))!important;line-height:1.45!important;margin-top:calc(14 * var(--u))!important;max-width:none}.reshgo{margin-top:calc(26 * var(--u))}.reshpdf{font-size:max(13px,calc(20 * var(--u)));padding:calc(17 * var(--u)) calc(26 * var(--u))}.reshgo span,.pnav span{font-size:max(14px,calc(22 * var(--u)))}
+.paper{--ph:calc(600 * var(--u));width:calc(2 * var(--ph) / 1.294)}.ppg,.pflip{width:50%}.ppr{display:block;left:50%}
+.ppl::after,.ppr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(30,42,66,.2),rgba(30,42,66,0) 9%)}.ppr::after{background:linear-gradient(90deg,rgba(30,42,66,.2),rgba(30,42,66,0) 9%)}
+.pflip:not([hidden]){display:block;position:absolute;top:0;left:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%;z-index:2;pointer-events:none}.pflip img{position:absolute;inset:0;backface-visibility:hidden;background:#fff}.pflip img+img{transform:rotateY(180deg)}
+.ptabs{flex-wrap:nowrap;gap:calc(6 * var(--u));margin:0 0 0 calc(18 * var(--u))}.ptabs button{font-size:max(13px,calc(21 * var(--u)));border-radius:8px 8px 0 0;padding:calc(11 * var(--u)) calc(17 * var(--u)) calc(9 * var(--u))}
+.pnav{margin-top:calc(18 * var(--u))}.pnav button{font-size:max(13px,calc(18 * var(--u)));padding:calc(14 * var(--u)) calc(22 * var(--u))}
+}
 /*A*/
 .pj{--px:"Press Start 2P",monospace;--pt:"Jersey 10","Plus Jakarta Sans",sans-serif;--k:#1d1b26;background:#061527;overflow:hidden}
 .pjstick{display:flex;flex-direction:column;height:calc(100vh - 89px);height:var(--jh,calc(100svh - 89px));padding:0 max(2.4vw,8px);background:linear-gradient(90deg,#055b4e 0 .8vw,#f2a531 .8vw 1.3vw,#0b2140 1.3vw calc(100% - 1.3vw),#f2a531 calc(100% - 1.3vw) calc(100% - .8vw),#055b4e calc(100% - .8vw))}
@@ -1287,7 +1307,7 @@ html{scroll-padding-top:58px}
 
 <nav aria-label="Sections"><div class="wrap">
   <b>Krishiv<i>.</i></b>
-  <div class="links"><a href="#life">my life</a><div class="vent"><button type="button" class="vbtn" aria-expanded="false" aria-haspopup="true">my ventures <span aria-hidden="true">▾</span></button><div class="vmenu"><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#tmt">the money thesis</a></div></div><a href="#journey">journey</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
+  <div class="links"><a href="#life">my life</a><div class="vent"><button type="button" class="vbtn" aria-expanded="false" aria-haspopup="true">my ventures <span aria-hidden="true">▾</span></button><div class="vmenu"><a href="#wts">walk the summit</a><a href="#medimate">medimate</a><a href="#tmt">the money thesis</a></div></div><a href="#journey">journey</a><a href="#research">research</a><a href="#honours">honours</a><a href="#connect">say hi</a></div><a class="cvl" href="files/Krishiv_Uniyal_CV.pdf" download>CV</a>
 </div></nav>
 
 <header class="hero" id="top">
@@ -1501,6 +1521,29 @@ html{scroll-padding-top:58px}
 
 
 
+<section class="band tmtsec resh" id="research">
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
+  <div class="wrap reshgrid">
+    <div>
+      <div class="sh"><h2>Research</h2><p>my paper on small loans and rural business</p></div>
+      <h3>From Credit to Enterprise</h3>
+      <p class="lede">Can small loans and Self-Help Groups help women and young people in India's Himalayan and Northeastern regions build businesses that last?</p>
+      <p class="lede">I studied examples from seven states and territories, from Ladakh to Meghalaya, and compared them with Peru and Tajikistan.</p>
+      <p class="reshfind"><b>What I found</b>Credit alone is not enough. It works better alongside local skills, strong groups, real buyers and steady mentoring.</p>
+      <p class="reshgo"><a class="reshpdf" href="files/Krishiv_Uniyal_Research.pdf" target="_blank" rel="noopener">Read the full paper</a><span>PDF, 26 pages</span></p>
+    </div>
+    <div class="paper" id="paper" role="group" aria-label="Preview of the research paper">
+      <div class="ptabs"><button type="button" data-p="1">Abstract</button><button type="button" data-p="8">India</button><button type="button" data-p="15">Peru</button><button type="button" data-p="17">Tajikistan</button><button type="button" data-p="20">Comparison</button><button type="button" data-p="23">Conclusion</button></div>
+      <div class="pbook">
+        <button type="button" class="ppg ppl" data-full="img/paper/01.webp" data-cap="From Credit to Enterprise, page 1" aria-label="Enlarge page 1"><img src="img/paper/01.webp" alt="Title page and abstract of From Credit to Enterprise by Krishiv Uniyal" width="1105" height="1430" loading="lazy"></button>
+        <button type="button" class="ppg ppr" data-full="img/paper/02.webp" data-cap="From Credit to Enterprise, page 2" aria-label="Enlarge page 2"><img src="img/paper/02.webp" alt="Page 2 of the paper" width="1105" height="1430" loading="lazy"></button>
+        <div class="pflip" aria-hidden="true" hidden><img alt=""><img alt=""></div>
+      </div>
+      <div class="pnav"><button type="button" class="pprev">Back</button><span class="pcount" aria-live="polite">Pages 1 and 2 of 26</span><button type="button" class="pnext">Next page</button></div>
+    </div>
+  </div>
+</section>
+
 <section class="band hon" id="honours">
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <div class="wrap">
@@ -1696,7 +1739,7 @@ document.querySelectorAll('.sk').forEach(d=>skio.observe(d.parentElement));
 (function(){const r=document.getElementById('route');if(!r||!matchMedia('(min-width:1300px)').matches)return;
 const done=r.querySelector('.done'),L=done.getTotalLength(),g=document.getElementById('rdots'),jr=document.getElementById('journey');
 done.style.strokeDasharray=L;done.style.strokeDashoffset=L;
-const secs=['life','wts','journey','medimate','tmt','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
+const secs=['life','wts','journey','medimate','tmt','research','honours','school','connect'].map(id=>document.getElementById(id)).filter(Boolean);
 let dots=[];function place(){const H=document.documentElement.scrollHeight-innerHeight;g.innerHTML='';dots=secs.map(el=>{const f=Math.min(1,Math.max(0,(el.offsetTop-innerHeight*.4)/H));const pt=done.getPointAtLength(f*L);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);c.setAttribute('r',5);c.setAttribute('vector-effect','non-scaling-stroke');g.appendChild(c);return[f,c]})}
 function tick(){const H=document.documentElement.scrollHeight-innerHeight,f=H>0?scrollY/H:0;done.style.strokeDashoffset=L*(1-f);dots.forEach(([d,c])=>c.classList.toggle('on',f>=d-.002));const jb=jr.getBoundingClientRect();r.classList.toggle('off',scrollY<innerHeight*.6||(jb.top<innerHeight*.5&&jb.bottom>innerHeight*.5))}
 place();tick();addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{place();tick()});addEventListener('load',()=>{place();tick()})})();
@@ -1746,7 +1789,7 @@ document.querySelectorAll('.cmp').forEach(c=>{
 <script>
 // Train scroll bar: a train runs from Mussoorie to Delhi as you scroll, stopping at each section. Drag the track to move through the page.
 (function(){
-const S=[['top','Hello'],['life','My life'],['wts','Walk The Summit'],['journey','Journey'],['medimate','MediMate'],['tmt','The Money Thesis'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
+const S=[['top','Hello'],['life','My life'],['wts','Walk The Summit'],['journey','Journey'],['medimate','MediMate'],['tmt','The Money Thesis'],['research','Research'],['honours','Honours'],['school','School'],['connect',"Let's talk"]];
 const secs=S.map(s=>s[0]==='top'?document.body:document.getElementById(s[0]));
 const rail=document.createElement('div');rail.className='rail';rail.setAttribute('role','navigation');rail.setAttribute('aria-label','Train journey through the sections');
 const train=`<div class="train" aria-hidden="true"><svg viewBox="0 0 84 30"><g fill="#fffaf0" stroke="#1e2a42" stroke-width="1.8" stroke-linejoin="round"><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><circle class="puff" cx="70" cy="2" r="4"/><rect x="2" y="6" width="34" height="16" rx="3"/><path d="M7 10h8v6H7zM20 10h8v6h-8z" fill="#cfe3ef"/><path d="M40 10h26v12H40z" fill="#c2412d"/><path d="M58 4h14v18H58z" fill="#1e2a42"/><path d="M61 7h8v6h-8z" fill="#cfe3ef"/><path d="M44 10v-6h6v6" fill="#1e2a42"/><path d="M72 22l8 0-4-6h-4z" fill="#f2a531"/><path d="M36 15h4"/></g><g fill="#1e2a42"><circle cx="10" cy="24" r="3.6"/><circle cx="28" cy="24" r="3.6"/><circle cx="46" cy="24" r="4"/><circle cx="58" cy="24" r="4"/><circle cx="68" cy="24" r="3.2"/></g></svg></div>`;
@@ -1778,8 +1821,8 @@ measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener
 })();
 </script>
 <script src="js/journey-delhi-geo.js?v=2"></script><script src="js/journey-arcade.js?v=3"></script>
-<script src="js/papers.js?v=2"></script><script src="js/recorder.js?v=2"></script>
-<script src="js/doodles.js"></script>
+<script src="js/papers.js?v=2"></script><script src="js/research.js?v=1"></script><script src="js/recorder.js?v=2"></script>
+<script src="js/doodles.js?v=2"></script>
 <script>document.querySelectorAll('.vent').forEach(v=>{const b=v.querySelector('.vbtn');b.addEventListener('click',()=>{const o=v.classList.toggle('open');b.setAttribute('aria-expanded',o)});v.querySelectorAll('.vmenu a').forEach(a=>a.addEventListener('click',()=>{v.classList.remove('open');b.setAttribute('aria-expanded',false);b.blur()}))});</script>
 <script>
 // landing stats count up once they are on screen
