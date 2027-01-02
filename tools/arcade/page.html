@@ -3,9 +3,10 @@
 {{fonts}}
 {{css}}
 <style>
-body{padding:0;background:#061527}
+body{padding:0;background:#061527}.pj{--jh:100svh}
+/*A*/
 .pj{--px:"Press Start 2P",monospace;--pt:"Jersey 10","Plus Jakarta Sans",sans-serif;--k:#1d1b26;background:#061527;overflow:hidden}
-.pjstick{display:flex;flex-direction:column;height:100vh;height:100svh;padding:0 max(2.4vw,8px);background:linear-gradient(90deg,#055b4e 0 .8vw,#f2a531 .8vw 1.3vw,#0b2140 1.3vw calc(100% - 1.3vw),#f2a531 calc(100% - 1.3vw) calc(100% - .8vw),#055b4e calc(100% - .8vw))}
+.pjstick{display:flex;flex-direction:column;height:calc(100vh - 89px);height:var(--jh,calc(100svh - 89px));padding:0 max(2.4vw,8px);background:linear-gradient(90deg,#055b4e 0 .8vw,#f2a531 .8vw 1.3vw,#0b2140 1.3vw calc(100% - 1.3vw),#f2a531 calc(100% - 1.3vw) calc(100% - .8vw),#055b4e calc(100% - .8vw))}
 .pjstick::before,.pjpage::before{display:none}
 /* lit sign */
 .pjsign{flex:none;height:84px;margin:8px 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 24px;border:4px solid #1d1b26;border-radius:12px 12px 0 0;background:radial-gradient(ellipse at 50% 50%,#fff3cf,#f9c763 45%,#ee9a22);box-shadow:0 0 34px rgba(242,165,49,.45),inset 0 0 0 4px #fff0c4}
@@ -21,8 +22,8 @@ body{padding:0;background:#061527}
 #pjkid{width:82.5px;height:90px;background:url(img/journey/px/kid.webp) 0 0/742.5px 90px no-repeat;filter:none;transform:translate(-50%,-96%);z-index:2}
 #pjkid.back{transform:translate(-50%,-96%) scaleX(-1)}
 /* game display */
-.hud{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:12px 34px;padding:0 20px;height:48px;background:rgba(16,15,26,.84);color:#fff6df;font:400 16px/1 var(--px);pointer-events:none;white-space:nowrap}
-.hud span{display:inline-flex;align-items:center;gap:10px}.hud .pjcount{all:unset;color:#ffc24d}.hud .hudzone{color:#8fe3c4;margin:auto}.hud i{font-style:normal}.hud svg{width:22px;height:22px;color:#ffc24d}
+.pjhud{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:12px 34px;padding:0 20px;height:48px;background:rgba(16,15,26,.84);color:#fff6df;font:400 16px/1 var(--px);pointer-events:none;white-space:nowrap}
+.pjhud span{display:inline-flex;align-items:center;gap:10px}.pjhud .pjcount{all:unset;color:#ffc24d}.pjhud .pjhudzone{color:#8fe3c4;margin:auto}.pjhud i{font-style:normal}.pjhud svg{width:22px;height:22px;color:#ffc24d}
 /* notes as game boxes */
 .pjcard{z-index:3;width:330px;padding:13px 16px 14px;background:#fffaf0;border:0;border-radius:0;box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k),0 8px 0 rgba(29,27,38,.35);transform:translate(-50%,-100%) scale(.3);opacity:0;visibility:hidden;transition:transform .22s steps(4),opacity .1s,visibility .1s;font:500 16px/1.38 "Plus Jakarta Sans",sans-serif}
 .pjcard::before,.pjcard:nth-of-type(3n)::before{top:auto;bottom:-16px;left:50%;width:16px;height:12px;margin-left:-8px;rotate:0deg;border:0;background:var(--k)}
@@ -30,6 +31,8 @@ body{padding:0;background:#061527}
 .pjcard .cd{font:400 23px/1 var(--pt);color:#a8431a}.pjcard h3{font:400 31px/.95 var(--pt);margin:4px 0 6px;color:#1d1b26}.pjcard .cx{color:#2b2f38}
 .pjcard .pjimg{width:72%;margin:8px auto 0;border:3px solid var(--k);border-radius:0;image-rendering:auto}.pjgo{font:400 24px/1 var(--pt);color:#1f4fa3;margin-top:7px}
 .pjstamp{top:-17px;right:-12px;font:400 21px/1 var(--pt);background:#e0452f;color:#fff;border:3px solid var(--k);border-radius:0;padding:5px 9px;rotate:0deg}
+/* a stage he has been to keeps its note open, a little smaller, beside the one he is on */
+.pjcard.open{opacity:1;visibility:visible;z-index:2;cursor:pointer;transform:translate(calc(-50% + var(--sx,0px)),-100%) scale(var(--oz,.86))}.pjcard.open::before{margin-left:calc(-8px - var(--sx,0px)/var(--oz,.86))}.pjcard.open:hover{z-index:4}
 .pjblock{position:absolute;z-index:2;width:46px;height:46px;margin:-46px 0 0 -23px;padding:0;border:0;background:#f2a531;color:#5a2f06;font:400 22px/46px var(--px);text-align:center;cursor:pointer;box-shadow:inset 4px 4px 0 #ffd98a,inset -4px -4px 0 #b76a14,0 -3px 0 var(--k),0 3px 0 var(--k),-3px 0 0 var(--k),3px 0 0 var(--k);animation:bob 1.1s steps(3) infinite alternate}
 .pjblock::after{content:"?";display:block;text-indent:3px}.pjblock.mine::after{content:"!"}.pjblock.mine{background:#e0452f;color:#fff;box-shadow:inset 4px 4px 0 #ff9178,inset -4px -4px 0 #96261a,0 -3px 0 var(--k),0 3px 0 var(--k),-3px 0 0 var(--k),3px 0 0 var(--k)}
 .pjblock.done{background:#8d7a5d;color:#3f3322;animation:none;box-shadow:inset 4px 4px 0 #b3a180,inset -4px -4px 0 #63533b,0 -3px 0 var(--k),0 3px 0 var(--k),-3px 0 0 var(--k),3px 0 0 var(--k)}.pjblock.done::after{content:"";width:12px;height:12px;margin:17px auto;background:#63533b}.pjblock.off{visibility:hidden}
@@ -40,40 +43,41 @@ body{padding:0;background:#061527}
 .pjctl{position:relative;inset:auto;flex:none;height:168px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 3vw;border-top:5px solid #2f5f88;background:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(#16436b,#0d2b4d 60%,#081c36)}
 .pjctl button,.pjctl button.pjprev,.pjctl button.pjnext{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:9px;min-width:118px;color:#fff6df;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pjctl button b{font:400 17px/1 var(--px);text-transform:uppercase}
-.btns{display:flex;align-items:flex-end;gap:38px}
-.cap{--c:#2b7de0;--d:#143f86;--l:#7db4ff;position:relative;display:grid;place-items:center;width:100px;height:88px;border-radius:50%;color:#fff;background:radial-gradient(ellipse at 50% 30%,var(--l),var(--c) 46%,var(--c));box-shadow:0 11px 0 var(--d),0 11px 0 7px #0a0f1c,0 15px 0 8px #3a5878,0 0 26px color-mix(in srgb,var(--c) 45%,transparent);transition:transform .07s,box-shadow .07s;margin:0 0 17px}
-.cap svg{width:38px;height:38px}
-.pjnext .cap{--c:#f03e2a;--d:#8f1a10;--l:#ff8f78;width:128px;height:98px}.pjnext .cap svg{width:46px;height:46px}.pjplay .cap{--c:#f2a531;--d:#9a5a0c;--l:#ffdb8c;color:#3a2206}
-.pjctl button:active .cap,.pjctl button.down .cap{transform:translateY(9px);box-shadow:0 2px 0 var(--d),0 2px 0 7px #0a0f1c,0 6px 0 8px #3a5878,0 0 40px var(--c)}
-.pjctl button:disabled,.pjctl button.pjprev:disabled,.pjctl button.pjnext:disabled{cursor:default;color:#8fa3bb;background:none;box-shadow:none}.pjctl button:disabled .cap{filter:saturate(.25) brightness(.65)}
-.pjctl button:not(:disabled):hover{outline:0}.pjctl button:not(:disabled):hover .cap{filter:brightness(1.1)}.pjctl button:focus-visible{outline:3px solid #ffdb8c!important;outline-offset:6px}
-.joy{justify-self:center;position:relative;width:150px;height:130px}
-.joy::before{content:"";position:absolute;left:15px;right:15px;bottom:4px;height:50px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#05070d 0 24%,#39414f 26%,#1b2130 70%);box-shadow:0 5px 0 #05070d}
-.joy i{position:absolute;left:50%;bottom:28px;width:16px;height:66px;margin-left:-8px;background:linear-gradient(90deg,#79808f,#eef1f6 45%,#6a7180);border-radius:6px;transform-origin:50% 100%;transform:rotate(var(--tilt,0deg));transition:transform .14s}
-.joy i::after{content:"";position:absolute;left:50%;top:-38px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffb3a2,#f03e2a 38%,#98190e)}
-.side{justify-self:center;display:grid;gap:12px;justify-items:center}
+.pjbtns{display:flex;align-items:flex-end;gap:38px}
+.pjcap{--c:#2b7de0;--d:#143f86;--l:#7db4ff;position:relative;display:grid;place-items:center;width:100px;height:88px;border-radius:50%;color:#fff;background:radial-gradient(ellipse at 50% 30%,var(--l),var(--c) 46%,var(--c));box-shadow:0 11px 0 var(--d),0 11px 0 7px #0a0f1c,0 15px 0 8px #3a5878,0 0 26px color-mix(in srgb,var(--c) 45%,transparent);transition:transform .07s,box-shadow .07s;margin:0 0 17px}
+.pjcap svg{width:38px;height:38px}
+.pjnext .pjcap{--c:#f03e2a;--d:#8f1a10;--l:#ff8f78;width:128px;height:98px}.pjnext .pjcap svg{width:46px;height:46px}.pjplay .pjcap{--c:#f2a531;--d:#9a5a0c;--l:#ffdb8c;color:#3a2206}
+.pjctl button:active .pjcap,.pjctl button.down .pjcap{transform:translateY(9px);box-shadow:0 2px 0 var(--d),0 2px 0 7px #0a0f1c,0 6px 0 8px #3a5878,0 0 40px var(--c)}
+.pjctl button:disabled,.pjctl button.pjprev:disabled,.pjctl button.pjnext:disabled{cursor:default;color:#8fa3bb;background:none;box-shadow:none}.pjctl button:disabled .pjcap{filter:saturate(.25) brightness(.65)}
+.pjctl button:not(:disabled):hover{outline:0}.pjctl button:not(:disabled):hover .pjcap{filter:brightness(1.1)}.pjctl button:focus-visible{outline:3px solid #ffdb8c!important;outline-offset:6px}
+.pjjoy{justify-self:center;position:relative;width:150px;height:130px}
+.pjjoy::before{content:"";position:absolute;left:15px;right:15px;bottom:4px;height:50px;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,#05070d 0 24%,#39414f 26%,#1b2130 70%);box-shadow:0 5px 0 #05070d}
+.pjjoy i{position:absolute;left:50%;bottom:28px;width:16px;height:66px;margin-left:-8px;background:linear-gradient(90deg,#79808f,#eef1f6 45%,#6a7180);border-radius:6px;transform-origin:50% 100%;transform:rotate(var(--tilt,0deg));transition:transform .14s}
+.pjjoy i::after{content:"";position:absolute;left:50%;top:-38px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffb3a2,#f03e2a 38%,#98190e)}
+.pjside{justify-self:center;display:grid;gap:12px;justify-items:center}
 .pjctl .pjsnd{display:flex;align-items:center;gap:10px;padding:13px 16px;border:3px solid #4c7ba6;background:#0a2342;min-width:0}.pjctl .pjsnd b{font-size:13px}.pjsnd::before{content:"";width:12px;height:12px;background:#44506a}.pjsnd[aria-pressed=true]::before{background:#6dfa9b;box-shadow:0 0 10px #6dfa9b}
-.keys{margin:0;font:400 24px/1 var(--pt);color:#c4d3e3;text-align:center}
-@media(max-height:760px){.pjsign{height:62px}.pjctl{height:138px}.cap{width:84px;height:68px}.pjnext .cap{width:104px;height:76px}.cap svg{width:30px;height:30px}.pjnext .cap svg{width:36px;height:36px}.pjctl button b{font-size:14px}.joy{scale:.84}}
+.pjkeys{margin:0;font:400 24px/1 var(--pt);color:#c4d3e3;text-align:center}
+@media(max-height:760px){.pjsign{height:62px}.pjctl{height:138px}.pjcap{width:84px;height:68px}.pjnext .pjcap{width:104px;height:76px}.pjcap svg{width:30px;height:30px}.pjnext .pjcap svg{width:36px;height:36px}.pjctl button b{font-size:14px}.pjjoy{scale:.84}}
 @media(max-width:900px){.pjsign{height:auto;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 12px}.pjsign h2{text-align:left;font-size:23px;text-shadow:2px 2px 0 #fff3cf,3px 3px 0 rgba(208,69,47,.75)}.pjsign p{grid-row:2;grid-column:1/3;font-size:21px}.pjsign a em{display:none}.pjsign a{padding:4px 0}
-.pjpage{border-width:7px}.hud{font-size:11px;gap:8px 12px;padding:0 10px;height:40px;justify-content:space-between}.hud .hudzone{margin:0;font-size:10px}.hud span{gap:6px}.hud svg{width:16px;height:16px}.hud em{display:none}
+.pjpage{border-width:7px}.pjhud{font-size:11px;gap:8px 12px;padding:0 10px;height:40px;justify-content:space-between}.pjhud .pjhudzone{margin:0;font-size:10px}.pjhud span{gap:6px}.pjhud svg{width:16px;height:16px}.pjhud em{display:none}
 .pjcard{width:400px}#pjbar{gap:3px;padding:5px 8px 7px;height:20px}
-.pjctl{height:auto;grid-template-columns:1fr;justify-items:center;gap:12px;padding:16px 8px 14px}.joy,.keys{display:none}.btns{gap:16px}.pjctl button,.pjctl button.pjprev,.pjctl button.pjnext{min-width:96px}.cap{width:82px;height:70px}.pjnext .cap{width:104px;height:78px}.cap svg{width:30px;height:30px}.pjctl button b{font-size:13px}.pjctl .pjsnd{padding:11px 14px}.pjctl .pjsnd b{font-size:11px}}
-@media(max-height:560px){.pjsign{display:none}.pjctl{height:110px}.keys{display:none}.cap,.pjnext .cap{width:72px;height:50px}.pjctl button b{font-size:11px}.cap{margin-bottom:14px}}
-@media(prefers-reduced-motion:reduce){.pjblock{animation:none}.pjcard,.cap,.joy i{transition:none}}
+.pjctl{height:auto;grid-template-columns:1fr;justify-items:center;gap:12px;padding:16px 8px 14px}.pjjoy,.pjkeys{display:none}.pjbtns{gap:16px}.pjctl button,.pjctl button.pjprev,.pjctl button.pjnext{min-width:96px}.pjcap{width:82px;height:70px}.pjnext .pjcap{width:104px;height:78px}.pjcap svg{width:30px;height:30px}.pjctl button b{font-size:13px}.pjctl .pjsnd{padding:11px 14px}.pjctl .pjsnd b{font-size:11px}}
+@media(max-height:560px){.pjsign{display:none}.pjctl{height:110px}.pjkeys{display:none}.pjcap,.pjnext .pjcap{width:72px;height:50px}.pjctl button b{font-size:11px}.pjcap{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.pjblock{animation:none}.pjcard,.pjcap,.pjjoy i{transition:none}}
+/*Z*/
 </style></head><body>
 <section class="pj" id="journey" aria-label="My journey so far, as an arcade game">
   <div class="pjstick">
     <div class="pjsign"><p>from the hills to Delhi, and back again</p><h2>JOURNEY</h2><a href="/#journey"><em style="font-style:normal">Trial page. </em>Back to the site</a></div>
     <div class="pjpage">
-      <div class="hud"><span><em style="font-style:normal">STAGE</em><span class="pjcount">01/13</span></span><span class="hudzone">The hills</span><span class="hudstars"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v2h1v1h3v1H8v1H7v2h1v2H6V8H3v1H1V7h1V5H1V4H0V3h3V2h1z" fill="currentColor"/></svg><em style="font-style:normal">STARTED BY ME</em><span><i>0</i>of 3</span></span></div>
+      <div class="pjhud"><span><em style="font-style:normal">STAGE</em><span class="pjcount">01/13</span></span><span class="pjhudzone">The hills</span><span class="pjhudstars"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v2h1v1h3v1H8v1H7v2h1v2H6V8H3v1H1V7h1V5H1V4H0V3h3V2h1z" fill="currentColor"/></svg><em style="font-style:normal">STARTED BY ME</em><span><i>0</i>of 3</span></span></div>
       <div id="pjworld"><svg id="pjscene" aria-hidden="true"></svg><div id="pjkid" aria-hidden="true"></div></div>
     </div>
     <div id="pjbar" aria-hidden="true"></div>
-    <div class="pjctl"><div class="joy" aria-hidden="true"><i></i></div>
-      <div class="btns"><button type="button" class="pjprev" aria-label="Back, previous stage"><span class="cap"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v3h4v3H5v3H4V8H3V7H2V6H1V5H0V4h1V3h1V2h1V1h1z" fill="currentColor"/></svg></span><b>Back</b></button><button type="button" class="pjplay"></button><button type="button" class="pjnext" aria-label="Next stage"><span class="cap"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0H4v3H0v3h4v3h1V8h1V7h1V6h1V5h1V4H8V3H7V2H6V1H5z" fill="currentColor"/></svg></span><b>Next</b></button></div>
-      <div class="side"><button type="button" class="pjsnd" aria-pressed="false"><b>Sound off</b></button><p class="keys">Arrow keys work too</p></div></div>
+    <div class="pjctl"><div class="pjjoy" aria-hidden="true"><i></i></div>
+      <div class="pjbtns"><button type="button" class="pjprev" aria-label="Back, previous stage"><span class="pjcap"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v3h4v3H5v3H4V8H3V7H2V6H1V5H0V4h1V3h1V2h1V1h1z" fill="currentColor"/></svg></span><b>Back</b></button><button type="button" class="pjplay"></button><button type="button" class="pjnext" aria-label="Next stage"><span class="pjcap"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0H4v3H0v3h4v3h1V8h1V7h1V6h1V5h1V4H8V3H7V2H6V1H5z" fill="currentColor"/></svg></span><b>Next</b></button></div>
+      <div class="pjside"><button type="button" class="pjsnd" aria-pressed="false"><b>Sound off</b></button><p class="pjkeys">Arrow keys work too</p></div></div>
   </div>
 </section>
-<script src="js/journey-delhi-geo.js?v=2"></script><script src="js/journey-arcade.js?v=2"></script>
+<script src="js/journey-delhi-geo.js?v=2"></script><script src="js/journey-arcade.js?v=3"></script>
 </body></html>

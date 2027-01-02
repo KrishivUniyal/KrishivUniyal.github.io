@@ -65,10 +65,13 @@ const cards=STOPS.map((s,i)=>{const c=document.createElement('div');c.className=
 
 const blocks=STOPS.map((q,i)=>{const b=document.createElement('button');b.type='button';b.className='pjblock'+(q.mine?' mine':'');b.tabIndex=-1;b.setAttribute('aria-label','Go to '+q.t);b.style.left=pos[i][0]+'px';b.style.top=pos[i][1]-78+'px';b.addEventListener('click',()=>step(i));world.appendChild(b);return b});
 const segs=STOPS.map(q=>{const i=document.createElement('i');if(q.mine)i.className='mine';bar.appendChild(i);return i});
-const $=q=>box.querySelector(q),zone=$('.hudzone'),stars=$('.hudstars i'),stickEl=$('.joy'),btnSnd=$('.pjsnd');
+const $=q=>box.querySelector(q),zone=$('.pjhudzone'),stars=$('.pjhudstars i'),stickEl=$('.pjjoy'),btnSnd=$('.pjsnd');
 const ZONE=i=>i<3?'The hills':i<4?'On the way':i<9?'Delhi':i<12?'Back in the hills':'To be continued...';
 const RIDE=['Bus down the hills','Train to New Delhi','Train back home'];
-let snd=false,ac=null,lastCur=-1;
+let snd=false,ac=null,lastCur=-1,far=0;
+// notes of stages already reached stay open; they step aside so none covers the note he is on
+function spread(){if(lastCur<0)return;const hw=k=>cards[k].offsetWidth/2*(k===lastCur?+cards[k].style.getPropertyValue('--cz'):oz[k]);[-1,1].forEach(d=>{let sh=0;for(let k=lastCur+d;k>=0&&k<N;k+=d){sh=Math.max(0,sh+hw(k)+hw(k-d)+12-Math.abs(pos[k][0]-pos[k-d][0]));cards[k].style.setProperty('--sx',(d*sh).toFixed(1)+'px')}});cards.forEach((c,k)=>c.classList.toggle('open',k<=far&&k!==lastCur))}
+let oz=[];
 function beep(notes,len=.07,vol=.05){if(!snd)return;const t=ac.currentTime;notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(vol,t+i*len);g.gain.exponentialRampToValueAtTime(.0008,t+(i+1)*len+.05);o.connect(g).connect(ac.destination);o.start(t+i*len);o.stop(t+(i+1)*len+.06)})}
 btnSnd.addEventListener('click',()=>{snd=!snd;if(snd){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}btnSnd.setAttribute('aria-pressed',snd);btnSnd.querySelector('b').textContent='Sound '+(snd?'on':'off');beep([523,659,784])});
 // The journey is one screen. `goal` is the peak he is heading for, `shown` where he is now.
@@ -78,7 +81,8 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const btnPrev=box.querySelector('.pjprev'),btnNext=box.querySelector('.pjnext'),btnPlay=box.querySelector('.pjplay'),btnSkip=box.querySelector('.pjskip'),count=box.querySelector('.pjcount');
 function size(){const ph=page.clientHeight;sc=Math.min(1.35,Math.max(.5,(ph-30)/650),Math.max(.5,page.clientWidth/600));off=ph-650*sc;
  // the note he is standing at grows until it reads easily, as far as the space above it allows
- cards.forEach((c,i)=>c.style.setProperty('--cz',(c.style.top=pos[i][1]-90-26/sc+'px',Math.min(1.24/sc,(off+(pos[i][1]-90)*sc-26-(page.clientWidth<700?66:72))/(c.offsetHeight*sc),(page.clientWidth-28)/(c.offsetWidth*sc))).toFixed(3)))}
+ cards.forEach((c,i)=>c.style.setProperty('--cz',(c.style.top=pos[i][1]-90-26/sc+'px',Math.min(1.24/sc,(off+(pos[i][1]-90)*sc-26-(page.clientWidth<700?66:72))/(c.offsetHeight*sc),(page.clientWidth-28)/(c.offsetWidth*sc))).toFixed(3)))
+ oz=cards.map((c,i)=>Math.min(+c.style.getPropertyValue('--cz'),(Math.min(...[i-1,i+1].filter(q=>q>=0&&q<N).map(q=>Math.abs(pos[q][0]-pos[i][0])))-12)/c.offsetWidth));cards.forEach((c,i)=>c.style.setProperty('--oz',oz[i].toFixed(3)));spread()}
 function draw(v){let i0=0;while(i0<N-2&&v>=U[i0+1])i0++;const t=(v-U[i0])/(U[i0+1]-U[i0]);
  const L=peakLen(i0)+(peakLen(i0+1)-peakLen(i0))*t,[kx,ky]=at(L);
  const cam=Math.max(0,Math.min(W*sc-page.clientWidth,kx*sc-page.clientWidth*(page.clientWidth<700?.5:.42)));
@@ -93,7 +97,7 @@ function draw(v){let i0=0;while(i0<N-2&&v>=U[i0+1])i0++;const t=(v-U[i0])/(U[i0+
   const cur=i0+(t>.5?1:0);cards.forEach((c,k)=>c.classList.toggle('here',k===cur));flags.forEach((g,k)=>g.classList.toggle('on',k<=cur));
  const on=rides.findIndex(q=>kx>q.a&&kx<q.b);zone.textContent=on<0?ZONE(cur):RIDE[on];
  stickEl.style.setProperty('--tilt',(Math.abs(vel)<.05?0:Math.sign(vel)*Math.min(20,8+Math.abs(vel)*12)).toFixed(1)+'deg');
- if(cur!==lastCur){lastCur=cur;blocks.forEach((b,k)=>{b.classList.toggle('off',k===cur);b.classList.toggle('done',k<cur)});segs.forEach((g,k)=>g.classList.toggle('on',k<=cur));stars.textContent=STOPS.slice(0,cur+1).filter(q=>q.mine).length}}
+ if(cur!==lastCur){lastCur=cur;far=Math.max(far,cur);spread();blocks.forEach((b,k)=>b.classList.toggle('off',k<=far));segs.forEach((g,k)=>g.classList.toggle('on',k<=cur));stars.textContent=STOPS.slice(0,cur+1).filter(q=>q.mine).length}}
 function label(){btnPrev.disabled=goal<=0;btnNext.disabled=goal>=N-1;count.textContent=String(goal+1).padStart(2,'0')+'/'+N}
 // the walk: the frame comes from the distance covered, so his feet match the ground speed
 function pose(L){const f=Math.abs(vel)<.05?0:1+((Math.round(L/17/(2*Math.PI)*8)%8)+8)%8;kid.style.backgroundPosition=-f*82.5+'px 0'}
@@ -111,7 +115,7 @@ function go(k,fast){goal=Math.max(0,Math.min(N-1,k));hurry=fast;clearTimeout(tim
  if(!raf)raf=requestAnimationFrame(tick)}
 // auto-play: stop at each peak long enough to read its note, then walk to the next one
 let playing=!reduce,seen=false,timer=0;
-const ico=d=>'<span class="cap"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="'+d+'" fill="currentColor"/></svg></span><b>',PLAY=ico('M2 0h1v1h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3v1H2z'),PAUSE=ico('M1 1h3v7H1zM5 1h3v7H5z');
+const ico=d=>'<span class="pjcap"><svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="'+d+'" fill="currentColor"/></svg></span><b>',PLAY=ico('M2 0h1v1h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3v1H2z'),PAUSE=ico('M1 1h3v7H1zM5 1h3v7H5z');
 function setPlay(on){playing=on;btnPlay.innerHTML=(on?PAUSE:PLAY)+(on?'Pause':'Play')+'</b>';clearTimeout(timer);if(on)rest()}
 function rest(){clearTimeout(timer);if(!playing||raf)return;if(goal>=N-1){setPlay(false);return}
  if(!seen||document.hidden)return;
