@@ -328,12 +328,6 @@ dialog.lb[open]{animation:zin .25s ease-out}@keyframes zin{from{scale:.94;opacit
 
 /* school: dusk settling */
 .school{background:linear-gradient(180deg,#0b2140 0%,#08384a 50%,#055b4e 100%)}
-.edu{background-color:var(--paper);color:var(--ink);background-image:repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);background-position:0 26px;border-radius:12px;padding:34px clamp(20px,4vw,44px);box-shadow:0 14px 30px rgba(0,0,0,.4);rotate:-.4deg}
-.edu.two{row-gap:34px}
-.edu h3{font-family:var(--hand);color:var(--pen);font-size:26px;margin:0;line-height:34px}
-.edu p,.edu li{line-height:34px;margin:0}
-.edu ul{padding-left:1.1em;margin:0}
-.edu .h{font-family:var(--hand);font-size:22px;color:var(--sand);margin:0;line-height:34px}
 
 /* contact: night over Delhi and the hills */
 .night{overflow:hidden;background:linear-gradient(180deg,#055b4e 0%,#08384a 50%,#0b2140 100%);padding-bottom:0}
@@ -1005,10 +999,8 @@ html{scroll-padding-top:58px}
 .press .sh h2{font-size:calc(48 * var(--u))!important}#chips{gap:calc(9 * var(--u))}#chips button{font-size:max(12.5px,calc(15.5 * var(--u)))}
 .scpcr .kick{font-size:max(17.5px,calc(26 * var(--u)));line-height:1.1}
 .cmp .ch i{scale:.85}
-.school .edu{font-size:max(13px,calc(18 * var(--u)))}
 .night h2{font-size:calc(54 * var(--u))}
 .contact a{padding-left:calc(16 * var(--u));padding-right:calc(12 * var(--u))}.contact b{font-size:max(12.5px,calc(17 * var(--u)))}.contact small{font-size:max(11.5px,calc(14 * var(--u)))}
-.school .edu{font-size:max(15px,calc(18 * var(--u)))}
 .flags{height:calc(100vw * 44 / 1440)}
 .nb{min-height:calc(100svh - 89px - 100vw * 44 / 1440 - 1 * calc(14 * var(--u)))}
 .nbl{--r:calc(35 * var(--u));padding:var(--r) calc(34 * var(--u)) calc(16 * var(--u)) calc(82 * var(--u))!important;background:linear-gradient(90deg,transparent calc(56 * var(--u)),rgba(214,82,70,.55) 0 calc(calc(56 * var(--u)) + 2px),transparent 0),repeating-linear-gradient(180deg,transparent 0 calc(var(--r) - 1px),#c9d6ea calc(var(--r) - 1px) var(--r)),#fbf7ec!important;background-position:0 0,0 calc(-1 * 5 * var(--u)),0 0!important}
@@ -1088,6 +1080,34 @@ html{scroll-padding-top:58px}
 .nbface{flex:none;width:calc(var(--r) * 3.8);margin:calc(var(--r) * -.9) 0 0;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--pen),0 4px 10px rgba(0,0,0,.25)}
 @media(max-width:900px){.nbme{gap:14px}.nbface{width:124px;margin:-24px 0 0}}
 @media(max-width:520px){.nbme{gap:10px}.nbface{width:96px;margin:-22px 0 0 -14px}.nbl .nbme h1,.nbl .nbme .sig{height:var(--r)!important}.nbl .nbme .sig{flex:none;width:128%;max-width:none}}
+/* School: the landing notebook again, with the guitar recorder on the right page */
+.snb{margin-top:0;margin-bottom:0}
+.snb .nbl{--r:38px;display:block!important;padding-bottom:var(--r)!important;background:linear-gradient(90deg,transparent clamp(46px,5vw,64px),rgba(214,82,70,.55) 0 calc(clamp(46px,5vw,64px) + 2px),transparent 0),repeating-linear-gradient(180deg,transparent 0 calc(var(--r) - 1px),#c9d6ea calc(var(--r) - 1px) var(--r)),#fbf7ec!important;background-position:0 0,0 -7px,0 0!important}
+.snb .nbl{font-family:var(--hand);font-weight:700;font-size:25px;line-height:var(--r);color:#1a2030}
+.snb p,.snb ul,.snb h3{margin:0;line-height:var(--r);font-size:inherit}
+.snbh{display:flex;align-items:baseline;gap:16px;height:calc(var(--r)*2);line-height:calc(var(--r)*2);white-space:nowrap}
+.snbh h2{font:700 2.5em/1 var(--hand);color:var(--pen);margin:0;letter-spacing:0}.snbh span{color:#c0602f;font-size:1.15em}
+.snb h3{font-family:var(--hand);font-weight:700;color:var(--pen);font-size:1.14em}
+.snb .h{color:#b8481f;font-size:1.14em}.snb .nbl .h{margin-top:var(--r)}
+.snb ul{list-style:none;padding:0}.snb li{position:relative;padding-left:1.05em}
+.snb li::before{content:"";position:absolute;left:.1em;top:calc(var(--r)*.5 - .12em);width:.38em;height:.38em;border-radius:50%;background:var(--marigold);box-shadow:0 0 0 1.5px #1a2030}
+.snbpic{width:min(100%,300px);margin:12px auto calc(var(--r) + 8px)!important}
+.snb .snbpic figcaption{font-size:22px!important;font-weight:700;line-height:1.1;color:#1a2030}
+.snb .nbr{display:flex!important;flex-direction:column;justify-content:center;padding-top:44px!important}
+.snb .vcr{margin:0 auto}.snb .vcrscreen{aspect-ratio:16/9}
+@media(min-width:620px){.snbpic{float:right;width:38%;margin:0 0 0 18px!important}}
+@media(min-width:1001px) and (min-aspect-ratio:3/2){
+.school .wrap{width:100%}
+.snb{min-height:calc(100svh - 89px - 90 * var(--u))}
+.snb .nbl{--r:calc(34 * var(--u));font-size:calc(29.5 * var(--u));padding-bottom:calc(20 * var(--u))!important;background:linear-gradient(90deg,transparent calc(74 * var(--u)),rgba(214,82,70,.55) 0 calc(74 * var(--u) + 2px),transparent 0),repeating-linear-gradient(180deg,transparent 0 calc(var(--r) - 1px),#c9d6ea calc(var(--r) - 1px) var(--r)),#fbf7ec!important;background-position:0 0,0 calc(-5 * var(--u)),0 0!important}
+.snbpic{width:calc(296 * var(--u));margin:calc(-34 * var(--u)) 0 0 calc(26 * var(--u))!important;padding:calc(9 * var(--u)) calc(9 * var(--u)) 0}
+.snb .snbpic figcaption{font-size:max(15px,calc(25 * var(--u)))!important;padding:calc(7 * var(--u)) 0 calc(9 * var(--u))}
+.snb .nbr{padding:calc(30 * var(--u)) calc(34 * var(--u)) calc(20 * var(--u)) calc(44 * var(--u))!important}
+.snb .vcr{width:calc(840 * var(--u));padding:calc(12 * var(--u)) calc(18 * var(--u));border-radius:calc(26 * var(--u))}
+.snb .vcrtop{padding-bottom:calc(9 * var(--u));font-size:max(18px,calc(29 * var(--u)))}.snb .vcr::before{top:calc(-17 * var(--u));height:calc(17 * var(--u))}
+.snb .vcrdeck{gap:max(6px,calc(12 * var(--u)));padding:calc(13 * var(--u)) 2px 0}.snb .vcrdeck .vbar{flex-basis:50px;min-width:44px}.snb .vcrdeck time{flex:none;padding:10px 8px;font-size:max(12px,calc(17 * var(--u)))}
+.snb .vcrdeck button{font-size:max(12.5px,calc(16 * var(--u)));padding:0 max(7px,calc(13 * var(--u)))}.snb .vcrdeck .vplay{min-width:max(80px,calc(122 * var(--u)));font-size:max(15px,calc(19 * var(--u)))}
+}
 </style>
 </head>
 <body>
@@ -1382,18 +1402,26 @@ html{scroll-padding-top:58px}
 <section class="band school" id="school">
   <div class="divider" aria-hidden="true"><svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 48 L380 46 L440 34 L480 40 L540 18 L566 12 L590 22 L640 30 L690 42 L760 40 L820 47 L1200 46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M548 26 L566 12 L584 24 L572 22 L566 28 L560 22 Z" fill="currentColor" opacity=".6"/><line x1="566" y1="12" x2="566" y2="-6" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="M566 -6 L586 -1 L566 4 Z" fill="#f2a531"/></svg></div>
   <div class="wrap">
-    <div class="sh"><h2>School</h2><p>class of 2027</p></div>
-    <div class="edu two">
-      <div>
+    <div class="nb snb">
+      <div class="nbp nbl">
+        <div class="snbh"><h2>School</h2><span>class of 2027</span></div>
+        <figure class="pol tape snbpic" style="--r:2.5deg;--a:3/4"><img loading="lazy" src="img/podium.jpg" alt="Krishiv in a Vice President sash, speaking into a microphone at the Bal Bharati Public School podium" width="960" height="1280"><figcaption>My Annual Day commencement speech</figcaption></figure>
         <h3>Bal Bharati Public School, Rohini, Delhi</h3>
         <p>Class 12 (CBSE), Commerce with Mathematics and Artificial Intelligence. Class 10: 93.2%.</p>
         <ul><li>Vice President, Student Council</li><li>Director, Entrepreneurship Cell</li><li>Lead Guitarist, Orchestra; won the school Talent Hunt twice in a row</li></ul>
-      </div>
-      <div>
         <p class="h">Certificates</p>
         <ul><li>Financial Markets, Yale University</li><li>Narrative Economics, Yale University</li><li>Fundamentals of Financial Analysis, London Business School</li><li>EF SET English Certificate, C2 Proficient</li></ul>
-        <p class="h" style="margin-top:34px">Good at</p>
-        <p style="margin:0">Fundraising and CSR partnerships, business strategy, financial analysis, project management, community outreach, events and public speaking.</p>
+        <p class="h">Good at</p>
+        <p>Fundraising and CSR partnerships, business strategy, financial analysis, project management, community outreach, events and public speaking.</p>
+      </div>
+      <div class="nbp nbr">
+        <figure class="vcr" id="vcrg">
+      <div class="vcrtop"><span class="lens" aria-hidden="true"></span>Me on lead guitar, live at school<span class="lamp" aria-hidden="true"></span></div>
+      <div class="vcrscreen"><video src="vid/guitar.mp4" poster="img/guitar.jpg" preload="none" playsinline aria-label="Krishiv playing electric guitar for a school audience"></video>
+        <div class="vcrhud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <button type="button" class="vcrbig" aria-label="Play the recording"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.500v13l11-6.500z" fill="currentColor"/></svg></button></div>
+      <div class="vcrdeck"><button type="button" class="vplay">Play</button><button type="button" data-skip="-10" aria-label="Back 10 seconds">&minus;10s</button><button type="button" data-skip="10" aria-label="Forward 10 seconds">+10s</button><input class="vbar" type="range" min="0" max="1000" value="0" aria-label="Position in the recording"><time>0:00</time><button type="button" class="vmute" aria-pressed="false">Mute</button><button type="button" class="vfull" aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="2.200"/></svg></button></div>
+    </figure>
       </div>
     </div>
   </div>
@@ -1599,7 +1627,7 @@ measure();tick();addEventListener('scroll',tick,{passive:true});addEventListener
 })();
 </script>
 <script src="js/journey.js?v=11"></script>
-<script src="js/recorder.js?v=1"></script>
+<script src="js/recorder.js?v=2"></script>
 <script src="js/doodles.js"></script>
 <script>document.querySelectorAll('.vent').forEach(v=>{const b=v.querySelector('.vbtn');b.addEventListener('click',()=>{const o=v.classList.toggle('open');b.setAttribute('aria-expanded',o)});v.querySelectorAll('.vmenu a').forEach(a=>a.addEventListener('click',()=>{v.classList.remove('open');b.setAttribute('aria-expanded',false);b.blur()}))});</script>
 <script>
